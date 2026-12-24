@@ -1,0 +1,41 @@
+program,primary,all_types,buggy_statement,fixed_statement
+bitcount,operator,operator,n ^= n - 1,n &= n - 1
+breadth_first_search,condition,condition,while True:,while queue:
+bucketsort,condition,condition,"for (i, count) in enumerate(arr):","for (i, count) in enumerate(counts):"
+depth_first_search,insert,insert,,nodesvisited.add(node)
+detect_cycle,condition,condition,if hare.successor is None:,if hare is None or hare.successor is None:
+find_first_in_sorted,operator,operator,while lo <= hi:,while lo < hi:
+find_in_sorted,call_or_argument,call_or_argument,"return binsearch(mid, end)","return binsearch(mid + 1, end)"
+flatten,call_or_argument,call_or_argument,yield flatten(x),yield x
+gcd,call_or_argument,call_or_argument,"return gcd(a % b, b)","return gcd(b, a % b)"
+get_factors,other,other,return [],return [n]
+hanoi,call_or_argument,call_or_argument,"steps.append((start, helper))","steps.append((start, end))"
+is_valid_parenthesization,other,other,return True,return depth == 0
+kheapsort,condition,condition,for x in arr:,for x in arr[k:]:
+knapsack,operator,operator,if weight < j:,if weight <= j:
+kth,call_or_argument,call_or_argument,"return kth(above, k)","return kth(above, k - num_lessoreq)"
+lcs_length,other,other,"dp[i, j] = dp[i - 1, j] + 1","dp[i, j] = dp[i - 1, j - 1] + 1"
+levenshtein,other,other,"return 1 + levenshtein(source[1:], target[1:])","return levenshtein(source[1:], target[1:])"
+lis,call_or_argument,call_or_argument,longest = length + 1,"longest = max(longest, length + 1)"
+longest_common_subsequence,call_or_argument,call_or_argument,"return a[0] + longest_common_subsequence(a[1:], b)","return a[0] + longest_common_subsequence(a[1:], b[1:])"
+max_sublist_sum,call_or_argument,call_or_argument,max_ending_here = max_ending_here + x,"max_ending_here = max(0, max_ending_here + x)"
+mergesort,condition,condition,if len(arr) == 0:,if len(arr) <= 1:
+minimum_spanning_tree,call_or_argument,call_or_argument,group_by_node[node].update(group_by_node[u]),group_by_node[node] = group_by_node[u]
+next_palindrome,other,other,return [1] + len(digit_list) * [0] + [1],return [1] + (len(digit_list) - 1) * [0] + [1]
+next_permutation,condition,condition,if perm[j] < perm[i]:,if perm[i] < perm[j]:
+pascal,condition,condition,"for c in range(0, r):","for c in range(0, r + 1):"
+possible_change,condition,condition,if total < 0:,if total < 0 or not coins:
+powerset,other,other,return [[first] + subset for subset in rest_subsets],return rest_subsets + [[first] + subset for subset in rest_subsets]
+quicksort,operator,operator,greater = quicksort([x for x in arr[1:] if x > pivot]),greater = quicksort([x for x in arr[1:] if x >= pivot])
+reverse_linked_list,insert,insert,,prevnode = node
+rpn_eval,call_or_argument,call_or_argument,"stack.append(op(token, a, b))","stack.append(op(token, b, a))"
+shortest_path_length,call_or_argument,call_or_argument,"insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), get(unvisited_nodes, nextnode) + length_by_edge[node, nextnode]), nextnode))","insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), distance + length_by_edge[node, nextnode]), nextnode))"
+shortest_path_lengths,call_or_argument,call_or_argument,"length_by_path[i, j] = min(length_by_path[i, j], length_by_path[i, k] + length_by_path[j, k])","length_by_path[i, j] = min(length_by_path[i, j], length_by_path[i, k] + length_by_path[k, j])"
+shortest_paths,other,other,"weight_by_edge[u, v] = min(weight_by_node[u] + weight, weight_by_node[v])","weight_by_node[v] = min(weight_by_node[u] + weight, weight_by_node[v])"
+shunting_yard,insert,insert,,opstack.append(token)
+sieve,condition,condition,if any((n % p > 0 for p in primes)):,if all((n % p > 0 for p in primes)):
+sqrt,condition,condition,while abs(x - approx) > epsilon:,while abs(x - approx ** 2) > epsilon:
+subsequences,other,other,return [],return [[]]
+to_base,other,other,result = result + alphabet[i],result = alphabet[i] + result
+topological_ordering,condition,condition,if set(ordered_nodes).issuperset(nextnode.outgoing_nodes) and nextnode not in ordered_nodes:,if set(ordered_nodes).issuperset(nextnode.incoming_nodes) and nextnode not in ordered_nodes:
+wrap,insert,insert,,lines.append(text)
