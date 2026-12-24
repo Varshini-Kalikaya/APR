@@ -37,4 +37,5 @@ step src.metrics                                # Phase 7 -> outputs/metrics.csv
 step src.analyze checkpoint                     # C0 checkpoint table
 step src.analyze all                            # Phase 8 -> outputs/tables/, outputs/figures/
 step src.review export                          # Phase 9 -> outputs/review/ (never overwrites filled sheets)
+step src.report                                 # README Results section, from the tables
 echo; echo "== done. After both reviewers filled their sheets: $PY -m src.review kappa"
