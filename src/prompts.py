@@ -7,6 +7,8 @@ message is fixed. The chat template is applied by the tokenizer at generation ti
 """
 from __future__ import annotations
 
+import ast
+import re
 from typing import Dict, List, Optional
 
 SYSTEM_MESSAGE = "You are a helpful coding assistant."
@@ -40,6 +42,29 @@ def user_prompt(buggy_code: str, test_summary: str, evidence_buggy: Optional[str
     if evidence_buggy is not None:
         text += _EVIDENCE.format(evidence_buggy=evidence_buggy, evidence_fixed=evidence_fixed)
     return text + _TAIL.format(buggy_code=buggy_code, test_summary=test_summary)
+
+
+_FENCED_PY = re.compile(r"```python[ \t]*\r?\n(.*?)```", re.DOTALL)
+
+
+def extract_code(raw_text: str) -> str:
+    """5.6: the content of the LAST complete ```python fenced block; the whole text if none.
+
+    The opening fence must be exactly ```python (lower case) followed by a newline, and the block
+    must be closed. An unclosed block (e.g. cut off by max_new_tokens) is not a block, so the whole
+    text is returned, and it will normally fail to parse.
+    """
+    blocks = _FENCED_PY.findall(raw_text or "")
+    return blocks[-1] if blocks else (raw_text or "")
+
+
+def parse_ok(code: str) -> bool:
+    """5.6: ``ast.parse`` succeeds."""
+    try:
+        ast.parse(code)
+        return True
+    except (SyntaxError, ValueError):
+        return False
 
 
 def chat_messages(user_text: str) -> List[Dict[str, str]]:
