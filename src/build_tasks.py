@@ -9,11 +9,20 @@ A program is ``included`` iff, for BOTH raw and normalised code, the correct pro
 buggy program does not pass. ``test_summary`` (PROTOCOL 5.5) comes from the normalised buggy run of
 the original variant.
 
-Usage:  python -m src.build_tasks sanity [--workers N]
+Part 1b (Phase 3, ``variants``): build the renamed variant (5.3) of every included program from
+its normalised buggy and correct code with one shared mapping, run both through the sandbox
+(rows with version ``renamed`` in the same resumable ``sanity_runs.jsonl``), and write
+``outputs/variants.json``. A program is dropped from the renamed variant if the renamed buggy
+program passes or the renamed correct program does not pass. Its ``test_summary`` comes from the
+renamed buggy run.
+
+Usage:  python -m src.build_tasks sanity   [--workers N]
+        python -m src.build_tasks variants [--workers N]
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -23,11 +32,13 @@ from typing import Any, Dict, List, Tuple
 from src.common import (OUTPUTS, append_jsonl, config_hash, get_logger, md5_hex, quixbugs_dir,
                         read_jsonl, start_script, write_json)
 from src.normalize import count_module_strings, ends_with_docstring, normalize_code
+from src.rename import rename_pair
 from src.run_tests import run_program_tests, make_test_summary, strip_paths, summary_counts
 
 LOG = get_logger("build_tasks")
 SANITY_RUNS = OUTPUTS / "sanity_runs.jsonl"
 SANITY_REPORT = OUTPUTS / "sanity_report.json"
+VARIANTS = OUTPUTS / "variants.json"
 VERSIONS = ("raw", "normalized")
 KINDS = ("buggy", "correct")
 
@@ -83,6 +94,11 @@ def run_sanity(cfg: Dict[str, Any], workers: int) -> None:
                 jobs.append((program, kind, version, code, str(q), timeout_s))
     LOG.info("%d programs, %d runs needed, %d already done", len(programs), len(jobs),
              len(programs) * 4 - len(jobs))
+    run_jobs(jobs, workers)
+
+
+def run_jobs(jobs: List[Tuple[str, str, str, str, str, float]], workers: int) -> None:
+    """Run sandbox jobs in a process pool, appending each result row to SANITY_RUNS."""
     if not jobs:
         return
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -164,9 +180,72 @@ def build_report(cfg: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def included_programs() -> List[str]:
+    """Programs marked ``included`` in outputs/sanity_report.json."""
+    rep = json.loads(SANITY_REPORT.read_text(encoding="utf-8"))
+    return [r["program"] for r in rep["programs"] if r["included"]]
+
+
+def build_variants(cfg: Dict[str, Any]) -> Dict[str, Dict[str, str]]:
+    """Renamed buggy/correct code, mapping and collision log for every included program."""
+    q = quixbugs_dir(cfg)
+    out: Dict[str, Dict[str, Any]] = {}
+    for p in included_programs():
+        rb, rc, mapping, log = rename_pair(program_source(q, p, "buggy"), program_source(q, p, "correct"))
+        for line in log:
+            LOG.warning("%s: %s", p, line)
+        out[p] = {"buggy": rb, "correct": rc, "mapping": mapping, "collisions": log}
+    return out
+
+
+def run_variants(cfg: Dict[str, Any], workers: int) -> Dict[str, Any]:
+    """Run renamed buggy and correct programs (resumable) and build outputs/variants.json."""
+    q = quixbugs_dir(cfg)
+    timeout_s = float(cfg["sandbox"]["timeout_s"])
+    variants = build_variants(cfg)
+    done = {(r["program"], r["kind"], r["version"], r["code_md5"]) for r in read_jsonl(SANITY_RUNS)}
+    jobs = [(p, kind, "renamed", v[kind], str(q), timeout_s)
+            for p, v in variants.items() for kind in KINDS
+            if (p, kind, "renamed", md5_hex(v[kind])) not in done]
+    LOG.info("%d programs, %d renamed runs needed", len(variants), len(jobs))
+    run_jobs(jobs, workers)
+
+    runs = {(r["program"], r["kind"], r["code_md5"]): r
+            for r in read_jsonl(SANITY_RUNS) if r["version"] == "renamed"}
+    rows = []
+    for p, v in variants.items():
+        rb = runs[(p, "buggy", md5_hex(v["buggy"]))]
+        rc = runs[(p, "correct", md5_hex(v["correct"]))]
+        reasons = []
+        if rb["status"] == "pass":
+            reasons.append("renamed buggy passes")
+        if rc["status"] != "pass":
+            reasons.append(f"renamed correct is {rc['status']}")
+        rows.append({
+            "program": p, "included": not reasons, "reason": "; ".join(reasons) or "ok",
+            "buggy_status": rb["status"], "correct_status": rc["status"],
+            "n_renamed": len(v["mapping"]), "mapping": v["mapping"], "collisions": v["collisions"],
+            "test_summary": rb["test_summary"],
+            "buggy_code": v["buggy"], "correct_code": v["correct"],
+        })
+    return {
+        "config_hash": config_hash(cfg),
+        "n_programs": len(rows),
+        "n_included": sum(r["included"] for r in rows),
+        "dropped": [{"program": r["program"], "reason": r["reason"]} for r in rows if not r["included"]],
+        "status_counts": {
+            "renamed_buggy": dict(Counter(r["buggy_status"] for r in rows)),
+            "renamed_correct": dict(Counter(r["correct_status"] for r in rows)),
+        },
+        "collisions": {r["program"]: r["collisions"] for r in rows if r["collisions"]},
+        "programs_with_no_renamed_name": [r["program"] for r in rows if r["n_renamed"] == 0],
+        "programs": rows,
+    }
+
+
 def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["sanity"])
+    ap.add_argument("step", choices=["sanity", "variants"])
     ap.add_argument("--workers", type=int, default=None)
     args = ap.parse_args(argv)
     cfg = start_script("build_tasks")
@@ -178,6 +257,13 @@ def main(argv: List[str] | None = None) -> int:
         for key in ("n_programs", "n_included", "status_counts", "timeouts", "excluded",
                     "missing_runs", "skipped_tests_in_correct_runs", "buggy_files_ending_with_docstring",
                     "correct_files_with_module_strings", "empty_test_summaries"):
+            print(f"{key}: {report[key]}")
+    elif args.step == "variants":
+        report = run_variants(cfg, args.workers or int(cfg["sandbox"]["workers"]))
+        write_json(VARIANTS, report)
+        print(f"wrote {VARIANTS}")
+        for key in ("n_programs", "n_included", "dropped", "status_counts", "collisions",
+                    "programs_with_no_renamed_name"):
             print(f"{key}: {report[key]}")
     return 0
 

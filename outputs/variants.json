@@ -1,0 +1,777 @@
+{
+  "config_hash": "7f816c7e1e99",
+  "n_programs": 40,
+  "n_included": 40,
+  "dropped": [],
+  "status_counts": {
+    "renamed_buggy": {
+      "timeout": 2,
+      "fail": 38
+    },
+    "renamed_correct": {
+      "pass": 40
+    }
+  },
+  "collisions": {},
+  "programs_with_no_renamed_name": [],
+  "programs": [
+    {
+      "program": "bitcount",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "timeout",
+      "correct_status": "pass",
+      "n_renamed": 2,
+      "mapping": {
+        "count": "v_e294",
+        "n": "v_7b8b"
+      },
+      "collisions": [],
+      "test_summary": "The test did not finish within 10 seconds.",
+      "buggy_code": "def bitcount(v_7b8b):\n    v_e294 = 0\n    while v_7b8b:\n        v_7b8b ^= v_7b8b - 1\n        v_e294 += 1\n    return v_e294",
+      "correct_code": "def bitcount(v_7b8b):\n    v_e294 = 0\n    while v_7b8b:\n        v_7b8b &= v_7b8b - 1\n        v_e294 += 1\n    return v_e294"
+    },
+    {
+      "program": "breadth_first_search",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "goalnode": "v_7f12",
+        "node": "v_36c4",
+        "nodesseen": "v_8e3e",
+        "queue": "v_a9d1",
+        "startnode": "v_8412"
+      },
+      "collisions": [],
+      "test_summary": "E           IndexError: pop from an empty deque",
+      "buggy_code": "from collections import deque as Queue\n\ndef breadth_first_search(v_8412, v_7f12):\n    v_a9d1 = Queue()\n    v_a9d1.append(v_8412)\n    v_8e3e = set()\n    v_8e3e.add(v_8412)\n    while True:\n        v_36c4 = v_a9d1.popleft()\n        if v_36c4 is v_7f12:\n            return True\n        else:\n            v_a9d1.extend((v_36c4 for v_36c4 in v_36c4.successors if v_36c4 not in v_8e3e))\n            v_8e3e.update(v_36c4.successors)\n    return False",
+      "correct_code": "from collections import deque as Queue\n\ndef breadth_first_search(v_8412, v_7f12):\n    v_a9d1 = Queue()\n    v_a9d1.append(v_8412)\n    v_8e3e = set()\n    v_8e3e.add(v_8412)\n    while v_a9d1:\n        v_36c4 = v_a9d1.popleft()\n        if v_36c4 is v_7f12:\n            return True\n        else:\n            v_a9d1.extend((v_36c4 for v_36c4 in v_36c4.successors if v_36c4 not in v_8e3e))\n            v_8e3e.update(v_36c4.successors)\n    return False"
+    },
+    {
+      "program": "bucketsort",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "arr": "v_47c8",
+        "count": "v_e294",
+        "counts": "v_0700",
+        "i": "v_865c",
+        "k": "v_8ce4",
+        "sorted_arr": "v_e0af",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [0, 0, 0, 1, 1, 1, ...] == [1, 2, 3, 5, 9, 11]\nE         \nE         At index 0 diff: 0 != 1\nE         Left contains 25 more items, first extra item: 1\nE         Use -v to get more diff",
+      "buggy_code": "def bucketsort(v_47c8, v_8ce4):\n    v_0700 = [0] * v_8ce4\n    for v_9dd4 in v_47c8:\n        v_0700[v_9dd4] += 1\n    v_e0af = []\n    for (v_865c, v_e294) in enumerate(v_47c8):\n        v_e0af.extend([v_865c] * v_e294)\n    return v_e0af",
+      "correct_code": "def bucketsort(v_47c8, v_8ce4):\n    v_0700 = [0] * v_8ce4\n    for v_9dd4 in v_47c8:\n        v_0700[v_9dd4] += 1\n    v_e0af = []\n    for (v_865c, v_e294) in enumerate(v_0700):\n        v_e0af.extend([v_865c] * v_e294)\n    return v_e0af"
+    },
+    {
+      "program": "depth_first_search",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "goalnode": "v_7f12",
+        "nextnode": "v_8bf8",
+        "node": "v_36c4",
+        "nodesvisited": "v_e5a2",
+        "startnode": "v_8412"
+      },
+      "collisions": [],
+      "test_summary": "E   RecursionError: maximum recursion depth exceeded",
+      "buggy_code": "def depth_first_search(v_8412, v_7f12):\n    v_e5a2 = set()\n\n    def search_from(v_36c4):\n        if v_36c4 in v_e5a2:\n            return False\n        elif v_36c4 is v_7f12:\n            return True\n        else:\n            return any((search_from(v_8bf8) for v_8bf8 in v_36c4.successors))\n    return search_from(v_8412)",
+      "correct_code": "def depth_first_search(v_8412, v_7f12):\n    v_e5a2 = set()\n\n    def search_from(v_36c4):\n        if v_36c4 in v_e5a2:\n            return False\n        elif v_36c4 is v_7f12:\n            return True\n        else:\n            v_e5a2.add(v_36c4)\n            return any((search_from(v_8bf8) for v_8bf8 in v_36c4.successors))\n    return search_from(v_8412)"
+    },
+    {
+      "program": "detect_cycle",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "hare": "v_a288",
+        "node": "v_36c4",
+        "tortoise": "v_c603"
+      },
+      "collisions": [],
+      "test_summary": "E           AttributeError: 'NoneType' object has no attribute 'successor'",
+      "buggy_code": "def detect_cycle(v_36c4):\n    v_a288 = v_c603 = v_36c4\n    while True:\n        if v_a288.successor is None:\n            return False\n        v_c603 = v_c603.successor\n        v_a288 = v_a288.successor.successor\n        if v_a288 is v_c603:\n            return True",
+      "correct_code": "def detect_cycle(v_36c4):\n    v_a288 = v_c603 = v_36c4\n    while True:\n        if v_a288 is None or v_a288.successor is None:\n            return False\n        v_c603 = v_c603.successor\n        v_a288 = v_a288.successor.successor\n        if v_a288 is v_c603:\n            return True"
+    },
+    {
+      "program": "find_first_in_sorted",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "arr": "v_47c8",
+        "hi": "v_49f6",
+        "lo": "v_7ce8",
+        "mid": "v_2238",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E           IndexError: list index out of range",
+      "buggy_code": "def find_first_in_sorted(v_47c8, v_9dd4):\n    v_7ce8 = 0\n    v_49f6 = len(v_47c8)\n    while v_7ce8 <= v_49f6:\n        v_2238 = (v_7ce8 + v_49f6) // 2\n        if v_9dd4 == v_47c8[v_2238] and (v_2238 == 0 or v_9dd4 != v_47c8[v_2238 - 1]):\n            return v_2238\n        elif v_9dd4 <= v_47c8[v_2238]:\n            v_49f6 = v_2238\n        else:\n            v_7ce8 = v_2238 + 1\n    return -1",
+      "correct_code": "def find_first_in_sorted(v_47c8, v_9dd4):\n    v_7ce8 = 0\n    v_49f6 = len(v_47c8)\n    while v_7ce8 < v_49f6:\n        v_2238 = (v_7ce8 + v_49f6) // 2\n        if v_9dd4 == v_47c8[v_2238] and (v_2238 == 0 or v_9dd4 != v_47c8[v_2238 - 1]):\n            return v_2238\n        elif v_9dd4 <= v_47c8[v_2238]:\n            v_49f6 = v_2238\n        else:\n            v_7ce8 = v_2238 + 1\n    return -1"
+    },
+    {
+      "program": "find_in_sorted",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "arr": "v_47c8",
+        "end": "v_7f02",
+        "mid": "v_2238",
+        "start": "v_ea2b",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E   RecursionError: maximum recursion depth exceeded in comparison",
+      "buggy_code": "def find_in_sorted(v_47c8, v_9dd4):\n\n    def binsearch(v_ea2b, v_7f02):\n        if v_ea2b == v_7f02:\n            return -1\n        v_2238 = v_ea2b + (v_7f02 - v_ea2b) // 2\n        if v_9dd4 < v_47c8[v_2238]:\n            return binsearch(v_ea2b, v_2238)\n        elif v_9dd4 > v_47c8[v_2238]:\n            return binsearch(v_2238, v_7f02)\n        else:\n            return v_2238\n    return binsearch(0, len(v_47c8))",
+      "correct_code": "def find_in_sorted(v_47c8, v_9dd4):\n\n    def binsearch(v_ea2b, v_7f02):\n        if v_ea2b == v_7f02:\n            return -1\n        v_2238 = v_ea2b + (v_7f02 - v_ea2b) // 2\n        if v_9dd4 < v_47c8[v_2238]:\n            return binsearch(v_ea2b, v_2238)\n        elif v_9dd4 > v_47c8[v_2238]:\n            return binsearch(v_2238 + 1, v_7f02)\n        else:\n            return v_2238\n    return binsearch(0, len(v_47c8))"
+    },
+    {
+      "program": "flatten",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "arr": "v_47c8",
+        "x": "v_9dd4",
+        "y": "v_4152"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [<generator o...019C81859930>] == [1, 2, 3, 4, 5]\nE         \nE         At index 0 diff: <generator object flatten at 0x0000019C81859A80> != 1\nE         Use -v to get more diff",
+      "buggy_code": "def flatten(v_47c8):\n    for v_9dd4 in v_47c8:\n        if isinstance(v_9dd4, list):\n            for v_4152 in flatten(v_9dd4):\n                yield v_4152\n        else:\n            yield flatten(v_9dd4)",
+      "correct_code": "def flatten(v_47c8):\n    for v_9dd4 in v_47c8:\n        if isinstance(v_9dd4, list):\n            for v_4152 in flatten(v_9dd4):\n                yield v_4152\n        else:\n            yield v_9dd4"
+    },
+    {
+      "program": "gcd",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 2,
+      "mapping": {
+        "a": "v_0cc1",
+        "b": "v_92eb"
+      },
+      "collisions": [],
+      "test_summary": "E   RecursionError: maximum recursion depth exceeded in comparison",
+      "buggy_code": "def gcd(v_0cc1, v_92eb):\n    if v_92eb == 0:\n        return v_0cc1\n    else:\n        return gcd(v_0cc1 % v_92eb, v_92eb)",
+      "correct_code": "def gcd(v_0cc1, v_92eb):\n    if v_92eb == 0:\n        return v_0cc1\n    else:\n        return gcd(v_92eb, v_0cc1 % v_92eb)"
+    },
+    {
+      "program": "get_factors",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 2,
+      "mapping": {
+        "i": "v_865c",
+        "n": "v_7b8b"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [2, 2, 5] == [2, 2, 5, 5]\nE         \nE         Right contains one more item: 5\nE         Use -v to get more diff",
+      "buggy_code": "def get_factors(v_7b8b):\n    if v_7b8b == 1:\n        return []\n    for v_865c in range(2, int(v_7b8b ** 0.5) + 1):\n        if v_7b8b % v_865c == 0:\n            return [v_865c] + get_factors(v_7b8b // v_865c)\n    return []",
+      "correct_code": "def get_factors(v_7b8b):\n    if v_7b8b == 1:\n        return []\n    for v_865c in range(2, int(v_7b8b ** 0.5) + 1):\n        if v_7b8b % v_865c == 0:\n            return [v_865c] + get_factors(v_7b8b // v_865c)\n    return [v_7b8b]"
+    },
+    {
+      "program": "hanoi",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "end": "v_7f02",
+        "height": "v_b435",
+        "helper": "v_fde5",
+        "start": "v_ea2b",
+        "steps": "v_fca3"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [(1, 2)] == [(1, 3)]\nE         \nE         At index 0 diff: (1, 2) != (1, 3)\nE         Use -v to get more diff",
+      "buggy_code": "def hanoi(v_b435, v_ea2b=1, v_7f02=3):\n    v_fca3 = []\n    if v_b435 > 0:\n        v_fde5 = ({1, 2, 3} - {v_ea2b} - {v_7f02}).pop()\n        v_fca3.extend(hanoi(v_b435 - 1, v_ea2b, v_fde5))\n        v_fca3.append((v_ea2b, v_fde5))\n        v_fca3.extend(hanoi(v_b435 - 1, v_fde5, v_7f02))\n    return v_fca3",
+      "correct_code": "def hanoi(v_b435, v_ea2b=1, v_7f02=3):\n    v_fca3 = []\n    if v_b435 > 0:\n        v_fde5 = ({1, 2, 3} - {v_ea2b} - {v_7f02}).pop()\n        v_fca3.extend(hanoi(v_b435 - 1, v_ea2b, v_fde5))\n        v_fca3.append((v_ea2b, v_7f02))\n        v_fca3.extend(hanoi(v_b435 - 1, v_fde5, v_7f02))\n    return v_fca3"
+    },
+    {
+      "program": "is_valid_parenthesization",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "depth": "v_12a0",
+        "paren": "v_8ddb",
+        "parens": "v_9df6"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert True == False\nE        +  where True = is_valid_parenthesization(*['(('])",
+      "buggy_code": "def is_valid_parenthesization(v_9df6):\n    v_12a0 = 0\n    for v_8ddb in v_9df6:\n        if v_8ddb == '(':\n            v_12a0 += 1\n        else:\n            v_12a0 -= 1\n            if v_12a0 < 0:\n                return False\n    return True",
+      "correct_code": "def is_valid_parenthesization(v_9df6):\n    v_12a0 = 0\n    for v_8ddb in v_9df6:\n        if v_8ddb == '(':\n            v_12a0 += 1\n        else:\n            v_12a0 -= 1\n            if v_12a0 < 0:\n                return False\n    return v_12a0 == 0"
+    },
+    {
+      "program": "kheapsort",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 4,
+      "mapping": {
+        "arr": "v_47c8",
+        "heap": "v_4d4a",
+        "k": "v_8ce4",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [2, 2, 1, 3, 3, 4, ...] == [1, 2, 3, 4, 5]\nE         \nE         At index 0 diff: 2 != 1\nE         Left contains 2 more items, first extra item: 4\nE         Use -v to get more diff",
+      "buggy_code": "def kheapsort(v_47c8, v_8ce4):\n    import heapq\n    v_4d4a = v_47c8[:v_8ce4]\n    heapq.heapify(v_4d4a)\n    for v_9dd4 in v_47c8:\n        yield heapq.heappushpop(v_4d4a, v_9dd4)\n    while v_4d4a:\n        yield heapq.heappop(v_4d4a)",
+      "correct_code": "def kheapsort(v_47c8, v_8ce4):\n    import heapq\n    v_4d4a = v_47c8[:v_8ce4]\n    heapq.heapify(v_4d4a)\n    for v_9dd4 in v_47c8[v_8ce4:]:\n        yield heapq.heappushpop(v_4d4a, v_9dd4)\n    while v_4d4a:\n        yield heapq.heappop(v_4d4a)"
+    },
+    {
+      "program": "knapsack",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "capacity": "v_7bd1",
+        "i": "v_865c",
+        "items": "v_691d",
+        "j": "v_363b",
+        "memo": "v_d504",
+        "value": "v_2063",
+        "weight": "v_7eda"
+      },
+      "collisions": [],
+      "test_summary": "E       assert 20 == 30\nE        +  where 20 = knapsack(*[40, [[30, 10], [50, 5], [10, 20], [40, 25]]])",
+      "buggy_code": "def knapsack(v_7bd1, v_691d):\n    from collections import defaultdict\n    v_d504 = defaultdict(int)\n    for v_865c in range(1, len(v_691d) + 1):\n        (v_7eda, v_2063) = v_691d[v_865c - 1]\n        for v_363b in range(1, v_7bd1 + 1):\n            v_d504[v_865c, v_363b] = v_d504[v_865c - 1, v_363b]\n            if v_7eda < v_363b:\n                v_d504[v_865c, v_363b] = max(v_d504[v_865c, v_363b], v_2063 + v_d504[v_865c - 1, v_363b - v_7eda])\n    return v_d504[len(v_691d), v_7bd1]",
+      "correct_code": "def knapsack(v_7bd1, v_691d):\n    from collections import defaultdict\n    v_d504 = defaultdict(int)\n    for v_865c in range(1, len(v_691d) + 1):\n        (v_7eda, v_2063) = v_691d[v_865c - 1]\n        for v_363b in range(1, v_7bd1 + 1):\n            v_d504[v_865c, v_363b] = v_d504[v_865c - 1, v_363b]\n            if v_7eda <= v_363b:\n                v_d504[v_865c, v_363b] = max(v_d504[v_865c, v_363b], v_2063 + v_d504[v_865c - 1, v_363b - v_7eda])\n    return v_d504[len(v_691d), v_7bd1]"
+    },
+    {
+      "program": "kth",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 8,
+      "mapping": {
+        "above": "v_55a9",
+        "arr": "v_47c8",
+        "below": "v_6ced",
+        "k": "v_8ce4",
+        "num_less": "v_5435",
+        "num_lessoreq": "v_3d92",
+        "pivot": "v_dca7",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E       IndexError: list index out of range",
+      "buggy_code": "def kth(v_47c8, v_8ce4):\n    v_dca7 = v_47c8[0]\n    v_6ced = [v_9dd4 for v_9dd4 in v_47c8 if v_9dd4 < v_dca7]\n    v_55a9 = [v_9dd4 for v_9dd4 in v_47c8 if v_9dd4 > v_dca7]\n    v_5435 = len(v_6ced)\n    v_3d92 = len(v_47c8) - len(v_55a9)\n    if v_8ce4 < v_5435:\n        return kth(v_6ced, v_8ce4)\n    elif v_8ce4 >= v_3d92:\n        return kth(v_55a9, v_8ce4)\n    else:\n        return v_dca7",
+      "correct_code": "def kth(v_47c8, v_8ce4):\n    v_dca7 = v_47c8[0]\n    v_6ced = [v_9dd4 for v_9dd4 in v_47c8 if v_9dd4 < v_dca7]\n    v_55a9 = [v_9dd4 for v_9dd4 in v_47c8 if v_9dd4 > v_dca7]\n    v_5435 = len(v_6ced)\n    v_3d92 = len(v_47c8) - len(v_55a9)\n    if v_8ce4 < v_5435:\n        return kth(v_6ced, v_8ce4)\n    elif v_8ce4 >= v_3d92:\n        return kth(v_55a9, v_8ce4 - v_3d92)\n    else:\n        return v_dca7"
+    },
+    {
+      "program": "lcs_length",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "dp": "v_9568",
+        "i": "v_865c",
+        "j": "v_363b",
+        "s": "v_03c7",
+        "t": "v_e358"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert 1 == 2\nE        +  where 1 = lcs_length(*['witch', 'sandwich'])",
+      "buggy_code": "def lcs_length(v_03c7, v_e358):\n    from collections import Counter\n    v_9568 = Counter()\n    for v_865c in range(len(v_03c7)):\n        for v_363b in range(len(v_e358)):\n            if v_03c7[v_865c] == v_e358[v_363b]:\n                v_9568[v_865c, v_363b] = v_9568[v_865c - 1, v_363b] + 1\n    return max(v_9568.values()) if v_9568 else 0",
+      "correct_code": "def lcs_length(v_03c7, v_e358):\n    from collections import Counter\n    v_9568 = Counter()\n    for v_865c in range(len(v_03c7)):\n        for v_363b in range(len(v_e358)):\n            if v_03c7[v_865c] == v_e358[v_363b]:\n                v_9568[v_865c, v_363b] = v_9568[v_865c - 1, v_363b - 1] + 1\n    return max(v_9568.values()) if v_9568 else 0"
+    },
+    {
+      "program": "levenshtein",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 2,
+      "mapping": {
+        "source": "v_36cd",
+        "target": "v_42ae"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert 8 == 3\nE        +  where 8 = levenshtein(*['electron', 'neutron'])",
+      "buggy_code": "def levenshtein(v_36cd, v_42ae):\n    if v_36cd == '' or v_42ae == '':\n        return len(v_36cd) or len(v_42ae)\n    elif v_36cd[0] == v_42ae[0]:\n        return 1 + levenshtein(v_36cd[1:], v_42ae[1:])\n    else:\n        return 1 + min(levenshtein(v_36cd, v_42ae[1:]), levenshtein(v_36cd[1:], v_42ae[1:]), levenshtein(v_36cd[1:], v_42ae))",
+      "correct_code": "def levenshtein(v_36cd, v_42ae):\n    if v_36cd == '' or v_42ae == '':\n        return len(v_36cd) or len(v_42ae)\n    elif v_36cd[0] == v_42ae[0]:\n        return levenshtein(v_36cd[1:], v_42ae[1:])\n    else:\n        return 1 + min(levenshtein(v_36cd, v_42ae[1:]), levenshtein(v_36cd[1:], v_42ae[1:]), levenshtein(v_36cd[1:], v_42ae))"
+    },
+    {
+      "program": "lis",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 8,
+      "mapping": {
+        "arr": "v_47c8",
+        "ends": "v_31c3",
+        "i": "v_865c",
+        "j": "v_363b",
+        "length": "v_2fa4",
+        "longest": "v_56bc",
+        "prefix_lengths": "v_eab4",
+        "val": "v_3a6d"
+      },
+      "collisions": [],
+      "test_summary": "E       assert 2 == 3\nE        +  where 2 = lis(*[[4, 1, 5, 3, 7, 6, ...]])",
+      "buggy_code": "def lis(v_47c8):\n    v_31c3 = {}\n    v_56bc = 0\n    for (v_865c, v_3a6d) in enumerate(v_47c8):\n        v_eab4 = [v_363b for v_363b in range(1, v_56bc + 1) if v_47c8[v_31c3[v_363b]] < v_3a6d]\n        v_2fa4 = max(v_eab4) if v_eab4 else 0\n        if v_2fa4 == v_56bc or v_3a6d < v_47c8[v_31c3[v_2fa4 + 1]]:\n            v_31c3[v_2fa4 + 1] = v_865c\n            v_56bc = v_2fa4 + 1\n    return v_56bc",
+      "correct_code": "def lis(v_47c8):\n    v_31c3 = {}\n    v_56bc = 0\n    for (v_865c, v_3a6d) in enumerate(v_47c8):\n        v_eab4 = [v_363b for v_363b in range(1, v_56bc + 1) if v_47c8[v_31c3[v_363b]] < v_3a6d]\n        v_2fa4 = max(v_eab4) if v_eab4 else 0\n        if v_2fa4 == v_56bc or v_3a6d < v_47c8[v_31c3[v_2fa4 + 1]]:\n            v_31c3[v_2fa4 + 1] = v_865c\n            v_56bc = max(v_56bc, v_2fa4 + 1)\n    return v_56bc"
+    },
+    {
+      "program": "longest_common_subsequence",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 2,
+      "mapping": {
+        "a": "v_0cc1",
+        "b": "v_92eb"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert 'tiitest' == 'tsitest'\nE         \nE         - tsitest\nE         ?  ^\nE         + tiitest\nE         ?  ^",
+      "buggy_code": "def longest_common_subsequence(v_0cc1, v_92eb):\n    if not v_0cc1 or not v_92eb:\n        return ''\n    elif v_0cc1[0] == v_92eb[0]:\n        return v_0cc1[0] + longest_common_subsequence(v_0cc1[1:], v_92eb)\n    else:\n        return max(longest_common_subsequence(v_0cc1, v_92eb[1:]), longest_common_subsequence(v_0cc1[1:], v_92eb), key=len)",
+      "correct_code": "def longest_common_subsequence(v_0cc1, v_92eb):\n    if not v_0cc1 or not v_92eb:\n        return ''\n    elif v_0cc1[0] == v_92eb[0]:\n        return v_0cc1[0] + longest_common_subsequence(v_0cc1[1:], v_92eb[1:])\n    else:\n        return max(longest_common_subsequence(v_0cc1, v_92eb[1:]), longest_common_subsequence(v_0cc1[1:], v_92eb), key=len)"
+    },
+    {
+      "program": "max_sublist_sum",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 4,
+      "mapping": {
+        "arr": "v_47c8",
+        "max_ending_here": "v_f775",
+        "max_so_far": "v_9d3b",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E       assert 4 == 5\nE        +  where 4 = max_sublist_sum(*[[4, -5, 2, 1, -1, 3]])",
+      "buggy_code": "def max_sublist_sum(v_47c8):\n    v_f775 = 0\n    v_9d3b = 0\n    for v_9dd4 in v_47c8:\n        v_f775 = v_f775 + v_9dd4\n        v_9d3b = max(v_9d3b, v_f775)\n    return v_9d3b",
+      "correct_code": "def max_sublist_sum(v_47c8):\n    v_f775 = 0\n    v_9d3b = 0\n    for v_9dd4 in v_47c8:\n        v_f775 = max(0, v_f775 + v_9dd4)\n        v_9d3b = max(v_9d3b, v_f775)\n    return v_9d3b"
+    },
+    {
+      "program": "mergesort",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "arr": "v_47c8",
+        "i": "v_865c",
+        "j": "v_363b",
+        "left": "v_8118",
+        "middle": "v_4a54",
+        "result": "v_b4a8",
+        "right": "v_7c4f"
+      },
+      "collisions": [],
+      "test_summary": "E       RecursionError: maximum recursion depth exceeded while calling a Python object",
+      "buggy_code": "def mergesort(v_47c8):\n\n    def merge(v_8118, v_7c4f):\n        v_b4a8 = []\n        v_865c = 0\n        v_363b = 0\n        while v_865c < len(v_8118) and v_363b < len(v_7c4f):\n            if v_8118[v_865c] <= v_7c4f[v_363b]:\n                v_b4a8.append(v_8118[v_865c])\n                v_865c += 1\n            else:\n                v_b4a8.append(v_7c4f[v_363b])\n                v_363b += 1\n        v_b4a8.extend(v_8118[v_865c:] or v_7c4f[v_363b:])\n        return v_b4a8\n    if len(v_47c8) == 0:\n        return v_47c8\n    else:\n        v_4a54 = len(v_47c8) // 2\n        v_8118 = mergesort(v_47c8[:v_4a54])\n        v_7c4f = mergesort(v_47c8[v_4a54:])\n        return merge(v_8118, v_7c4f)",
+      "correct_code": "def mergesort(v_47c8):\n\n    def merge(v_8118, v_7c4f):\n        v_b4a8 = []\n        v_865c = 0\n        v_363b = 0\n        while v_865c < len(v_8118) and v_363b < len(v_7c4f):\n            if v_8118[v_865c] <= v_7c4f[v_363b]:\n                v_b4a8.append(v_8118[v_865c])\n                v_865c += 1\n            else:\n                v_b4a8.append(v_7c4f[v_363b])\n                v_363b += 1\n        v_b4a8.extend(v_8118[v_865c:] or v_7c4f[v_363b:])\n        return v_b4a8\n    if len(v_47c8) <= 1:\n        return v_47c8\n    else:\n        v_4a54 = len(v_47c8) // 2\n        v_8118 = mergesort(v_47c8[:v_4a54])\n        v_7c4f = mergesort(v_47c8[v_4a54:])\n        return merge(v_8118, v_7c4f)"
+    },
+    {
+      "program": "minimum_spanning_tree",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "edge": "v_0903",
+        "group_by_node": "v_8149",
+        "mst_edges": "v_d36b",
+        "node": "v_36c4",
+        "u": "v_7b77",
+        "v": "v_9e36",
+        "weight_by_edge": "v_ccef"
+      },
+      "collisions": [],
+      "test_summary": "E               RuntimeError: Set changed size during iteration",
+      "buggy_code": "def minimum_spanning_tree(v_ccef):\n    v_8149 = {}\n    v_d36b = set()\n    for v_0903 in sorted(v_ccef, key=v_ccef.__getitem__):\n        (v_7b77, v_9e36) = v_0903\n        if v_8149.setdefault(v_7b77, {v_7b77}) != v_8149.setdefault(v_9e36, {v_9e36}):\n            v_d36b.add(v_0903)\n            v_8149[v_7b77].update(v_8149[v_9e36])\n            for v_36c4 in v_8149[v_9e36]:\n                v_8149[v_36c4].update(v_8149[v_7b77])\n    return v_d36b",
+      "correct_code": "def minimum_spanning_tree(v_ccef):\n    v_8149 = {}\n    v_d36b = set()\n    for v_0903 in sorted(v_ccef, key=v_ccef.__getitem__):\n        (v_7b77, v_9e36) = v_0903\n        if v_8149.setdefault(v_7b77, {v_7b77}) != v_8149.setdefault(v_9e36, {v_9e36}):\n            v_d36b.add(v_0903)\n            v_8149[v_7b77].update(v_8149[v_9e36])\n            for v_36c4 in v_8149[v_9e36]:\n                v_8149[v_36c4] = v_8149[v_7b77]\n    return v_d36b"
+    },
+    {
+      "program": "next_palindrome",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "digit_list": "v_cab0",
+        "high_mid": "v_ba3c",
+        "low_mid": "v_7aad"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [1, 0, 0, 0, 1] == [1, 0, 0, 1]\nE         \nE         At index 3 diff: 0 != 1\nE         Left contains one more item: 1\nE         Use -v to get more diff",
+      "buggy_code": "def next_palindrome(v_cab0):\n    v_ba3c = len(v_cab0) // 2\n    v_7aad = (len(v_cab0) - 1) // 2\n    while v_ba3c < len(v_cab0) and v_7aad >= 0:\n        if v_cab0[v_ba3c] == 9:\n            v_cab0[v_ba3c] = 0\n            v_cab0[v_7aad] = 0\n            v_ba3c += 1\n            v_7aad -= 1\n        else:\n            v_cab0[v_ba3c] += 1\n            if v_7aad != v_ba3c:\n                v_cab0[v_7aad] += 1\n            return v_cab0\n    return [1] + len(v_cab0) * [0] + [1]",
+      "correct_code": "def next_palindrome(v_cab0):\n    v_ba3c = len(v_cab0) // 2\n    v_7aad = (len(v_cab0) - 1) // 2\n    while v_ba3c < len(v_cab0) and v_7aad >= 0:\n        if v_cab0[v_ba3c] == 9:\n            v_cab0[v_ba3c] = 0\n            v_cab0[v_7aad] = 0\n            v_ba3c += 1\n            v_7aad -= 1\n        else:\n            v_cab0[v_ba3c] += 1\n            if v_7aad != v_ba3c:\n                v_cab0[v_7aad] += 1\n            return v_cab0\n    return [1] + (len(v_cab0) - 1) * [0] + [1]"
+    },
+    {
+      "program": "next_permutation",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 4,
+      "mapping": {
+        "i": "v_865c",
+        "j": "v_363b",
+        "next_perm": "v_ee25",
+        "perm": "v_ca65"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [3, 1, 2, 4] == [3, 4, 1, 2]\nE         \nE         At index 1 diff: 1 != 4\nE         Use -v to get more diff",
+      "buggy_code": "def next_permutation(v_ca65):\n    for v_865c in range(len(v_ca65) - 2, -1, -1):\n        if v_ca65[v_865c] < v_ca65[v_865c + 1]:\n            for v_363b in range(len(v_ca65) - 1, v_865c, -1):\n                if v_ca65[v_363b] < v_ca65[v_865c]:\n                    v_ee25 = list(v_ca65)\n                    (v_ee25[v_865c], v_ee25[v_363b]) = (v_ca65[v_363b], v_ca65[v_865c])\n                    v_ee25[v_865c + 1:] = reversed(v_ee25[v_865c + 1:])\n                    return v_ee25",
+      "correct_code": "def next_permutation(v_ca65):\n    for v_865c in range(len(v_ca65) - 2, -1, -1):\n        if v_ca65[v_865c] < v_ca65[v_865c + 1]:\n            for v_363b in range(len(v_ca65) - 1, v_865c, -1):\n                if v_ca65[v_865c] < v_ca65[v_363b]:\n                    v_ee25 = list(v_ca65)\n                    (v_ee25[v_865c], v_ee25[v_363b]) = (v_ca65[v_363b], v_ca65[v_865c])\n                    v_ee25[v_865c + 1:] = reversed(v_ee25[v_865c + 1:])\n                    return v_ee25"
+    },
+    {
+      "program": "pascal",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "c": "v_4a8a",
+        "n": "v_7b8b",
+        "r": "v_4b43",
+        "row": "v_f196",
+        "rows": "v_df34",
+        "upleft": "v_3b96",
+        "upright": "v_1d0c"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [[1], [1]] == [[1], [1, 1]]\nE         \nE         At index 1 diff: [1] != [1, 1]\nE         Use -v to get more diff",
+      "buggy_code": "def pascal(v_7b8b):\n    v_df34 = [[1]]\n    for v_4b43 in range(1, v_7b8b):\n        v_f196 = []\n        for v_4a8a in range(0, v_4b43):\n            v_3b96 = v_df34[v_4b43 - 1][v_4a8a - 1] if v_4a8a > 0 else 0\n            v_1d0c = v_df34[v_4b43 - 1][v_4a8a] if v_4a8a < v_4b43 else 0\n            v_f196.append(v_3b96 + v_1d0c)\n        v_df34.append(v_f196)\n    return v_df34",
+      "correct_code": "def pascal(v_7b8b):\n    v_df34 = [[1]]\n    for v_4b43 in range(1, v_7b8b):\n        v_f196 = []\n        for v_4a8a in range(0, v_4b43 + 1):\n            v_3b96 = v_df34[v_4b43 - 1][v_4a8a - 1] if v_4a8a > 0 else 0\n            v_1d0c = v_df34[v_4b43 - 1][v_4a8a] if v_4a8a < v_4b43 else 0\n            v_f196.append(v_3b96 + v_1d0c)\n        v_df34.append(v_f196)\n    return v_df34"
+    },
+    {
+      "program": "possible_change",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 4,
+      "mapping": {
+        "coins": "v_6884",
+        "first": "v_8b04",
+        "rest": "v_65e8",
+        "total": "v_fbb4"
+      },
+      "collisions": [],
+      "test_summary": "E       ValueError: not enough values to unpack (expected at least 1, got 0)",
+      "buggy_code": "def possible_change(v_6884, v_fbb4):\n    if v_fbb4 == 0:\n        return 1\n    if v_fbb4 < 0:\n        return 0\n    (v_8b04, *v_65e8) = v_6884\n    return possible_change(v_6884, v_fbb4 - v_8b04) + possible_change(v_65e8, v_fbb4)",
+      "correct_code": "def possible_change(v_6884, v_fbb4):\n    if v_fbb4 == 0:\n        return 1\n    if v_fbb4 < 0 or not v_6884:\n        return 0\n    (v_8b04, *v_65e8) = v_6884\n    return possible_change(v_6884, v_fbb4 - v_8b04) + possible_change(v_65e8, v_fbb4)"
+    },
+    {
+      "program": "powerset",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "arr": "v_47c8",
+        "first": "v_8b04",
+        "rest": "v_65e8",
+        "rest_subsets": "v_7dd2",
+        "subset": "v_83e8"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert [['a', 'b', 'c']] == [[], ['c'], [...a', 'c'], ...]\nE         \nE         At index 0 diff: ['a', 'b', 'c'] != []\nE         Right contains 7 more items, first extra item: ['c']\nE         Use -v to get more diff",
+      "buggy_code": "def powerset(v_47c8):\n    if v_47c8:\n        (v_8b04, *v_65e8) = v_47c8\n        v_7dd2 = powerset(v_65e8)\n        return [[v_8b04] + v_83e8 for v_83e8 in v_7dd2]\n    else:\n        return [[]]",
+      "correct_code": "def powerset(v_47c8):\n    if v_47c8:\n        (v_8b04, *v_65e8) = v_47c8\n        v_7dd2 = powerset(v_65e8)\n        return v_7dd2 + [[v_8b04] + v_83e8 for v_83e8 in v_7dd2]\n    else:\n        return [[]]"
+    },
+    {
+      "program": "quicksort",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "arr": "v_47c8",
+        "greater": "v_7b8d",
+        "lesser": "v_e788",
+        "pivot": "v_dca7",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [1, 2, 3, 4, 5, 6, ...] == [1, 1, 2, 3, 3, 3, ...]\nE         \nE         At index 1 diff: 2 != 1\nE         Right contains 7 more items, first extra item: 5\nE         Use -v to get more diff",
+      "buggy_code": "def quicksort(v_47c8):\n    if not v_47c8:\n        return []\n    v_dca7 = v_47c8[0]\n    v_e788 = quicksort([v_9dd4 for v_9dd4 in v_47c8[1:] if v_9dd4 < v_dca7])\n    v_7b8d = quicksort([v_9dd4 for v_9dd4 in v_47c8[1:] if v_9dd4 > v_dca7])\n    return v_e788 + [v_dca7] + v_7b8d",
+      "correct_code": "def quicksort(v_47c8):\n    if not v_47c8:\n        return []\n    v_dca7 = v_47c8[0]\n    v_e788 = quicksort([v_9dd4 for v_9dd4 in v_47c8[1:] if v_9dd4 < v_dca7])\n    v_7b8d = quicksort([v_9dd4 for v_9dd4 in v_47c8[1:] if v_9dd4 >= v_dca7])\n    return v_e788 + [v_dca7] + v_7b8d"
+    },
+    {
+      "program": "reverse_linked_list",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "nextnode": "v_8bf8",
+        "node": "v_36c4",
+        "prevnode": "v_da60"
+      },
+      "collisions": [],
+      "test_summary": "E       assert None == <node.Node object at 0x000002161DA13640>",
+      "buggy_code": "def reverse_linked_list(v_36c4):\n    v_da60 = None\n    while v_36c4:\n        v_8bf8 = v_36c4.successor\n        v_36c4.successor = v_da60\n        v_36c4 = v_8bf8\n    return v_da60",
+      "correct_code": "def reverse_linked_list(v_36c4):\n    v_da60 = None\n    while v_36c4:\n        v_8bf8 = v_36c4.successor\n        v_36c4.successor = v_da60\n        v_da60 = v_36c4\n        v_36c4 = v_8bf8\n    return v_da60"
+    },
+    {
+      "program": "rpn_eval",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 6,
+      "mapping": {
+        "a": "v_0cc1",
+        "b": "v_92eb",
+        "stack": "v_fac2",
+        "symbol": "v_97bf",
+        "token": "v_94a0",
+        "tokens": "v_25d7"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert 0.25 == 4.0\nE        +  where 0.25 = rpn_eval(*[[3.0, 5.0, '+', 2.0, '/']])",
+      "buggy_code": "def rpn_eval(v_25d7):\n\n    def op(v_97bf, v_0cc1, v_92eb):\n        return {'+': lambda v_0cc1, v_92eb: v_0cc1 + v_92eb, '-': lambda v_0cc1, v_92eb: v_0cc1 - v_92eb, '*': lambda v_0cc1, v_92eb: v_0cc1 * v_92eb, '/': lambda v_0cc1, v_92eb: v_0cc1 / v_92eb}[v_97bf](v_0cc1, v_92eb)\n    v_fac2 = []\n    for v_94a0 in v_25d7:\n        if isinstance(v_94a0, float):\n            v_fac2.append(v_94a0)\n        else:\n            v_0cc1 = v_fac2.pop()\n            v_92eb = v_fac2.pop()\n            v_fac2.append(op(v_94a0, v_0cc1, v_92eb))\n    return v_fac2.pop()",
+      "correct_code": "def rpn_eval(v_25d7):\n\n    def op(v_97bf, v_0cc1, v_92eb):\n        return {'+': lambda v_0cc1, v_92eb: v_0cc1 + v_92eb, '-': lambda v_0cc1, v_92eb: v_0cc1 - v_92eb, '*': lambda v_0cc1, v_92eb: v_0cc1 * v_92eb, '/': lambda v_0cc1, v_92eb: v_0cc1 / v_92eb}[v_97bf](v_0cc1, v_92eb)\n    v_fac2 = []\n    for v_94a0 in v_25d7:\n        if isinstance(v_94a0, float):\n            v_fac2.append(v_94a0)\n        else:\n            v_0cc1 = v_fac2.pop()\n            v_92eb = v_fac2.pop()\n            v_fac2.append(op(v_94a0, v_92eb, v_0cc1))\n    return v_fac2.pop()"
+    },
+    {
+      "program": "shortest_path_length",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 16,
+      "mapping": {
+        "a": "v_0cc1",
+        "b": "v_92eb",
+        "dist": "v_2a6d",
+        "dist_node": "v_a6bb",
+        "distance": "v_a74e",
+        "goalnode": "v_7f12",
+        "i": "v_865c",
+        "length_by_edge": "v_3320",
+        "nextnode": "v_8bf8",
+        "node": "v_36c4",
+        "node_heap": "v_deeb",
+        "startnode": "v_8412",
+        "tpl": "v_4f2a",
+        "unvisited_nodes": "v_8895",
+        "visited_nodes": "v_b142",
+        "wanted_node": "v_7014"
+      },
+      "collisions": [],
+      "test_summary": "E       assert 1 == 4",
+      "buggy_code": "from heapq import *\n\ndef shortest_path_length(v_3320, v_8412, v_7f12):\n    v_8895 = []\n    heappush(v_8895, (0, v_8412))\n    v_b142 = set()\n    while len(v_8895) > 0:\n        (v_a74e, v_36c4) = heappop(v_8895)\n        if v_36c4 is v_7f12:\n            return v_a74e\n        v_b142.add(v_36c4)\n        for v_8bf8 in v_36c4.successors:\n            if v_8bf8 in v_b142:\n                continue\n            insert_or_update(v_8895, (min(get(v_8895, v_8bf8) or float('inf'), get(v_8895, v_8bf8) + v_3320[v_36c4, v_8bf8]), v_8bf8))\n    return float('inf')\n\ndef get(v_deeb, v_7014):\n    for (v_2a6d, v_36c4) in v_deeb:\n        if v_36c4 == v_7014:\n            return v_2a6d\n    return 0\n\ndef insert_or_update(v_deeb, v_a6bb):\n    (v_2a6d, v_36c4) = v_a6bb\n    for (v_865c, v_4f2a) in enumerate(v_deeb):\n        (v_0cc1, v_92eb) = v_4f2a\n        if v_92eb == v_36c4:\n            v_deeb[v_865c] = v_a6bb\n            return None\n    heappush(v_deeb, v_a6bb)\n    return None",
+      "correct_code": "from heapq import *\n\ndef shortest_path_length(v_3320, v_8412, v_7f12):\n    v_8895 = []\n    heappush(v_8895, (0, v_8412))\n    v_b142 = set()\n    while len(v_8895) > 0:\n        (v_a74e, v_36c4) = heappop(v_8895)\n        if v_36c4 is v_7f12:\n            return v_a74e\n        v_b142.add(v_36c4)\n        for v_8bf8 in v_36c4.successors:\n            if v_8bf8 in v_b142:\n                continue\n            insert_or_update(v_8895, (min(get(v_8895, v_8bf8) or float('inf'), v_a74e + v_3320[v_36c4, v_8bf8]), v_8bf8))\n    return float('inf')\n\ndef get(v_deeb, v_7014):\n    for (v_2a6d, v_36c4) in v_deeb:\n        if v_36c4 == v_7014:\n            return v_2a6d\n    return 0\n\ndef insert_or_update(v_deeb, v_a6bb):\n    (v_2a6d, v_36c4) = v_a6bb\n    for (v_865c, v_4f2a) in enumerate(v_deeb):\n        (v_0cc1, v_92eb) = v_4f2a\n        if v_92eb == v_36c4:\n            v_deeb[v_865c] = v_a6bb\n            return None\n    heappush(v_deeb, v_a6bb)\n    return None"
+    },
+    {
+      "program": "shortest_path_lengths",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 6,
+      "mapping": {
+        "i": "v_865c",
+        "j": "v_363b",
+        "k": "v_8ce4",
+        "length_by_edge": "v_3320",
+        "length_by_path": "v_dd02",
+        "n": "v_7b8b"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert defaultdict(<..., (5, 4): -1}) == {(0, 0): 0, (...3, 3): 0, ...}\nE         \nE         Omitting 14 identical items, use -vv to show\nE         Differing items:\nE         {(4, 0): 4} != {(4, 0): inf}\nE         {(4, 3): -5} != {(4, 3): inf}\nE         {(5, 4): -1} != {(5, 4): inf}\nE         {(0, 2): -1} != {(0, 2): 3}...\nE         \nE         ...Full output truncated, use ",
+      "buggy_code": "from collections import defaultdict\n\ndef shortest_path_lengths(v_7b8b, v_3320):\n    v_dd02 = defaultdict(lambda : float('inf'))\n    v_dd02.update({(v_865c, v_865c): 0 for v_865c in range(v_7b8b)})\n    v_dd02.update(v_3320)\n    for v_8ce4 in range(v_7b8b):\n        for v_865c in range(v_7b8b):\n            for v_363b in range(v_7b8b):\n                v_dd02[v_865c, v_363b] = min(v_dd02[v_865c, v_363b], v_dd02[v_865c, v_8ce4] + v_dd02[v_363b, v_8ce4])\n    return v_dd02",
+      "correct_code": "from collections import defaultdict\n\ndef shortest_path_lengths(v_7b8b, v_3320):\n    v_dd02 = defaultdict(lambda : float('inf'))\n    v_dd02.update({(v_865c, v_865c): 0 for v_865c in range(v_7b8b)})\n    v_dd02.update(v_3320)\n    for v_8ce4 in range(v_7b8b):\n        for v_865c in range(v_7b8b):\n            for v_363b in range(v_7b8b):\n                v_dd02[v_865c, v_363b] = min(v_dd02[v_865c, v_363b], v_dd02[v_865c, v_8ce4] + v_dd02[v_8ce4, v_363b])\n    return v_dd02"
+    },
+    {
+      "program": "shortest_paths",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 7,
+      "mapping": {
+        "i": "v_865c",
+        "source": "v_36cd",
+        "u": "v_7b77",
+        "v": "v_9e36",
+        "weight": "v_7eda",
+        "weight_by_edge": "v_ccef",
+        "weight_by_node": "v_3926"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert {'B': inf, 'C...'D': inf, ...} == {'A': 0, 'C':..., 'E': 5, ...}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'F': inf} != {'F': 4}\nE         {'B': inf} != {'B': 1}\nE         {'D': inf} != {'D': 10}\nE         {'E': inf} != {'E': 5}\nE         {'C': inf} != {'C': 3}\nE         Use -v to get more diff",
+      "buggy_code": "def shortest_paths(v_36cd, v_ccef):\n    v_3926 = {v_9e36: float('inf') for (v_7b77, v_9e36) in v_ccef}\n    v_3926[v_36cd] = 0\n    for v_865c in range(len(v_3926) - 1):\n        for ((v_7b77, v_9e36), v_7eda) in v_ccef.items():\n            v_ccef[v_7b77, v_9e36] = min(v_3926[v_7b77] + v_7eda, v_3926[v_9e36])\n    return v_3926",
+      "correct_code": "def shortest_paths(v_36cd, v_ccef):\n    v_3926 = {v_9e36: float('inf') for (v_7b77, v_9e36) in v_ccef}\n    v_3926[v_36cd] = 0\n    for v_865c in range(len(v_3926) - 1):\n        for ((v_7b77, v_9e36), v_7eda) in v_ccef.items():\n            v_3926[v_9e36] = min(v_3926[v_7b77] + v_7eda, v_3926[v_9e36])\n    return v_3926"
+    },
+    {
+      "program": "shunting_yard",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "opstack": "v_c97a",
+        "precedence": "v_ffbd",
+        "rpntokens": "v_d0c1",
+        "token": "v_94a0",
+        "tokens": "v_25d7"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert [10, 5, 2] == [10, 5, '-', 2, '-']\nE         \nE         At index 2 diff: 2 != '-'\nE         Right contains 2 more items, first extra item: 2\nE         Use -v to get more diff",
+      "buggy_code": "def shunting_yard(v_25d7):\n    v_ffbd = {'+': 1, '-': 1, '*': 2, '/': 2}\n    v_d0c1 = []\n    v_c97a = []\n    for v_94a0 in v_25d7:\n        if isinstance(v_94a0, int):\n            v_d0c1.append(v_94a0)\n        else:\n            while v_c97a and v_ffbd[v_94a0] <= v_ffbd[v_c97a[-1]]:\n                v_d0c1.append(v_c97a.pop())\n    while v_c97a:\n        v_d0c1.append(v_c97a.pop())\n    return v_d0c1",
+      "correct_code": "def shunting_yard(v_25d7):\n    v_ffbd = {'+': 1, '-': 1, '*': 2, '/': 2}\n    v_d0c1 = []\n    v_c97a = []\n    for v_94a0 in v_25d7:\n        if isinstance(v_94a0, int):\n            v_d0c1.append(v_94a0)\n        else:\n            while v_c97a and v_ffbd[v_94a0] <= v_ffbd[v_c97a[-1]]:\n                v_d0c1.append(v_c97a.pop())\n            v_c97a.append(v_94a0)\n    while v_c97a:\n        v_d0c1.append(v_c97a.pop())\n    return v_d0c1"
+    },
+    {
+      "program": "sieve",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "n": "v_7b8b",
+        "p": "v_8387",
+        "primes": "v_48d9"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [] == [2]\nE         \nE         Right contains one more item: 2\nE         Use -v to get more diff",
+      "buggy_code": "def sieve(max):\n    v_48d9 = []\n    for v_7b8b in range(2, max + 1):\n        if any((v_7b8b % v_8387 > 0 for v_8387 in v_48d9)):\n            v_48d9.append(v_7b8b)\n    return v_48d9",
+      "correct_code": "def sieve(max):\n    v_48d9 = []\n    for v_7b8b in range(2, max + 1):\n        if all((v_7b8b % v_8387 > 0 for v_8387 in v_48d9)):\n            v_48d9.append(v_7b8b)\n    return v_48d9"
+    },
+    {
+      "program": "sqrt",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "timeout",
+      "correct_status": "pass",
+      "n_renamed": 3,
+      "mapping": {
+        "approx": "v_41ac",
+        "epsilon": "v_3cd3",
+        "x": "v_9dd4"
+      },
+      "collisions": [],
+      "test_summary": "The test did not finish within 10 seconds.",
+      "buggy_code": "def sqrt(v_9dd4, v_3cd3):\n    v_41ac = v_9dd4 / 2\n    while abs(v_9dd4 - v_41ac) > v_3cd3:\n        v_41ac = 0.5 * (v_41ac + v_9dd4 / v_41ac)\n    return v_41ac",
+      "correct_code": "def sqrt(v_9dd4, v_3cd3):\n    v_41ac = v_9dd4 / 2\n    while abs(v_9dd4 - v_41ac ** 2) > v_3cd3:\n        v_41ac = 0.5 * (v_41ac + v_9dd4 / v_41ac)\n    return v_41ac"
+    },
+    {
+      "program": "subsequences",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 6,
+      "mapping": {
+        "a": "v_0cc1",
+        "b": "v_92eb",
+        "i": "v_865c",
+        "k": "v_8ce4",
+        "rest": "v_65e8",
+        "ret": "v_2cb9"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [] == [[1, 2, 3], [...4], [2, 3, 4]]\nE         \nE         Right contains 4 more items, first extra item: [1, 2, 3]\nE         Use -v to get more diff",
+      "buggy_code": "def subsequences(v_0cc1, v_92eb, v_8ce4):\n    if v_8ce4 == 0:\n        return []\n    v_2cb9 = []\n    for v_865c in range(v_0cc1, v_92eb + 1 - v_8ce4):\n        v_2cb9.extend(([v_865c] + v_65e8 for v_65e8 in subsequences(v_865c + 1, v_92eb, v_8ce4 - 1)))\n    return v_2cb9",
+      "correct_code": "def subsequences(v_0cc1, v_92eb, v_8ce4):\n    if v_8ce4 == 0:\n        return [[]]\n    v_2cb9 = []\n    for v_865c in range(v_0cc1, v_92eb + 1 - v_8ce4):\n        v_2cb9.extend(([v_865c] + v_65e8 for v_65e8 in subsequences(v_865c + 1, v_92eb, v_8ce4 - 1)))\n    return v_2cb9"
+    },
+    {
+      "program": "to_base",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "alphabet": "v_cafc",
+        "b": "v_92eb",
+        "i": "v_865c",
+        "num": "v_0fc3",
+        "result": "v_b4a8"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert 'F1' == '1F'\nE         \nE         - 1F\nE         + F1",
+      "buggy_code": "import string\n\ndef to_base(v_0fc3, v_92eb):\n    v_b4a8 = ''\n    v_cafc = string.digits + string.ascii_uppercase\n    while v_0fc3 > 0:\n        v_865c = v_0fc3 % v_92eb\n        v_0fc3 = v_0fc3 // v_92eb\n        v_b4a8 = v_b4a8 + v_cafc[v_865c]\n    return v_b4a8",
+      "correct_code": "import string\n\ndef to_base(v_0fc3, v_92eb):\n    v_b4a8 = ''\n    v_cafc = string.digits + string.ascii_uppercase\n    while v_0fc3 > 0:\n        v_865c = v_0fc3 % v_92eb\n        v_0fc3 = v_0fc3 // v_92eb\n        v_b4a8 = v_cafc[v_865c] + v_b4a8\n    return v_b4a8"
+    },
+    {
+      "program": "topological_ordering",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 4,
+      "mapping": {
+        "nextnode": "v_8bf8",
+        "node": "v_36c4",
+        "nodes": "v_ca15",
+        "ordered_nodes": "v_5d19"
+      },
+      "collisions": [],
+      "test_summary": "E       assert [5, 7, 3, 10] == [5, 7, 3, 11, 8, 10, ...]\nE         \nE         At index 3 diff: 10 != 11\nE         Right contains 4 more items, first extra item: 8\nE         Use -v to get more diff",
+      "buggy_code": "def topological_ordering(v_ca15):\n    v_5d19 = [v_36c4 for v_36c4 in v_ca15 if not v_36c4.incoming_nodes]\n    for v_36c4 in v_5d19:\n        for v_8bf8 in v_36c4.outgoing_nodes:\n            if set(v_5d19).issuperset(v_8bf8.outgoing_nodes) and v_8bf8 not in v_5d19:\n                v_5d19.append(v_8bf8)\n    return v_5d19",
+      "correct_code": "def topological_ordering(v_ca15):\n    v_5d19 = [v_36c4 for v_36c4 in v_ca15 if not v_36c4.incoming_nodes]\n    for v_36c4 in v_5d19:\n        for v_8bf8 in v_36c4.outgoing_nodes:\n            if set(v_5d19).issuperset(v_8bf8.incoming_nodes) and v_8bf8 not in v_5d19:\n                v_5d19.append(v_8bf8)\n    return v_5d19"
+    },
+    {
+      "program": "wrap",
+      "included": true,
+      "reason": "ok",
+      "buggy_status": "fail",
+      "correct_status": "pass",
+      "n_renamed": 5,
+      "mapping": {
+        "cols": "v_07d4",
+        "end": "v_7f02",
+        "line": "v_6438",
+        "lines": "v_980d",
+        "text": "v_1cb2"
+      },
+      "collisions": [],
+      "test_summary": "E       AssertionError: assert ['The leaves ...ound as', ...] == ['The leaves ...ound as', ...]\nE         \nE         Right contains one more item: ' dignity and the higher aims of our existence.'\nE         Use -v to get more diff",
+      "buggy_code": "def wrap(v_1cb2, v_07d4):\n    v_980d = []\n    while len(v_1cb2) > v_07d4:\n        v_7f02 = v_1cb2.rfind(' ', 0, v_07d4 + 1)\n        if v_7f02 == -1:\n            v_7f02 = v_07d4\n        (v_6438, v_1cb2) = (v_1cb2[:v_7f02], v_1cb2[v_7f02:])\n        v_980d.append(v_6438)\n    return v_980d",
+      "correct_code": "def wrap(v_1cb2, v_07d4):\n    v_980d = []\n    while len(v_1cb2) > v_07d4:\n        v_7f02 = v_1cb2.rfind(' ', 0, v_07d4 + 1)\n        if v_7f02 == -1:\n            v_7f02 = v_07d4\n        (v_6438, v_1cb2) = (v_1cb2[:v_7f02], v_1cb2[v_7f02:])\n        v_980d.append(v_6438)\n    v_980d.append(v_1cb2)\n    return v_980d"
+    }
+  ]
+}
