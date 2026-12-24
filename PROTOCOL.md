@@ -1,6 +1,7 @@
 # PROTOCOL
 
-Section 5 of the master prompt, copied word for word. These definitions freeze when Phase 4 is approved.
+Section 5 of the master prompt, copied word for word. FROZEN on 2026-12-24, when the user approved Phase 4
+(tasks.jsonl md5 a18ce81b0c3826fff7285a11a943381f).
 Later changes go under "Deviations" at the end of this file, each with a reason.
 
 ## 5. FROZEN DEFINITIONS

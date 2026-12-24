@@ -1,0 +1,968 @@
+{
+  "config_hash": "7f816c7e1e99",
+  "pool_size": 40,
+  "unavailable": [],
+  "n_fixtype_overrides_changing_a_label": 0,
+  "evidence": [
+    {
+      "target": "bitcount",
+      "condition": "C1",
+      "program": "find_first_in_sorted",
+      "similarity": 0.09363594007490657,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "bitcount",
+      "condition": "C2",
+      "program": "pascal",
+      "similarity": 0.1420319440619673,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "bitcount",
+      "condition": "C3",
+      "program": "get_factors",
+      "similarity": 0.4978664101078205,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "breadth_first_search",
+      "condition": "C1",
+      "program": "topological_ordering",
+      "similarity": 0.30434048612848014,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "breadth_first_search",
+      "condition": "C2",
+      "program": "sqrt",
+      "similarity": 0.07377643501771743,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "breadth_first_search",
+      "condition": "C3",
+      "program": "depth_first_search",
+      "similarity": 0.49324024495633273,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "bucketsort",
+      "condition": "C1",
+      "program": "mergesort",
+      "similarity": 0.30644205343109526,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "bucketsort",
+      "condition": "C2",
+      "program": "sieve",
+      "similarity": 0.1595546427570783,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "bucketsort",
+      "condition": "C3",
+      "program": "kth",
+      "similarity": 0.3924950139227491,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "depth_first_search",
+      "condition": "C1",
+      "program": "reverse_linked_list",
+      "similarity": 0.37588573925260005,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "depth_first_search",
+      "condition": "C2",
+      "program": "shortest_path_length",
+      "similarity": 0.4790433955340799,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "depth_first_search",
+      "condition": "C3",
+      "program": "breadth_first_search",
+      "similarity": 0.49324024495633273,
+      "is_top1": true,
+      "fixtype": "condition"
+    },
+    {
+      "target": "detect_cycle",
+      "condition": "C1",
+      "program": "breadth_first_search",
+      "similarity": 0.20232788500110047,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "detect_cycle",
+      "condition": "C2",
+      "program": "pascal",
+      "similarity": 0.04614294922142304,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "detect_cycle",
+      "condition": "C3",
+      "program": "reverse_linked_list",
+      "similarity": 0.32898058452464035,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "find_first_in_sorted",
+      "condition": "C1",
+      "program": "quicksort",
+      "similarity": 0.3045936633221617,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "find_first_in_sorted",
+      "condition": "C2",
+      "program": "pascal",
+      "similarity": 0.11605413200138945,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "find_first_in_sorted",
+      "condition": "C3",
+      "program": "find_in_sorted",
+      "similarity": 0.5698717871955303,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "find_in_sorted",
+      "condition": "C1",
+      "program": "hanoi",
+      "similarity": 0.3632208890129558,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "find_in_sorted",
+      "condition": "C2",
+      "program": "sqrt",
+      "similarity": 0.15188404440857062,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "find_in_sorted",
+      "condition": "C3",
+      "program": "find_first_in_sorted",
+      "similarity": 0.5698717871955303,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "flatten",
+      "condition": "C1",
+      "program": "kth",
+      "similarity": 0.3252056504989105,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "flatten",
+      "condition": "C2",
+      "program": "quicksort",
+      "similarity": 0.35319389365349096,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "flatten",
+      "condition": "C3",
+      "program": "quicksort",
+      "similarity": 0.35319389365349096,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "gcd",
+      "condition": "C1",
+      "program": "longest_common_subsequence",
+      "similarity": 0.6780093524360891,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "gcd",
+      "condition": "C2",
+      "program": "pascal",
+      "similarity": 0.07204249976192804,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "gcd",
+      "condition": "C3",
+      "program": "subsequences",
+      "similarity": 0.4165383603153555,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "get_factors",
+      "condition": "C1",
+      "program": "subsequences",
+      "similarity": 0.30578759122262117,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "get_factors",
+      "condition": "C2",
+      "program": "bucketsort",
+      "similarity": 0.3181799319214362,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "get_factors",
+      "condition": "C3",
+      "program": "bitcount",
+      "similarity": 0.4978664101078205,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "hanoi",
+      "condition": "C1",
+      "program": "find_in_sorted",
+      "similarity": 0.3632208890129558,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "hanoi",
+      "condition": "C2",
+      "program": "levenshtein",
+      "similarity": 0.12873245855262544,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "hanoi",
+      "condition": "C3",
+      "program": "wrap",
+      "similarity": 0.2414187782280011,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "is_valid_parenthesization",
+      "condition": "C1",
+      "program": "get_factors",
+      "similarity": 0.13783768644620717,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "is_valid_parenthesization",
+      "condition": "C2",
+      "program": "levenshtein",
+      "similarity": 0.13142567234664226,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "is_valid_parenthesization",
+      "condition": "C3",
+      "program": "shunting_yard",
+      "similarity": 0.18333783719933378,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "kheapsort",
+      "condition": "C1",
+      "program": "bucketsort",
+      "similarity": 0.2536793739195763,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "kheapsort",
+      "condition": "C2",
+      "program": "bitcount",
+      "similarity": 0.04543036628557759,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "kheapsort",
+      "condition": "C3",
+      "program": "flatten",
+      "similarity": 0.2893185405580671,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "knapsack",
+      "condition": "C1",
+      "program": "quicksort",
+      "similarity": 0.16678038787273936,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "knapsack",
+      "condition": "C2",
+      "program": "sieve",
+      "similarity": 0.15133267638584227,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "knapsack",
+      "condition": "C3",
+      "program": "lcs_length",
+      "similarity": 0.40340884429808677,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "kth",
+      "condition": "C1",
+      "program": "flatten",
+      "similarity": 0.3252056504989105,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "kth",
+      "condition": "C2",
+      "program": "lis",
+      "similarity": 0.19687802122254722,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "kth",
+      "condition": "C3",
+      "program": "quicksort",
+      "similarity": 0.5581267163627103,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "lcs_length",
+      "condition": "C1",
+      "program": "get_factors",
+      "similarity": 0.29439065433872535,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "lcs_length",
+      "condition": "C2",
+      "program": "flatten",
+      "similarity": 0.14094639900315176,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "lcs_length",
+      "condition": "C3",
+      "program": "knapsack",
+      "similarity": 0.40340884429808677,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "levenshtein",
+      "condition": "C1",
+      "program": "shortest_paths",
+      "similarity": 0.27356976602525623,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "levenshtein",
+      "condition": "C2",
+      "program": "wrap",
+      "similarity": 0.17075548466655752,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "levenshtein",
+      "condition": "C3",
+      "program": "longest_common_subsequence",
+      "similarity": 0.24151532585229055,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "lis",
+      "condition": "C1",
+      "program": "shortest_path_lengths",
+      "similarity": 0.21912075423495309,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "lis",
+      "condition": "C2",
+      "program": "levenshtein",
+      "similarity": 0.16088298362487308,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "lis",
+      "condition": "C3",
+      "program": "mergesort",
+      "similarity": 0.2966094582202299,
+      "is_top1": true,
+      "fixtype": "condition"
+    },
+    {
+      "target": "longest_common_subsequence",
+      "condition": "C1",
+      "program": "gcd",
+      "similarity": 0.6780093524360891,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "longest_common_subsequence",
+      "condition": "C2",
+      "program": "flatten",
+      "similarity": 0.11054112374612768,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "longest_common_subsequence",
+      "condition": "C3",
+      "program": "subsequences",
+      "similarity": 0.45655677032325825,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "max_sublist_sum",
+      "condition": "C1",
+      "program": "kth",
+      "similarity": 0.1926614691938095,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "max_sublist_sum",
+      "condition": "C2",
+      "program": "find_first_in_sorted",
+      "similarity": 0.16433126505715395,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "max_sublist_sum",
+      "condition": "C3",
+      "program": "quicksort",
+      "similarity": 0.20276364301972438,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "mergesort",
+      "condition": "C1",
+      "program": "next_permutation",
+      "similarity": 0.3131833877294359,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "mergesort",
+      "condition": "C2",
+      "program": "subsequences",
+      "similarity": 0.24323090424700708,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "mergesort",
+      "condition": "C3",
+      "program": "knapsack",
+      "similarity": 0.34219068225162597,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "minimum_spanning_tree",
+      "condition": "C1",
+      "program": "shortest_path_length",
+      "similarity": 0.21651670961806072,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "minimum_spanning_tree",
+      "condition": "C2",
+      "program": "to_base",
+      "similarity": 0.05979581920505789,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "minimum_spanning_tree",
+      "condition": "C3",
+      "program": "shortest_paths",
+      "similarity": 0.4841189338381146,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "next_palindrome",
+      "condition": "C1",
+      "program": "get_factors",
+      "similarity": 0.19321819482767855,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "next_palindrome",
+      "condition": "C2",
+      "program": "powerset",
+      "similarity": 0.15763288869504843,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "next_palindrome",
+      "condition": "C3",
+      "program": "mergesort",
+      "similarity": 0.1903971734744853,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "next_permutation",
+      "condition": "C1",
+      "program": "mergesort",
+      "similarity": 0.3131833877294359,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "next_permutation",
+      "condition": "C2",
+      "program": "get_factors",
+      "similarity": 0.3083834496595849,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "next_permutation",
+      "condition": "C3",
+      "program": "knapsack",
+      "similarity": 0.38144636334720305,
+      "is_top1": true,
+      "fixtype": "operator"
+    },
+    {
+      "target": "pascal",
+      "condition": "C1",
+      "program": "next_permutation",
+      "similarity": 0.18791068768529975,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "pascal",
+      "condition": "C2",
+      "program": "shortest_path_lengths",
+      "similarity": 0.1948157662206761,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "pascal",
+      "condition": "C3",
+      "program": "get_factors",
+      "similarity": 0.2595702040593792,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "possible_change",
+      "condition": "C1",
+      "program": "mergesort",
+      "similarity": 0.11125535621074473,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "possible_change",
+      "condition": "C2",
+      "program": "next_palindrome",
+      "similarity": 0.07294855125064549,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "possible_change",
+      "condition": "C3",
+      "program": "powerset",
+      "similarity": 0.25295410458959255,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "powerset",
+      "condition": "C1",
+      "program": "subsequences",
+      "similarity": 0.2766688744540153,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "powerset",
+      "condition": "C2",
+      "program": "gcd",
+      "similarity": 0.10254230432177182,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "powerset",
+      "condition": "C3",
+      "program": "bucketsort",
+      "similarity": 0.3297580464587476,
+      "is_top1": true,
+      "fixtype": "condition"
+    },
+    {
+      "target": "quicksort",
+      "condition": "C1",
+      "program": "find_first_in_sorted",
+      "similarity": 0.3045936633221617,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "quicksort",
+      "condition": "C2",
+      "program": "gcd",
+      "similarity": 0.0693446891317062,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "quicksort",
+      "condition": "C3",
+      "program": "kth",
+      "similarity": 0.5581267163627103,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "reverse_linked_list",
+      "condition": "C1",
+      "program": "depth_first_search",
+      "similarity": 0.37588573925260005,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "reverse_linked_list",
+      "condition": "C2",
+      "program": "shunting_yard",
+      "similarity": 0.08075492081111207,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "reverse_linked_list",
+      "condition": "C3",
+      "program": "topological_ordering",
+      "similarity": 0.3739029570396995,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "rpn_eval",
+      "condition": "C1",
+      "program": "longest_common_subsequence",
+      "similarity": 0.675680627862131,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "rpn_eval",
+      "condition": "C2",
+      "program": "flatten",
+      "similarity": 0.12477556732739764,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "rpn_eval",
+      "condition": "C3",
+      "program": "subsequences",
+      "similarity": 0.4207460959007029,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "shortest_path_length",
+      "condition": "C1",
+      "program": "shortest_path_lengths",
+      "similarity": 0.29318618557379045,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "shortest_path_length",
+      "condition": "C2",
+      "program": "levenshtein",
+      "similarity": 0.22867490322140652,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "shortest_path_length",
+      "condition": "C3",
+      "program": "depth_first_search",
+      "similarity": 0.4790433955340799,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "shortest_path_lengths",
+      "condition": "C1",
+      "program": "shortest_path_length",
+      "similarity": 0.29318618557379045,
+      "is_top1": false,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "shortest_path_lengths",
+      "condition": "C2",
+      "program": "topological_ordering",
+      "similarity": 0.11675423524214237,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "shortest_path_lengths",
+      "condition": "C3",
+      "program": "get_factors",
+      "similarity": 0.47944322154232616,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "shortest_paths",
+      "condition": "C1",
+      "program": "levenshtein",
+      "similarity": 0.27356976602525623,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "shortest_paths",
+      "condition": "C2",
+      "program": "is_valid_parenthesization",
+      "similarity": 0.10519840812361697,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "shortest_paths",
+      "condition": "C3",
+      "program": "minimum_spanning_tree",
+      "similarity": 0.4841189338381146,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "shunting_yard",
+      "condition": "C1",
+      "program": "wrap",
+      "similarity": 0.1985915513095872,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "shunting_yard",
+      "condition": "C2",
+      "program": "get_factors",
+      "similarity": 0.20372273765200868,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "shunting_yard",
+      "condition": "C3",
+      "program": "rpn_eval",
+      "similarity": 0.36806047807474096,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "sieve",
+      "condition": "C1",
+      "program": "pascal",
+      "similarity": 0.18775765684498424,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "sieve",
+      "condition": "C2",
+      "program": "topological_ordering",
+      "similarity": 0.12497181535192793,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "sieve",
+      "condition": "C3",
+      "program": "get_factors",
+      "similarity": 0.4127689938165147,
+      "is_top1": true,
+      "fixtype": "other"
+    },
+    {
+      "target": "sqrt",
+      "condition": "C1",
+      "program": "bucketsort",
+      "similarity": 0.1480250442693949,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "sqrt",
+      "condition": "C2",
+      "program": "knapsack",
+      "similarity": 0.06626291099988232,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "sqrt",
+      "condition": "C3",
+      "program": "flatten",
+      "similarity": 0.20285214297917853,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "subsequences",
+      "condition": "C1",
+      "program": "get_factors",
+      "similarity": 0.30578759122262117,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "subsequences",
+      "condition": "C2",
+      "program": "sqrt",
+      "similarity": 0.08386770297605263,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "subsequences",
+      "condition": "C3",
+      "program": "longest_common_subsequence",
+      "similarity": 0.45655677032325825,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    },
+    {
+      "target": "to_base",
+      "condition": "C1",
+      "program": "subsequences",
+      "similarity": 0.1832132533850988,
+      "is_top1": false,
+      "fixtype": "other"
+    },
+    {
+      "target": "to_base",
+      "condition": "C2",
+      "program": "knapsack",
+      "similarity": 0.0990220921669406,
+      "is_top1": false,
+      "fixtype": "operator"
+    },
+    {
+      "target": "to_base",
+      "condition": "C3",
+      "program": "mergesort",
+      "similarity": 0.2454100924153614,
+      "is_top1": true,
+      "fixtype": "condition"
+    },
+    {
+      "target": "topological_ordering",
+      "condition": "C1",
+      "program": "breadth_first_search",
+      "similarity": 0.30434048612848014,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "topological_ordering",
+      "condition": "C2",
+      "program": "pascal",
+      "similarity": 0.09640203717905697,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "topological_ordering",
+      "condition": "C3",
+      "program": "reverse_linked_list",
+      "similarity": 0.3739029570396995,
+      "is_top1": true,
+      "fixtype": "insert"
+    },
+    {
+      "target": "wrap",
+      "condition": "C1",
+      "program": "shunting_yard",
+      "similarity": 0.1985915513095872,
+      "is_top1": false,
+      "fixtype": "insert"
+    },
+    {
+      "target": "wrap",
+      "condition": "C2",
+      "program": "bucketsort",
+      "similarity": 0.1509858402481226,
+      "is_top1": false,
+      "fixtype": "condition"
+    },
+    {
+      "target": "wrap",
+      "condition": "C3",
+      "program": "find_in_sorted",
+      "similarity": 0.2661526438420713,
+      "is_top1": true,
+      "fixtype": "call_or_argument"
+    }
+  ]
+}

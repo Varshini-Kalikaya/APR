@@ -32,6 +32,9 @@ from typing import Any, Dict, List, Tuple
 from src.common import (OUTPUTS, append_jsonl, config_hash, get_logger, md5_hex, quixbugs_dir,
                         read_jsonl, start_script, write_json)
 from src.normalize import count_module_strings, ends_with_docstring, normalize_code
+from src.evidence import CONDITIONS, choose_evidence, evidence_table
+from src.fixtype import reference_fixtypes
+from src.prompts import user_prompt
 from src.rename import rename_pair
 from src.run_tests import run_program_tests, make_test_summary, strip_paths, summary_counts
 
@@ -39,6 +42,8 @@ LOG = get_logger("build_tasks")
 SANITY_RUNS = OUTPUTS / "sanity_runs.jsonl"
 SANITY_REPORT = OUTPUTS / "sanity_report.json"
 VARIANTS = OUTPUTS / "variants.json"
+TASKS = OUTPUTS / "tasks.jsonl"
+EVIDENCE = OUTPUTS / "evidence.json"
 VERSIONS = ("raw", "normalized")
 KINDS = ("buggy", "correct")
 
@@ -243,9 +248,131 @@ def run_variants(cfg: Dict[str, Any], workers: int) -> Dict[str, Any]:
     }
 
 
+def build_task_rows(cfg: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Part 2 (Phase 4): one row per (program, variant, condition), and an evidence report.
+
+    Pool and evidence: original variant, normalised code, programs included by sanity (5.4).
+    The renamed variant uses the same evidence and only programs kept in outputs/variants.json.
+    """
+    q = quixbugs_dir(cfg)
+    pool = included_programs()
+    fixtypes, n_overrides = reference_fixtypes()
+    norm = {p: {k: normalize_code(program_source(q, p, k)) for k in KINDS} for p in pool}
+    ev, unavailable = choose_evidence(pool, [norm[p]["buggy"] for p in pool], fixtypes,
+                                      int(cfg["sampling"]["base_seed"]))
+    for p in unavailable:
+        LOG.warning("%s: C1 or C3 unavailable, program skipped", p)
+    sanity = {r["program"]: r for r in json.loads(SANITY_REPORT.read_text(encoding="utf-8"))["programs"]}
+    variants = {r["program"]: r for r in json.loads(VARIANTS.read_text(encoding="utf-8"))["programs"]}
+
+    rows: List[Dict[str, Any]] = []
+    for p in pool:
+        if p in unavailable:
+            continue
+        versions = {"original": (norm[p]["buggy"], norm[p]["correct"], sanity[p]["test_summary"])}
+        if variants.get(p, {}).get("included"):
+            v = variants[p]
+            versions["renamed"] = (v["buggy_code"], v["correct_code"], v["test_summary"])
+        else:
+            LOG.warning("%s: not in the renamed variant (dropped in Phase 3)", p)
+        for variant, (buggy, reference, summary) in versions.items():
+            for cond in CONDITIONS:
+                e = ev[p].get(cond)
+                eb = norm[e.program]["buggy"] if e else None
+                ef = norm[e.program]["correct"] if e else None
+                prompt = user_prompt(buggy, summary, eb, ef)
+                # Leakage checks: the reference fix and its fix type never enter a prompt.
+                # (Fix-type labels are never passed to user_prompt; check no label-like text slipped in.)
+                assert reference not in prompt, f"reference code of {p} leaked into its prompt"
+                assert "fix type" not in prompt.lower() and "fixtype" not in prompt.lower()
+                assert "call_or_argument" not in prompt, f"fix-type label in prompt of {p}"
+                rows.append({
+                    "task_id": f"{p}|{variant}|{cond}", "program": p, "variant": variant,
+                    "condition": cond, "buggy_code": buggy, "reference_code": reference,
+                    "evidence_program": e.program if e else None, "evidence_buggy": eb,
+                    "evidence_fixed": ef, "evidence_fixtype": e.fixtype if e else None,
+                    "evidence_similarity": round(e.similarity, 6) if e else None,
+                    "is_top1": bool(e.is_top1) if e else False,
+                    "reference_fixtype": fixtypes[p], "test_summary": summary, "user_prompt": prompt,
+                })
+    check_tasks(rows)
+    report = {
+        "config_hash": config_hash(cfg), "pool_size": len(pool), "unavailable": unavailable,
+        "n_fixtype_overrides_changing_a_label": n_overrides,
+        "evidence": evidence_table(ev),
+    }
+    return rows, report
+
+
+def check_tasks(rows: List[Dict[str, Any]]) -> None:
+    """Protocol asserts over all task rows (5.4): leave-one-out, C1 same type, C3 different type,
+    C1 != C3, evidence identical across variants, unique task ids, top-1 is C1 xor C3."""
+    assert len({r["task_id"] for r in rows}) == len(rows), "duplicate task_id"
+    by_pc: Dict[Tuple[str, str], set] = {}
+    for r in rows:
+        if r["condition"] == "C0":
+            assert r["evidence_program"] is None and "--- buggy ---" not in r["user_prompt"]
+            continue
+        assert r["evidence_program"] != r["program"], f"leave-one-out: {r['task_id']}"
+        if r["condition"] == "C1":
+            assert r["evidence_fixtype"] == r["reference_fixtype"], r["task_id"]
+        if r["condition"] == "C3":
+            assert r["evidence_fixtype"] != r["reference_fixtype"], r["task_id"]
+        by_pc.setdefault((r["program"], r["condition"]), set()).add(
+            (r["evidence_program"], r["evidence_buggy"], r["evidence_fixed"]))
+    for (p, c), evs in by_pc.items():
+        assert len(evs) == 1, f"evidence differs across variants for {p} {c}"
+    for p in {r["program"] for r in rows}:
+        c1 = next(iter(by_pc[(p, "C1")]))[0]
+        c3 = next(iter(by_pc[(p, "C3")]))[0]
+        assert c1 != c3, f"C1 and C3 are the same program for {p}"
+        tops = [r["condition"] for r in rows
+                if r["program"] == p and r["variant"] == "original" and r["condition"] in ("C1", "C3")
+                and r["is_top1"]]
+        assert len(tops) == 1, f"{p}: top-1 must be exactly one of C1/C3, got {tops}"
+
+
+def write_tasks(rows: List[Dict[str, Any]], force: bool) -> None:
+    """Write TASKS (LF, one JSON per line). Refuse to replace a DIFFERENT existing file unless
+    ``force``, so generation outputs never silently refer to changed tasks."""
+    text = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
+    if TASKS.exists():
+        old = TASKS.read_text(encoding="utf-8")
+        if old == text:
+            print(f"{TASKS} unchanged (md5 {md5_hex(text)})")
+            return
+        if not force:
+            raise SystemExit(f"{TASKS} exists and differs from the rebuilt tasks; "
+                             f"use --force only if no generation has used it")
+    TASKS.write_text(text, encoding="utf-8", newline="\n")
+    print(f"wrote {TASKS} ({len(rows)} rows, md5 {md5_hex(text)})")
+
+
+def print_task_summary(rows: List[Dict[str, Any]], report: Dict[str, Any]) -> None:
+    """Rows per condition, mean similarity of C1/C3, top-1 split, and one full prompt per condition."""
+    print("rows per condition:", dict(sorted(Counter(r["condition"] for r in rows).items())))
+    print("rows per variant:", dict(sorted(Counter(r["variant"] for r in rows).items())))
+    orig = [r for r in rows if r["variant"] == "original"]
+    for c in ("C1", "C2", "C3"):
+        sims = [r["evidence_similarity"] for r in orig if r["condition"] == c]
+        print(f"mean similarity {c}: {sum(sims) / len(sims):.4f} (n={len(sims)})")
+    print("is_top1 (original): C1 =", sum(r["is_top1"] for r in orig if r["condition"] == "C1"),
+          "programs, C3 =", sum(r["is_top1"] for r in orig if r["condition"] == "C3"), "programs")
+    ev = {(r["program"], r["condition"]): r["evidence_program"] for r in orig}
+    progs = sorted({r["program"] for r in orig})
+    print("C2 evidence equal to C1:", sum(ev[(p, "C2")] == ev[(p, "C1")] for p in progs),
+          "| equal to C3:", sum(ev[(p, "C2")] == ev[(p, "C3")] for p in progs))
+    print("unavailable programs:", report["unavailable"])
+    example = progs[0]
+    for c in CONDITIONS:
+        r = next(r for r in orig if r["program"] == example and r["condition"] == c)
+        print(f"\n===== FULL PROMPT {r['task_id']} =====\n{r['user_prompt']}\n===== END =====")
+
+
 def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["sanity", "variants"])
+    ap.add_argument("step", choices=["sanity", "variants", "tasks"])
+    ap.add_argument("--force", action="store_true", help="tasks: replace a different tasks.jsonl")
     ap.add_argument("--workers", type=int, default=None)
     args = ap.parse_args(argv)
     cfg = start_script("build_tasks")
@@ -265,6 +392,11 @@ def main(argv: List[str] | None = None) -> int:
         for key in ("n_programs", "n_included", "dropped", "status_counts", "collisions",
                     "programs_with_no_renamed_name"):
             print(f"{key}: {report[key]}")
+    elif args.step == "tasks":
+        rows, report = build_task_rows(cfg)
+        write_json(EVIDENCE, report)
+        write_tasks(rows, args.force)
+        print_task_summary(rows, report)
     return 0
 
 
