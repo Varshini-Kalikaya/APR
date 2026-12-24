@@ -34,8 +34,8 @@ Notebook settings: **Accelerator GPU T4 x2**, **Internet on**. Run one cell afte
 **Cell 1: get the code.** Use either a Git remote of this repo or a Kaggle Dataset uploaded from
 a zip of the repo.
 ```
-# a) from a Git remote (a private repo needs a token in Kaggle Secrets):
-!git clone https://github.com/<your-account>/evidence-sycophancy-apr.git /kaggle/working/esapr
+# a) from a Git remote (public repo; a private one needs a token in Kaggle Secrets):
+!git clone https://github.com/Varshini-Kalikaya/APR.git /kaggle/working/esapr
 # b) or from a Kaggle Dataset named esapr-code holding the repo folder:
 # !cp -r /kaggle/input/esapr-code/evidence-sycophancy-apr /kaggle/working/esapr
 %cd /kaggle/working/esapr
