@@ -1,6 +1,8 @@
 # Generation only (Kaggle, 2x T4, fp16). Install on top of requirements.txt.
-# Versions are pinned in Phase 5, once they are tested on Kaggle.
-vllm
-transformers
-bitsandbytes
-accelerate
+# Pinned to the versions of the accepted smoke test (Kaggle, Python 3.13.16, 2026-12-24).
+vllm==0.35.0
+torch==2.14.0
+transformers==5.20.2
+accelerate==1.15.0
+bitsandbytes==0.51.0
+huggingface_hub==2.8.0

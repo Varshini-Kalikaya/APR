@@ -29,7 +29,9 @@ py -3.10 -m venv .venv                                   # Linux: python3.10 -m 
 
 ## Generation on Kaggle (Phase 5)
 Generation needs only the code and `outputs/tasks.jsonl` (committed). It does not need QuixBugs.
-Notebook settings: **Accelerator GPU T4 x2**, **Internet on**. Run one cell after another.
+Notebook settings: **Accelerator GPU T4 x2**, **Internet on** (both need a phone-verified Kaggle account).
+After changing them, restart the session; `nvidia-smi` must list two Tesla T4 before you go on.
+Tested on Kaggle with Python 3.13.16, vLLM 0.35.0 and torch 2.14.0 (`requirements-gpu.txt`). Run one cell after another.
 
 **Cell 1: get the code.** Use either a Git remote of this repo or a Kaggle Dataset uploaded from
 a zip of the repo.
