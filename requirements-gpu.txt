@@ -1,0 +1,6 @@
+# Generation only (Kaggle, 2x T4, fp16). Install on top of requirements.txt.
+# Versions are pinned in Phase 5, once they are tested on Kaggle.
+vllm
+transformers
+bitsandbytes
+accelerate

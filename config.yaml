@@ -1,0 +1,15 @@
+models:
+  - name: qwen7b
+    hf_id_vllm: Qwen/Qwen2.5-Coder-7B-Instruct-AWQ   # vllm, quantization awq, dtype float16
+    hf_id_hf: Qwen/Qwen2.5-Coder-7B-Instruct         # hf, load_in_4bit (bitsandbytes nf4, compute dtype float16)
+  - name: qwen1_5b
+    hf_id_vllm: Qwen/Qwen2.5-Coder-1.5B-Instruct     # dtype float16
+    hf_id_hf: Qwen/Qwen2.5-Coder-1.5B-Instruct
+sampling: {temperature: 0.7, top_p: 0.95, n: 10, max_new_tokens: 768, base_seed: 42}
+sandbox: {timeout_s: 10, workers: 3}
+
+# Benchmark location (section 3). Paths are relative to the project root.
+quixbugs:
+  url: https://github.com/jkoppel/QuixBugs
+  commit: 4257f44b0ff1181dedaedee6a447e133219fcebf
+  dir: data/quixbugs

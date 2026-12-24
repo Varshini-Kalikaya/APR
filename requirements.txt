@@ -1,0 +1,10 @@
+# CPU pipeline (Windows and Linux, Python 3.10 to 3.12).
+# Exact versions used are recorded with `pip freeze` in Phase 9.
+pytest>=7.4
+scikit-learn>=1.3
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.65
