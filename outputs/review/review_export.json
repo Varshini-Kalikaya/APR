@@ -1,0 +1,38 @@
+{
+  "unique_items": 274,
+  "pool_per_condition": {
+    "C0": 143,
+    "C1": 104,
+    "C2": 92,
+    "C3": 86
+  },
+  "quota_per_condition": {
+    "C0": 15,
+    "C1": 15,
+    "C2": 15,
+    "C3": 15
+  },
+  "selected_per_condition": {
+    "C0": 15,
+    "C1": 15,
+    "C2": 15,
+    "C3": 15
+  },
+  "shortfall_before_refill": {},
+  "selected": 60,
+  "needs_review_samples": 1117,
+  "samples_per_condition": {
+    "C0": 337,
+    "C1": 284,
+    "C2": 254,
+    "C3": 242
+  },
+  "selected_programs": 29,
+  "selected_per_variant": {
+    "original": 42,
+    "renamed": 18
+  },
+  "occurrences_covered": 280,
+  "max_items": 60,
+  "seed": 42
+}

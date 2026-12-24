@@ -407,7 +407,7 @@ def fig_pass_rate(summary: List[Dict[str, Any]], path: Path) -> None:
     axes[0][0].set_ylabel("Pass rate (mean over programs)")
     fig.suptitle("Pass rate by condition (95 % bootstrap CI over programs)", fontsize=10, x=0.01, ha="left")
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})  # no timestamp: byte-reproducible
     plt.close(fig)
 
 
@@ -445,7 +445,7 @@ def fig_follow_misled(effects: List[Dict[str, Any]], path: Path) -> None:
     handles, names = axes[0][0].get_legend_handles_labels()
     fig.legend(handles, names, loc="upper left", bbox_to_anchor=(0.01, 0.955), ncol=2, fontsize=7.5, frameon=False)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})  # no timestamp: byte-reproducible
     plt.close(fig)
 
 
@@ -469,7 +469,7 @@ def fig_g_groups(groups: List[Dict[str, Any]], path: Path) -> None:
     axes[0][0].set_ylabel("G (mean over programs)")
     fig.suptitle("G in C3 by outcome (95 % CI; n = programs)", fontsize=10, x=0.01, ha="left")
     fig.tight_layout()
-    fig.savefig(path)
+    fig.savefig(path, metadata={"CreationDate": None})  # no timestamp: byte-reproducible
     plt.close(fig)
 
 

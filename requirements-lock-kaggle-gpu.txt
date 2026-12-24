@@ -1,0 +1,19 @@
+# Kaggle GPU packages, as printed (filtered with grep) in the accepted Phase 5 smoke test,
+# Python 3.13.16, 2x Tesla T4. NOT a full pip freeze: README Cell 3 now writes the full one to
+# outputs/pip_freeze_kaggle.txt on the next Kaggle run.
+accelerate==1.15.0
+bitsandbytes==0.51.0
+huggingface_hub==2.8.0
+torch==2.14.0
+torch_c_dlpack_ext==0.1.5
+torchao==0.10.0
+torchaudio==2.11.1
+torchcodec==1.0.0
+torchdata==0.11.0
+torchinfo==1.8.0
+torchmetrics==1.9.0
+torchsummary==1.5.1
+torchtune==0.6.1
+torchvision==0.29.2
+transformers==5.20.2
+vllm==0.35.0
