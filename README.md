@@ -185,8 +185,10 @@ All per (model, variant); the unit of analysis is the program (see `src/analyze.
   code, stratified by condition (15 each). The condition, model and evidence are hidden, and the
   order is shuffled. The `verdict` and `notes` columns are EMPTY.
 - `review_items.md`: the same items, readable (diff, patch, reference, buggy program).
-- `review_key.csv`: review_id -> every sample (model, condition) with that patch. **Reviewers must
-  not open it** until both sheets are done. `review_export.json`: selection counts.
+- `review_key.csv`: review_id -> every sample (model, condition) with that patch. It is kept
+  local and is NOT committed (`.gitignore`) until both sheets are done. **Reviewers must not open
+  it, or run `src.review export`, which rebuilds it deterministically.** `review_export.json`:
+  selection counts.
 
 Procedure: two people each fill in ONE sheet on their own, writing `correct`, `wrong` or
 `unclear` per row (a patch is correct if it behaves like the reference for all valid inputs).
