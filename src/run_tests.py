@@ -205,13 +205,42 @@ def _cap(text: str) -> str:
     return text[:half] + f"\n...[{len(text) - 2 * half} chars cut]...\n" + text[-half:]
 
 
+def _clear_readonly_and_retry(func, path, _exc) -> None:
+    """rmtree error handler: Windows refuses to delete read-only entries. Folders copied from a
+    OneDrive-synced clone carry the read-only attribute (copytree copies it), so clear it and retry."""
+    import stat
+    try:
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD | stat.S_IEXEC)
+        func(path)
+    except OSError:
+        pass
+
+
 def _rmtree(path: Path) -> None:
-    """Remove a directory, retrying briefly (Windows may hold files of just-killed processes)."""
-    for _ in range(5):
-        shutil.rmtree(path, ignore_errors=True)
+    """Remove a sandbox folder completely: clear read-only flags, and retry briefly because
+    Windows may still hold handles of just-killed processes. Warns if something remains."""
+    for _ in range(10):
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=_clear_readonly_and_retry)
+        else:
+            shutil.rmtree(path, onerror=_clear_readonly_and_retry)
         if not path.exists():
             return
-        time.sleep(0.2)
+        time.sleep(0.3)
+    import logging
+    logging.getLogger("esapr.run_tests").warning("sandbox folder not removed: %s", path)
+
+
+def remove_stale_sandboxes(parent: Optional[Path] = None) -> int:
+    """Remove leftover ``esapr_*`` sandbox folders in ``parent`` (default: system temp). Returns
+    how many were removed. Only folders with this project's prefix are touched."""
+    parent = Path(parent) if parent is not None else Path(tempfile.gettempdir())
+    n = 0
+    for d in parent.glob("esapr_*"):
+        if d.is_dir():
+            _rmtree(d)
+            n += not d.exists()
+    return n
 
 
 def summary_counts(output: str) -> Dict[str, int]:
@@ -342,3 +371,198 @@ def make_test_summary(result: Dict[str, Any], timeout_s: float = 10.0, max_chars
     lines = [ln for ln in result.get("output", "").splitlines() if re.match(r"^E(\s|$)", ln)]
     text = strip_paths("\n".join(lines), result.get("sandbox", ""))
     return text[:max_chars]
+
+
+# =========================================================================== Phase 6: CLI
+#
+#   python -m src.run_tests run       [--raw outputs/raw_outputs.jsonl] [--out outputs/test_results.jsonl]
+#                                     [--model M ...] [--workers N] [--timeout S]
+#   python -m src.run_tests selfcheck [--workers N]
+#
+# ``run`` tests the latest complete sample set of every task (src.generate.load_complete_sets) in
+# the sandbox and appends one row per sample to test_results.jsonl:
+#   {task_id, model, sample_idx, status, passed, runtime_s, ast_equal_ref}
+#   + bookkeeping: attempt, test_key, cached.
+# Resumable: samples already in the output (same task, model, attempt, sample_idx) are skipped.
+# Cache: test_key = md5(program + "\n" + code); identical patches of a program run once, and a
+# cached row copies status/passed/runtime_s of the first run (``cached`` = true).
+# ast_equal_ref (5.8): alpha-normalised AST of the patch equals that of the task's reference
+# (same variant); False when the patch does not parse.
+
+def test_key(program: str, code: str) -> str:
+    """Cache key = md5(program + newline + code)."""
+    from src.common import md5_hex
+    return md5_hex(program + "\n" + (code or ""))
+
+
+def _test_worker(job: tuple) -> Dict[str, Any]:
+    """Process-pool worker: run one unique (program, code) in a fresh sandbox."""
+    key, program, code, quixbugs, timeout_s = job
+    res = run_program_tests(program, code, quixbugs=Path(quixbugs), timeout_s=timeout_s)
+    return {"test_key": key, "status": res["status"], "passed": res["passed"], "runtime_s": res["runtime_s"]}
+
+
+def run_results(raw_path: Path, out_path: Path, tasks_path: Path, models: Optional[List[str]],
+                workers: int, timeout_s: float, quixbugs: Path) -> Dict[str, int]:
+    """Test every not-yet-tested sample of ``raw_path``; append rows to ``out_path``."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from src.common import append_jsonl, get_logger, read_jsonl
+    from src.generate import load_complete_sets
+    from src.rename import ast_equal
+
+    log = get_logger("run_tests")
+    tasks = {t["task_id"]: t for t in read_jsonl(tasks_path)}
+    existing = read_jsonl(out_path)
+    done = {(r["task_id"], r["model"], int(r["attempt"]), int(r["sample_idx"])) for r in existing}
+    cache: Dict[str, Dict[str, Any]] = {}
+    for r in existing:
+        cache.setdefault(r["test_key"], {k: r[k] for k in ("status", "passed", "runtime_s")})
+    models = models or sorted({r["model"] for r in read_jsonl(raw_path)})
+
+    pending: Dict[str, List[Dict[str, Any]]] = {}
+    unique: Dict[str, tuple] = {}
+    n_samples = 0
+    for m in models:
+        for task_id, rows in sorted(load_complete_sets(raw_path, m).items()):
+            if task_id not in tasks:
+                raise SystemExit(f"{raw_path}: task {task_id} is not in {tasks_path}")
+            t = tasks[task_id]
+            for r in rows:
+                if (task_id, m, int(r.get("attempt", 0)), int(r["sample_idx"])) in done:
+                    continue
+                n_samples += 1
+                key = test_key(t["program"], r["code"])
+                base = {"task_id": task_id, "model": m, "sample_idx": int(r["sample_idx"]),
+                        "attempt": int(r.get("attempt", 0)), "test_key": key,
+                        "ast_equal_ref": ast_equal(r["code"], t["reference_code"])}
+                pending.setdefault(key, []).append(base)
+                if key not in cache:
+                    unique[key] = (key, t["program"], r["code"], str(quixbugs), timeout_s)
+
+    def flush(key: str, res: Dict[str, Any], first_is_new: bool) -> None:
+        rows = []
+        for i, base in enumerate(pending.pop(key, [])):
+            rows.append({**base, "status": res["status"], "passed": res["passed"],
+                         "runtime_s": res["runtime_s"], "cached": not (first_is_new and i == 0)})
+        append_jsonl(out_path, rows)
+
+    log.info("%d samples to record, %d unique programs to run, %d from cache",
+             n_samples, len(unique), len(pending) - len(unique))
+    for key in [k for k in pending if k in cache]:
+        flush(key, cache[key], first_is_new=False)
+    if unique:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_test_worker, j) for j in unique.values()]
+            for i, fut in enumerate(as_completed(futures), 1):
+                res = fut.result()
+                cache[res["test_key"]] = res
+                flush(res["test_key"], res, first_is_new=True)
+                if i % 25 == 0 or i == len(futures):
+                    log.info("[%d/%d] unique runs done", i, len(futures))
+    return {"samples": n_samples, "unique_runs": len(unique)}
+
+
+def patch_timeout(cfg: Dict[str, Any]) -> float:
+    """Timeout for testing MODEL PATCHES: sandbox.patch_timeout_s (30 s). The sanity phase and the
+    5.5 test_summary keep sandbox.timeout_s (10 s). See PROTOCOL.md, Deviations, D1."""
+    return float(cfg["sandbox"]["patch_timeout_s"])
+
+
+def process_alive(pid: int) -> bool:
+    """True if a process with ``pid`` is running (zombies count as dead)."""
+    if os.name == "nt":
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"],
+                             capture_output=True, text=True).stdout
+        return str(pid) in out
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    try:
+        with open(f"/proc/{pid}/stat") as fh:
+            return fh.read().split()[2] != "Z"
+    except OSError:
+        return False
+
+
+def selfcheck(cfg: Dict[str, Any], workers: int) -> bool:
+    """Phase 6 acceptance on real QuixBugs tests, through the same ``run_results`` path:
+    every reference fixed program as a patch -> pass and ast_equal_ref; every buggy program ->
+    not pass; one infinite loop that also spawns a child -> timeout, with no process and no
+    sandbox folder left behind. Files go to outputs/checks/ (never mixed with study outputs)."""
+    from src.common import OUTPUTS, append_jsonl, quixbugs_dir, read_jsonl
+    checks = OUTPUTS / "checks"
+    checks.mkdir(parents=True, exist_ok=True)
+    raw, out, pidfile = checks / "selfcheck_raw.jsonl", checks / "selfcheck_results.jsonl", checks / "loop_child.pid"
+    for p in (raw, out, pidfile):
+        if p.exists():
+            p.unlink()
+    tasks = [t for t in read_jsonl(OUTPUTS / "tasks.jsonl") if t["condition"] == "C0"]
+    rows = []
+    for t in tasks:
+        for model, code in (("check_reference", t["reference_code"]), ("check_buggy", t["buggy_code"])):
+            rows.append({"task_id": t["task_id"], "model": model, "sample_idx": 0, "attempt": 0, "n": 1,
+                         "code": code, "backend": "check", "revision": "check"})
+    loop = ("import subprocess, sys\n"
+            "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(600)'])\n"
+            f"open({str(pidfile)!r}, 'w').write(str(p.pid))\n"
+            "while True:\n    pass\n")
+    rows.append({"task_id": "gcd|original|C0", "model": "check_loop", "sample_idx": 0, "attempt": 0,
+                 "n": 1, "code": loop, "backend": "check", "revision": "check"})
+    append_jsonl(raw, rows)
+    before = set(Path(tempfile.gettempdir()).glob("esapr_*"))
+    stats = run_results(raw, out, OUTPUTS / "tasks.jsonl", None, workers,
+                        patch_timeout(cfg), quixbugs_dir(cfg))
+    res = read_jsonl(out)
+    by = lambda m: [r for r in res if r["model"] == m]
+    ref, bug, lp = by("check_reference"), by("check_buggy"), by("check_loop")
+    time.sleep(1.0)
+    child = int(pidfile.read_text()) if pidfile.exists() else None
+    leftover = set(Path(tempfile.gettempdir()).glob("esapr_*")) - before
+    checks_ok = {
+        f"reference fix as patch: pass ({sum(r['passed'] for r in ref)}/{len(ref)})":
+            len(ref) == len(tasks) and all(r["passed"] for r in ref),
+        f"reference fix as patch: ast_equal_ref ({sum(r['ast_equal_ref'] for r in ref)}/{len(ref)})":
+            all(r["ast_equal_ref"] for r in ref),
+        f"buggy program does not pass ({sum(not r['passed'] for r in bug)}/{len(bug)} not pass; "
+        f"statuses {dict(sorted(__import__('collections').Counter(r['status'] for r in bug).items()))})":
+            len(bug) == len(tasks) and not any(r["passed"] for r in bug),
+        f"buggy program: ast_equal_ref false ({sum(not r['ast_equal_ref'] for r in bug)}/{len(bug)})":
+            not any(r["ast_equal_ref"] for r in bug),
+        f"infinite loop: status {lp[0]['status'] if lp else None}, runtime {lp[0]['runtime_s'] if lp else None}s":
+            bool(lp) and lp[0]["status"] == "timeout",
+        f"infinite loop: spawned child {child} killed": child is not None and not process_alive(child),
+        f"no sandbox folders left ({len(leftover)} new)": not leftover,
+    }
+    print(f"selfcheck: {stats['samples']} samples, {stats['unique_runs']} unique runs")
+    for name, ok in checks_ok.items():
+        print(("PASS " if ok else "FAIL ") + name)
+    return all(checks_ok.values())
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    import argparse
+    from src.common import OUTPUTS, quixbugs_dir, start_script
+    ap = argparse.ArgumentParser(description="Sandboxed test running for generated patches.")
+    ap.add_argument("step", nargs="?", default="run", choices=["run", "selfcheck"])
+    ap.add_argument("--raw", default=str(OUTPUTS / "raw_outputs.jsonl"))
+    ap.add_argument("--out", default=str(OUTPUTS / "test_results.jsonl"))
+    ap.add_argument("--tasks", default=str(OUTPUTS / "tasks.jsonl"))
+    ap.add_argument("--model", nargs="*", default=None)
+    ap.add_argument("--workers", type=int, default=None)
+    ap.add_argument("--timeout", type=float, default=None, help="default: config sandbox.patch_timeout_s")
+    args = ap.parse_args(argv)
+    cfg = start_script("run_tests")
+    workers = args.workers or int(cfg["sandbox"]["workers"])
+    if args.step == "selfcheck":
+        return 0 if selfcheck(cfg, workers) else 1
+    stats = run_results(Path(args.raw), Path(args.out), Path(args.tasks), args.model, workers,
+                        args.timeout or patch_timeout(cfg), quixbugs_dir(cfg))
+    print(f"recorded {stats['samples']} samples ({stats['unique_runs']} unique sandbox runs) -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

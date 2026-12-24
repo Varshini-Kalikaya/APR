@@ -1,0 +1,18 @@
+[run_tests] config hash: b7ef647face7
+INFO esapr.run_tests: 161 samples to record, 161 unique programs to run, 0 from cache
+INFO esapr.run_tests: [25/161] unique runs done
+INFO esapr.run_tests: [50/161] unique runs done
+INFO esapr.run_tests: [75/161] unique runs done
+INFO esapr.run_tests: [100/161] unique runs done
+INFO esapr.run_tests: [125/161] unique runs done
+INFO esapr.run_tests: [150/161] unique runs done
+INFO esapr.run_tests: [161/161] unique runs done
+selfcheck: 161 samples, 161 unique runs
+PASS reference fix as patch: pass (80/80)
+PASS reference fix as patch: ast_equal_ref (80/80)
+PASS buggy program does not pass (80/80 not pass; statuses {'fail': 76, 'timeout': 4})
+PASS buggy program: ast_equal_ref false (80/80)
+PASS infinite loop: status timeout, runtime 30.468s
+PASS infinite loop: spawned child 15736 killed
+PASS no sandbox folders left (0 new)
+exit 0

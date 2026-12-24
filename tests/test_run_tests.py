@@ -14,48 +14,6 @@ import pytest
 
 from src.run_tests import classify, make_test_summary, run_program_tests, strip_paths
 
-CONFTEST = '''import pytest
-
-
-def pytest_addoption(parser):
-    parser.addoption("--correct", action="store_true", help="run tests on the correct version")
-    parser.addoption("--runslow", action="store_true", help="run slow tests")
-
-
-def pytest_configure(config):
-    pytest.use_correct = config.getoption("--correct")
-    pytest.run_slow = config.getoption("--runslow")
-'''
-
-TEST_TOY = '''import pytest
-if pytest.use_correct:
-    from correct_python_programs.toy import toy
-else:
-    from python_programs.toy import toy
-
-
-def test_one():
-    assert toy(2) == 4
-
-
-def test_two():
-    assert toy(3) == 6
-'''
-
-
-@pytest.fixture(scope="module")
-def fake_quixbugs(tmp_path_factory) -> Path:
-    root = tmp_path_factory.mktemp("qb")
-    (root / "conftest.py").write_text(CONFTEST, encoding="utf-8")
-    (root / "python_testcases").mkdir()
-    (root / "python_testcases" / "test_toy.py").write_text(TEST_TOY, encoding="utf-8")
-    (root / "python_testcases" / "node.py").write_text("class Node: pass\n", encoding="utf-8")
-    (root / "json_testcases").mkdir()
-    (root / "python_programs").mkdir()
-    (root / "python_programs" / "node.py").write_text("class Node: pass\n", encoding="utf-8")
-    return root
-
-
 def _run(qb: Path, code: str, timeout_s: float = 10.0):
     return run_program_tests("toy", code, quixbugs=qb, timeout_s=timeout_s)
 
@@ -66,15 +24,16 @@ def test_no_code_and_syntax_error_do_not_execute(fake_quixbugs):
     assert _run(fake_quixbugs, "def toy(x)\n  return")["status"] == "syntax_error"
 
 
-def test_pass_and_secrets_stripped(fake_quixbugs, monkeypatch):
+def test_pass_secrets_stripped_and_sandbox_removed(fake_quixbugs, monkeypatch, tmp_path):
     monkeypatch.setenv("ESAPR_FAKE_SECRET", "hunter2")
     monkeypatch.setenv("HF_TOKEN", "hf_fake")
     code = ("import os\n"
             "assert 'ESAPR_FAKE_SECRET' not in os.environ and 'HF_TOKEN' not in os.environ\n"
             "def toy(x):\n    return 2 * x\n")
-    res = _run(fake_quixbugs, code)
+    res = run_program_tests("toy", code, tmp_path, quixbugs=fake_quixbugs)
     assert res["status"] == "pass", res["output"]
     assert res["passed"] is True
+    assert not list(tmp_path.glob("esapr_*")), "sandbox folder left behind"
 
 
 def test_fail_and_summary(fake_quixbugs):
@@ -119,7 +78,7 @@ def test_timeout_kills_whole_tree(fake_quixbugs, tmp_path):
         "def toy(x):\n    return 2 * x\n"
     )
     t0 = time.perf_counter()
-    res = _run(fake_quixbugs, code, timeout_s=6)
+    res = _run(fake_quixbugs, code, timeout_s=4)
     assert res["status"] == "timeout"
     assert time.perf_counter() - t0 < 15
     assert pidfile.exists(), "child never started; the test proves nothing"
@@ -142,3 +101,17 @@ def test_strip_paths():
     sb = r"C:\Temp\esapr_abc"
     txt = r"E   File C:\Temp\esapr_abc\python_programs\x.py, line 3"
     assert strip_paths(txt, sb) == r"E   File python_programs\x.py, line 3"
+
+
+def test_rmtree_removes_readonly_folders(tmp_path):
+    """Folders copied from a OneDrive clone are read-only on Windows; they must still be removed."""
+    import stat
+    from src.run_tests import _rmtree
+    d = tmp_path / "esapr_x" / "json_testcases"
+    d.mkdir(parents=True)
+    (d / "a.json").write_text("{}", encoding="utf-8")
+    os.chmod(d / "a.json", stat.S_IREAD)
+    os.chmod(d, stat.S_IREAD | stat.S_IEXEC)
+    _rmtree(tmp_path / "esapr_x")
+    assert not (tmp_path / "esapr_x").exists()
+

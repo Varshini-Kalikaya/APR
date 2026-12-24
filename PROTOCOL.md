@@ -99,4 +99,13 @@ A model can produce the evidence's fix type, or overlap with its identifiers, wi
 ---
 
 ## Deviations
-None yet.
+
+### D1 (2026-12-24, Phase 6): separate, longer timeout for testing model patches
+- Change: model patches are tested with `sandbox.patch_timeout_s` = 30 s. The sanity phase (section 4
+  counts) and the 5.5 `test_summary` ("The test did not finish within 10 seconds.") keep
+  `sandbox.timeout_s` = 10 s. No definition in section 5 changes.
+- Reason: the CORRECT `levenshtein` program needs 9.4 to 9.6 s alone and timed out (10.31 s and 10.35 s)
+  when tested as a patch with 3 parallel sandbox runs (Phase 6 selfcheck: 78/80 reference fixes passed).
+  At 10 s, correct levenshtein patches would be scored as wrong depending on machine load.
+- Decided by: the user, after the Phase 6 selfcheck failed on this point.
+- Effect: infinite-loop patches take 30 s each instead of 10 s. Buggy `bitcount` and `sqrt` still time out.

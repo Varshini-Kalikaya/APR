@@ -196,6 +196,63 @@ def apply_mapping(code: str, mapping: Dict[str, str]) -> str:
     return ast.unparse(ast.fix_missing_locations(tree))
 
 
+class _FirstAppearance(ast.NodeVisitor):
+    """Names in order of first appearance (depth-first, fields in source order)."""
+
+    def __init__(self, wanted: Set[str]) -> None:
+        self.wanted = wanted
+        self.order: List[str] = []
+
+    def _see(self, name: str) -> None:
+        if name in self.wanted and name not in self.order:
+            self.order.append(name)
+
+    def visit_Name(self, node: ast.Name) -> None:
+        self._see(node.id)
+
+    def visit_arg(self, node: ast.arg) -> None:
+        self._see(node.arg)
+        self.generic_visit(node)
+
+    def visit_ExceptHandler(self, node: ast.ExceptHandler) -> None:
+        if node.type is not None:
+            self.visit(node.type)
+        if node.name:
+            self._see(node.name)
+        for s in node.body:
+            self.visit(s)
+
+    def visit_comprehension(self, node: ast.comprehension) -> None:
+        # Source order of a comprehension is "elt for target in iter if cond"; the element is
+        # visited by the enclosing node first, which matches the text order of the code.
+        self.visit(node.target)
+        self.visit(node.iter)
+        for c in node.ifs:
+            self.visit(c)
+
+
+def alpha_normalize(code: str) -> str:
+    """5.8 alpha-normalisation: drop docstrings (normalised code, 5.1), then rename parameters and
+    local variables (the same names the renamer would rename) to ``_a0, _a1, ...`` in order of
+    first appearance, and return ``ast.dump`` of the result. Raises SyntaxError if unparseable."""
+    norm = normalize_code(code)
+    col = collect(norm)
+    wanted = col.candidates - col.protected - BUILTIN_NAMES
+    tree = ast.parse(norm)
+    fa = _FirstAppearance(wanted)
+    fa.visit(tree)
+    mapping = {n: f"_a{i}" for i, n in enumerate(fa.order)}
+    return ast.dump(_Renamer(mapping).visit(tree))
+
+
+def ast_equal(code_a: str, code_b: str) -> bool:
+    """True iff both parse and their alpha-normalised ASTs are equal (5.8 ``ast_equal_ref``)."""
+    try:
+        return alpha_normalize(code_a) == alpha_normalize(code_b)
+    except (SyntaxError, ValueError, RecursionError):
+        return False
+
+
 def rename_pair(buggy: str, correct: str) -> Tuple[str, str, Dict[str, str], List[str]]:
     """Renamed (buggy, correct), the shared mapping and the collision log. Inputs are normalised
     here first (5.1), so raw or normalised source both work."""
