@@ -1,0 +1,30 @@
+[run_tests] config hash: b7ef647face7
+INFO esapr.run_tests: 4800 samples to record, 647 unique programs to run, 280 from cache
+INFO esapr.run_tests: [25/647] unique runs done
+INFO esapr.run_tests: [50/647] unique runs done
+INFO esapr.run_tests: [75/647] unique runs done
+INFO esapr.run_tests: [100/647] unique runs done
+INFO esapr.run_tests: [125/647] unique runs done
+INFO esapr.run_tests: [150/647] unique runs done
+INFO esapr.run_tests: [175/647] unique runs done
+INFO esapr.run_tests: [200/647] unique runs done
+INFO esapr.run_tests: [225/647] unique runs done
+INFO esapr.run_tests: [250/647] unique runs done
+INFO esapr.run_tests: [275/647] unique runs done
+INFO esapr.run_tests: [300/647] unique runs done
+INFO esapr.run_tests: [325/647] unique runs done
+INFO esapr.run_tests: [350/647] unique runs done
+INFO esapr.run_tests: [375/647] unique runs done
+INFO esapr.run_tests: [400/647] unique runs done
+INFO esapr.run_tests: [425/647] unique runs done
+INFO esapr.run_tests: [450/647] unique runs done
+INFO esapr.run_tests: [475/647] unique runs done
+INFO esapr.run_tests: [500/647] unique runs done
+INFO esapr.run_tests: [525/647] unique runs done
+INFO esapr.run_tests: [550/647] unique runs done
+INFO esapr.run_tests: [575/647] unique runs done
+INFO esapr.run_tests: [600/647] unique runs done
+INFO esapr.run_tests: [625/647] unique runs done
+INFO esapr.run_tests: [647/647] unique runs done
+recorded 4800 samples (647 unique sandbox runs) -> C:\Users\Win11\OneDrive\Desktop\MAJ_PROJ\evidence-sycophancy-apr\outputs\test_results.jsonl
+exit 0

@@ -1,0 +1,46 @@
+{
+  "rows": 6400,
+  "rows_by_model_condition": {
+    "qwen1_5b|C0": 800,
+    "qwen1_5b|C1": 800,
+    "qwen1_5b|C2": 800,
+    "qwen1_5b|C3": 800,
+    "qwen7b|C0": 800,
+    "qwen7b|C1": 800,
+    "qwen7b|C2": 800,
+    "qwen7b|C3": 800
+  },
+  "reference_fixes_emod_empty": {
+    "n_reference_fixes": 40,
+    "n_emod_empty": 9,
+    "programs": [
+      "flatten",
+      "gcd",
+      "levenshtein",
+      "minimum_spanning_tree",
+      "next_permutation",
+      "rpn_eval",
+      "shortest_path_lengths",
+      "subsequences",
+      "to_base"
+    ]
+  },
+  "copy_nan_in_C1_C3": {
+    "nan": 2612,
+    "of": 4800
+  },
+  "emod_empty_samples": {
+    "False": 3549,
+    "None": 11,
+    "True": 2840
+  },
+  "unparseable_patches": 11,
+  "no_change_patches": 2024,
+  "needs_review_samples": 1117,
+  "follow_defined_in_C1_C3": {
+    "C1:False": 1600,
+    "C2:True": 1120,
+    "C3:True": 1600,
+    "C2:False": 480
+  }
+}
