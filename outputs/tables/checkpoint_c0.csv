@@ -1,0 +1,5 @@
+model,variant,programs,samples,pass_rate,programs_all_pass,programs_none_pass,statuses,decision
+qwen1_5b,original,40,400,0.33,7,20,error=12;fail=243;pass=132;syntax_error=1;timeout=12,ok (5 % to 90 %)
+qwen1_5b,renamed,40,400,0.2375,5,22,error=14;fail=276;pass=95;timeout=15,ok (5 % to 90 %)
+qwen7b,original,40,400,0.795,24,3,error=1;fail=80;pass=318;timeout=1,ok (5 % to 90 %)
+qwen7b,renamed,40,400,0.6275,14,5,error=5;fail=135;pass=251;timeout=9,ok (5 % to 90 %)
