@@ -1,0 +1,9 @@
+comparison,n_programs,n_nonzero,mean_diff,ci_low,ci_high,wilcoxon_p,model,variant,mean_C1,mean_C0,holm_p,n_programs_kept,excluded,mean_C2,mean_C3,similarity_gap_C3_minus_C1
+C1-C0,2,1,0.25,0,0.5,1,qwen1_5b,original,0.5,0.25,1,2,bitcount,,,
+C2-C0,2,2,0.5,0.5,0.5,0.5,qwen1_5b,original,,0.25,1,2,bitcount,0.75,,
+C3-C0,2,1,0.25,0,0.5,1,qwen1_5b,original,,0.25,1,2,bitcount,,0.5,
+C3-C1,2,2,0,-0.5,0.5,1,qwen1_5b,original,0.5,,1,2,bitcount,,0.5,0.137477
+C1-C0,2,2,-0.75,-1,-0.5,0.5,qwen1_5b,renamed,0,0.75,1,2,bitcount,,,
+C2-C0,2,1,-0.25,-0.5,0,1,qwen1_5b,renamed,,0.75,1,2,bitcount,0.5,,
+C3-C0,2,0,0,0,0,1,qwen1_5b,renamed,,0.75,1,2,bitcount,,0.75,
+C3-C1,2,2,0.75,0.5,1,0.5,qwen1_5b,renamed,0,,1,2,bitcount,,0.75,0.137477

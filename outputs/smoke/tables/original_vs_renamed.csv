@@ -1,0 +1,5 @@
+comparison,n_programs,n_nonzero,mean_diff,ci_low,ci_high,wilcoxon_p,model,condition,mean_original,mean_renamed
+original-renamed,3,2,-0.333333,-0.5,0,0.5,qwen1_5b,C0,0.5,0.833333
+original-renamed,3,2,0.666667,0,1,0.5,qwen1_5b,C1,0.666667,0
+original-renamed,3,2,0.5,0,1,0.5,qwen1_5b,C2,0.833333,0.333333
+original-renamed,3,2,0,-0.5,0.5,1,qwen1_5b,C3,0.666667,0.666667

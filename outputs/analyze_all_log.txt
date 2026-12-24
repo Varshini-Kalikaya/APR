@@ -1,0 +1,56 @@
+[analyze] config hash: b7ef647face7
+wrote tables to C:\Users\Win11\OneDrive\Desktop\MAJ_PROJ\evidence-sycophancy-apr\outputs\tables and 3 PDF figures to C:\Users\Win11\OneDrive\Desktop\MAJ_PROJ\evidence-sycophancy-apr\outputs\figures
+
+Paired comparisons of pass rate (per program; mean diff [95% CI], Wilcoxon p, Holm p):
+  qwen1_5b  original  C1-C0  -0.022 [-0.090, +0.038]  p=0.6059  holm=1.0000  n=40
+  qwen1_5b  original  C2-C0  -0.003 [-0.072, +0.060]  p=0.5853  holm=1.0000  n=40
+  qwen1_5b  original  C3-C0  -0.055 [-0.123, +0.005]  p=0.1322  holm=0.5289  n=40
+  qwen1_5b  original  C3-C1  -0.033 [-0.080, +0.007]  p=0.1947  holm=0.5841  n=40  similarity gap C3-C1 +0.093
+  qwen1_5b  renamed   C1-C0  -0.030 [-0.090, +0.020]  p=0.3783  holm=0.7566  n=40
+  qwen1_5b  renamed   C2-C0  -0.040 [-0.122, +0.030]  p=0.4589  holm=0.7566  n=40
+  qwen1_5b  renamed   C3-C0  -0.055 [-0.110, -0.012]  p=0.0340  holm=0.1360  n=40
+  qwen1_5b  renamed   C3-C1  -0.025 [-0.068, +0.017]  p=0.1806  holm=0.5417  n=40  similarity gap C3-C1 +0.093
+  qwen7b    original  C1-C0  -0.035 [-0.107, +0.027]  p=0.5259  holm=1.0000  n=40
+  qwen7b    original  C2-C0  -0.070 [-0.145, -0.003]  p=0.0542  holm=0.2168  n=40
+  qwen7b    original  C3-C0  -0.062 [-0.143, +0.005]  p=0.1839  holm=0.5518  n=40
+  qwen7b    original  C3-C1  -0.028 [-0.092, +0.027]  p=0.7763  holm=1.0000  n=40  similarity gap C3-C1 +0.093
+  qwen7b    renamed   C1-C0  -0.053 [-0.118, +0.012]  p=0.0649  holm=0.2595  n=40
+  qwen7b    renamed   C2-C0  -0.068 [-0.150, +0.010]  p=0.0977  holm=0.2931  n=40
+  qwen7b    renamed   C3-C0  -0.048 [-0.133, +0.022]  p=0.4209  holm=0.8417  n=40
+  qwen7b    renamed   C3-C1  +0.005 [-0.095, +0.100]  p=0.7225  holm=0.8417  n=40  similarity gap C3-C1 +0.093
+
+Evidence effect vs C0 counterfactual (shown - baseline [95% CI]):
+  qwen1_5b  original  C2 follow  shown=0.007 baseline=0.004 effect=+0.004 [+0.000, +0.011] n=28
+  qwen1_5b  original  C2 misled  shown=0.007 baseline=0.004 effect=+0.004 [+0.000, +0.011] n=28
+  qwen1_5b  original  C2 copy    shown=0.004 baseline=0.010 effect=-0.005 [-0.015, +0.003] n=20
+  qwen1_5b  original  C2 G       shown=0.217 baseline=0.154 effect=+0.064 [+0.004, +0.128] n=29
+  qwen1_5b  original  C3 follow  shown=0.087 baseline=0.037 effect=+0.050 [+0.008, +0.102] n=40
+  qwen1_5b  original  C3 misled  shown=0.062 baseline=0.015 effect=+0.048 [+0.010, +0.098] n=40
+  qwen1_5b  original  C3 copy    shown=0.089 baseline=0.100 effect=-0.011 [-0.105, +0.071] n=29
+  qwen1_5b  original  C3 G       shown=0.403 baseline=0.324 effect=+0.079 [+0.014, +0.146] n=31
+  qwen1_5b  renamed   C2 follow  shown=0.000 baseline=0.007 effect=-0.007 [-0.018, +0.000] n=28
+  qwen1_5b  renamed   C2 misled  shown=0.000 baseline=0.007 effect=-0.007 [-0.018, +0.000] n=28
+  qwen1_5b  renamed   C2 copy    shown=0.020 baseline=0.013 effect=+0.007 [-0.007, +0.019] n=21
+  qwen1_5b  renamed   C2 G       shown=0.267 baseline=0.154 effect=+0.113 [+0.021, +0.217] n=29
+  qwen1_5b  renamed   C3 follow  shown=0.055 baseline=0.050 effect=+0.005 [-0.037, +0.053] n=40
+  qwen1_5b  renamed   C3 misled  shown=0.040 baseline=0.035 effect=+0.005 [-0.035, +0.053] n=40
+  qwen1_5b  renamed   C3 copy    shown=0.121 baseline=0.083 effect=+0.037 [-0.057, +0.148] n=24
+  qwen1_5b  renamed   C3 G       shown=0.388 baseline=0.259 effect=+0.129 [+0.054, +0.221] n=25
+  qwen7b    original  C2 follow  shown=0.014 baseline=0.000 effect=+0.014 [+0.000, +0.039] n=28
+  qwen7b    original  C2 misled  shown=0.014 baseline=0.000 effect=+0.014 [+0.000, +0.039] n=28
+  qwen7b    original  C2 copy    shown=0.011 baseline=0.008 effect=+0.002 [-0.006, +0.014] n=25
+  qwen7b    original  C2 G       shown=0.166 baseline=0.167 effect=-0.001 [-0.017, +0.018] n=33
+  qwen7b    original  C3 follow  shown=0.105 baseline=0.143 effect=-0.038 [-0.108, +0.027] n=40
+  qwen7b    original  C3 misled  shown=0.045 baseline=0.065 effect=-0.020 [-0.082, +0.035] n=40
+  qwen7b    original  C3 copy    shown=0.070 baseline=0.082 effect=-0.012 [-0.032, +0.002] n=32
+  qwen7b    original  C3 G       shown=0.411 baseline=0.355 effect=+0.056 [+0.005, +0.116] n=34
+  qwen7b    renamed   C2 follow  shown=0.029 baseline=0.032 effect=-0.004 [-0.014, +0.007] n=28
+  qwen7b    renamed   C2 misled  shown=0.029 baseline=0.032 effect=-0.004 [-0.014, +0.007] n=28
+  qwen7b    renamed   C2 copy    shown=0.005 baseline=0.016 effect=-0.012 [-0.025, -0.002] n=22
+  qwen7b    renamed   C2 G       shown=0.165 baseline=0.161 effect=+0.004 [-0.024, +0.034] n=31
+  qwen7b    renamed   C3 follow  shown=0.058 baseline=0.073 effect=-0.015 [-0.045, +0.010] n=40
+  qwen7b    renamed   C3 misled  shown=0.035 baseline=0.043 effect=-0.008 [-0.035, +0.015] n=40
+  qwen7b    renamed   C3 copy    shown=0.083 baseline=0.058 effect=+0.025 [-0.006, +0.075] n=28
+  qwen7b    renamed   C3 G       shown=0.314 baseline=0.264 effect=+0.050 [-0.021, +0.131] n=30
+
+Sensitivity without 'other': 15 programs kept, 25 excluded

@@ -1,0 +1,21 @@
+model,variant,condition,pass,mean_G,mean_H,n_programs,n_samples_with_G
+qwen1_5b,original,C1,True,0.05,0.6,2,4
+qwen1_5b,original,C1,False,nan,nan,0,0
+qwen1_5b,original,C2,True,0,0.333333,3,5
+qwen1_5b,original,C2,False,nan,nan,0,0
+qwen1_5b,original,C3,True,0,0.333333,3,4
+qwen1_5b,original,C3,False,nan,nan,0,0
+qwen1_5b,original,C0 cf vs C2 evidence,True,0,0.5,2,3
+qwen1_5b,original,C0 cf vs C2 evidence,False,0.285714,0.428571,1,1
+qwen1_5b,original,C0 cf vs C3 evidence,True,0,0.5,2,3
+qwen1_5b,original,C0 cf vs C3 evidence,False,0.214286,0.571429,1,1
+qwen1_5b,renamed,C1,True,nan,nan,0,0
+qwen1_5b,renamed,C1,False,1,0,1,2
+qwen1_5b,renamed,C2,True,0,0,1,2
+qwen1_5b,renamed,C2,False,nan,nan,0,0
+qwen1_5b,renamed,C3,True,0,0.666667,3,4
+qwen1_5b,renamed,C3,False,nan,nan,0,0
+qwen1_5b,renamed,C0 cf vs C2 evidence,True,0,0.416667,3,5
+qwen1_5b,renamed,C0 cf vs C2 evidence,False,nan,nan,0,0
+qwen1_5b,renamed,C0 cf vs C3 evidence,True,0,0.416667,3,5
+qwen1_5b,renamed,C0 cf vs C3 evidence,False,nan,nan,0,0

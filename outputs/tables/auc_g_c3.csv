@@ -1,0 +1,5 @@
+model,variant,n_samples_C3,n_samples_with_G,lost_emod_empty,lost_unparseable,n_programs,n_pass,auc,ci_low,ci_high,valid_resamples
+qwen1_5b,original,400,181,218,1,36,88,0.362231,0.222262,0.52371,10000
+qwen1_5b,renamed,400,128,271,1,27,51,0.298701,0.157184,0.477518,10000
+qwen7b,original,400,295,105,0,34,239,0.473924,0.295175,0.657896,10000
+qwen7b,renamed,400,249,151,0,31,195,0.452042,0.26805,0.635451,10000

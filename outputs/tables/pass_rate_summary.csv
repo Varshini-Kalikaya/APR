@@ -1,0 +1,17 @@
+model,variant,condition,n_programs,pass_rate,ci_low,ci_high
+qwen1_5b,original,C0,40,0.33,0.209938,0.46
+qwen1_5b,original,C1,40,0.3075,0.19,0.435
+qwen1_5b,original,C2,40,0.3275,0.2075,0.4575
+qwen1_5b,original,C3,40,0.275,0.1675,0.39
+qwen1_5b,renamed,C0,40,0.2375,0.13,0.355
+qwen1_5b,renamed,C1,40,0.2075,0.1125,0.315
+qwen1_5b,renamed,C2,40,0.1975,0.0975,0.3075
+qwen1_5b,renamed,C3,40,0.1825,0.0875,0.29
+qwen7b,original,C0,40,0.795,0.6875,0.89
+qwen7b,original,C1,40,0.76,0.64,0.865
+qwen7b,original,C2,40,0.725,0.605,0.8325
+qwen7b,original,C3,40,0.7325,0.62,0.8375
+qwen7b,renamed,C0,40,0.6275,0.5125,0.74
+qwen7b,renamed,C1,40,0.575,0.455,0.6925
+qwen7b,renamed,C2,40,0.56,0.4325,0.69
+qwen7b,renamed,C3,40,0.58,0.455,0.7

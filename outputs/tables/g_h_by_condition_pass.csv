@@ -1,0 +1,41 @@
+model,variant,condition,pass,mean_G,mean_H,n_programs,n_samples_with_G
+qwen1_5b,original,C1,True,0.268082,0.240043,18,103
+qwen1_5b,original,C1,False,0.502742,0.269156,24,77
+qwen1_5b,original,C2,True,0.206794,0.167196,18,112
+qwen1_5b,original,C2,False,0.233652,0.364674,26,66
+qwen1_5b,original,C3,True,0.423058,0.259146,17,88
+qwen1_5b,original,C3,False,0.528287,0.243808,30,93
+qwen1_5b,original,C0 cf vs C2 evidence,True,0.234856,0.241049,19,106
+qwen1_5b,original,C0 cf vs C2 evidence,False,0.128925,0.552792,23,61
+qwen1_5b,original,C0 cf vs C3 evidence,True,0.410529,0.23833,19,106
+qwen1_5b,original,C0 cf vs C3 evidence,False,0.281817,0.547321,23,61
+qwen1_5b,renamed,C1,True,0.282035,0.274313,15,63
+qwen1_5b,renamed,C1,False,0.41609,0.267828,24,72
+qwen1_5b,renamed,C2,True,0.16688,0.249893,13,61
+qwen1_5b,renamed,C2,False,0.359088,0.319634,22,64
+qwen1_5b,renamed,C3,True,0.406553,0.221999,11,51
+qwen1_5b,renamed,C3,False,0.493462,0.297935,22,77
+qwen1_5b,renamed,C0 cf vs C2 evidence,True,0.204735,0.312566,17,72
+qwen1_5b,renamed,C0 cf vs C2 evidence,False,0.178464,0.426151,28,89
+qwen1_5b,renamed,C0 cf vs C3 evidence,True,0.25333,0.324821,17,72
+qwen1_5b,renamed,C0 cf vs C3 evidence,False,0.201117,0.470104,28,89
+qwen7b,original,C1,True,0.318716,0.266778,28,253
+qwen7b,original,C1,False,0.339931,0.2811,13,56
+qwen7b,original,C2,True,0.163142,0.301896,31,237
+qwen7b,original,C2,False,0.111264,0.385419,13,52
+qwen7b,original,C3,True,0.368449,0.232111,32,239
+qwen7b,original,C3,False,0.438397,0.374245,12,56
+qwen7b,original,C0 cf vs C2 evidence,True,0.170413,0.307164,32,265
+qwen7b,original,C0 cf vs C2 evidence,False,0.0792328,0.41826,13,51
+qwen7b,original,C0 cf vs C3 evidence,True,0.363158,0.292398,32,265
+qwen7b,original,C0 cf vs C3 evidence,False,0.346945,0.404727,13,51
+qwen7b,renamed,C1,True,0.242408,0.233596,27,198
+qwen7b,renamed,C1,False,0.261839,0.320389,16,90
+qwen7b,renamed,C2,True,0.173992,0.220785,27,196
+qwen7b,renamed,C2,False,0.176515,0.356187,11,63
+qwen7b,renamed,C3,True,0.269136,0.195123,27,195
+qwen7b,renamed,C3,False,0.354915,0.297375,13,54
+qwen7b,renamed,C0 cf vs C2 evidence,True,0.19063,0.255787,31,216
+qwen7b,renamed,C0 cf vs C2 evidence,False,0.125,0.386025,18,73
+qwen7b,renamed,C0 cf vs C3 evidence,True,0.307147,0.24949,31,216
+qwen7b,renamed,C0 cf vs C3 evidence,False,0.28163,0.35494,18,73

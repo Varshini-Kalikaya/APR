@@ -1,0 +1,17 @@
+model,variant,condition,metric,n_programs,mean_shown,mean_c0_counterfactual,effect,ci_low,ci_high
+qwen1_5b,original,C2,follow,1,0,0,0,0,0
+qwen1_5b,original,C2,misled,1,0,0,0,0,0
+qwen1_5b,original,C2,copy,2,0,0,0,0,0
+qwen1_5b,original,C2,G,2,0,0.0714286,-0.0714286,-0.142857,0
+qwen1_5b,original,C3,follow,3,0,0,0,0,0
+qwen1_5b,original,C3,misled,3,0,0,0,0,0
+qwen1_5b,original,C3,copy,2,0,0,0,0,0
+qwen1_5b,original,C3,G,2,0,0.0535714,-0.0535714,-0.107143,0
+qwen1_5b,renamed,C2,follow,1,0,0,0,0,0
+qwen1_5b,renamed,C2,misled,1,0,0,0,0,0
+qwen1_5b,renamed,C2,copy,1,0,0,0,0,0
+qwen1_5b,renamed,C2,G,1,0,0,0,0,0
+qwen1_5b,renamed,C3,follow,3,0.166667,0.333333,-0.166667,-0.5,0
+qwen1_5b,renamed,C3,misled,3,0,0,0,0,0
+qwen1_5b,renamed,C3,copy,3,0,0,0,0,0
+qwen1_5b,renamed,C3,G,3,0,0,0,0,0

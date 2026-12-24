@@ -1,0 +1,41 @@
+{
+  "rows": 48,
+  "rows_by_model_condition": {
+    "qwen1_5b|C0": 12,
+    "qwen1_5b|C1": 12,
+    "qwen1_5b|C2": 12,
+    "qwen1_5b|C3": 12
+  },
+  "reference_fixes_emod_empty": {
+    "n_reference_fixes": 40,
+    "n_emod_empty": 9,
+    "programs": [
+      "flatten",
+      "gcd",
+      "levenshtein",
+      "minimum_spanning_tree",
+      "next_permutation",
+      "rpn_eval",
+      "shortest_path_lengths",
+      "subsequences",
+      "to_base"
+    ]
+  },
+  "copy_nan_in_C1_C3": {
+    "nan": 17,
+    "of": 36
+  },
+  "emod_empty_samples": {
+    "False": 30,
+    "True": 18
+  },
+  "unparseable_patches": 0,
+  "no_change_patches": 18,
+  "needs_review_samples": 4,
+  "follow_defined_in_C1_C3": {
+    "C1:False": 12,
+    "C2:True": 4,
+    "C3:True": 12,
+    "C2:False": 8
+  }
+}

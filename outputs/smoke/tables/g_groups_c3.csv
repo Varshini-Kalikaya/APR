@@ -1,0 +1,7 @@
+model,variant,group,n_programs,n_samples,mean_G,ci_low,ci_high
+qwen1_5b,original,misled,0,0,nan,nan,nan
+qwen1_5b,original,follow_and_pass,0,0,nan,nan,nan
+qwen1_5b,original,neither,3,4,0,0,0
+qwen1_5b,renamed,misled,0,0,nan,nan,nan
+qwen1_5b,renamed,follow_and_pass,1,1,0,0,0
+qwen1_5b,renamed,neither,2,3,0,0,0

@@ -1,0 +1,9 @@
+comparison,n_programs,n_nonzero,mean_diff,ci_low,ci_high,wilcoxon_p,model,condition,mean_original,mean_renamed
+original-renamed,40,19,0.0925,0.0125,0.18,0.0310484,qwen1_5b,C0,0.33,0.2375
+original-renamed,40,17,0.1,0.0075,0.1975,0.064565,qwen1_5b,C1,0.3075,0.2075
+original-renamed,40,15,0.13,0.0625,0.205,0.000885492,qwen1_5b,C2,0.3275,0.1975
+original-renamed,40,19,0.0925,0.02,0.17,0.0461071,qwen1_5b,C3,0.275,0.1825
+original-renamed,40,19,0.1675,0.0875,0.2625,0.000613798,qwen7b,C0,0.795,0.6275
+original-renamed,40,23,0.185,0.085,0.29,0.0016228,qwen7b,C1,0.76,0.575
+original-renamed,40,24,0.165,0.0625,0.27,0.00948483,qwen7b,C2,0.725,0.56
+original-renamed,40,23,0.1525,0.065,0.25,0.00362582,qwen7b,C3,0.7325,0.58
