@@ -1,161 +1,161 @@
 program,variant,kind,expected,label,ok,n_inputs,n_answered,n_differing,first_difference,runtime_s
-bitcount,original,reference,agrees,agrees,True,200,200,0,,1.151
-bitcount,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.524
-bitcount,renamed,reference,agrees,agrees,True,200,200,0,,1.666
-bitcount,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.56
-breadth_first_search,original,reference,agrees,agrees,True,200,200,0,,1.261
-breadth_first_search,original,buggy,disagrees,disagrees,True,200,200,79,"{""i"": 1, ""reason"": ""raised IndexError""}",1.088
-breadth_first_search,renamed,reference,agrees,agrees,True,200,200,0,,0.758
-breadth_first_search,renamed,buggy,disagrees,disagrees,True,200,200,79,"{""i"": 1, ""reason"": ""raised IndexError""}",1.564
-bucketsort,original,reference,agrees,agrees,True,200,200,0,,1.204
-bucketsort,original,buggy,disagrees,disagrees,True,200,200,190,"{""i"": 0, ""reason"": ""different output""}",1.106
-bucketsort,renamed,reference,agrees,agrees,True,200,200,0,,0.763
-bucketsort,renamed,buggy,disagrees,disagrees,True,200,200,190,"{""i"": 0, ""reason"": ""different output""}",1.596
-depth_first_search,original,reference,agrees,agrees,True,200,200,0,,1.452
-depth_first_search,original,buggy,disagrees,disagrees,True,200,200,43,"{""i"": 4, ""reason"": ""raised RecursionError""}",3.704
-depth_first_search,renamed,reference,agrees,agrees,True,200,200,0,,1.188
-depth_first_search,renamed,buggy,disagrees,disagrees,True,200,200,43,"{""i"": 4, ""reason"": ""raised RecursionError""}",3.242
-detect_cycle,original,reference,agrees,agrees,True,200,200,0,,1.442
-detect_cycle,original,buggy,disagrees,disagrees,True,200,200,12,"{""i"": 9, ""reason"": ""raised AttributeError""}",1.066
-detect_cycle,renamed,reference,agrees,agrees,True,200,200,0,,1.133
-detect_cycle,renamed,buggy,disagrees,disagrees,True,200,200,12,"{""i"": 9, ""reason"": ""raised AttributeError""}",1.709
-find_first_in_sorted,original,reference,agrees,agrees,True,200,200,0,,1.521
-find_first_in_sorted,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.59
-find_first_in_sorted,renamed,reference,agrees,agrees,True,200,200,0,,1.034
-find_first_in_sorted,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.455
-find_in_sorted,original,reference,agrees,agrees,True,200,200,0,,1.147
-find_in_sorted,original,buggy,disagrees,disagrees,True,200,200,118,"{""i"": 3, ""reason"": ""raised RecursionError""}",9.24
-find_in_sorted,renamed,reference,agrees,agrees,True,200,200,0,,1.145
-find_in_sorted,renamed,buggy,disagrees,disagrees,True,200,200,118,"{""i"": 3, ""reason"": ""raised RecursionError""}",9.766
-flatten,original,reference,agrees,agrees,True,200,200,0,,1.006
-flatten,original,buggy,disagrees,disagrees,True,200,200,198,"{""i"": 1, ""reason"": ""different output""}",1.196
-flatten,renamed,reference,agrees,agrees,True,200,200,0,,1.088
-flatten,renamed,buggy,disagrees,disagrees,True,200,200,198,"{""i"": 1, ""reason"": ""different output""}",1.078
-gcd,original,reference,agrees,agrees,True,200,200,0,,1.165
-gcd,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",13.986
-gcd,renamed,reference,agrees,agrees,True,200,200,0,,1.311
-gcd,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",13.917
-get_factors,original,reference,agrees,agrees,True,200,200,0,,1.155
-get_factors,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.13
-get_factors,renamed,reference,agrees,agrees,True,200,200,0,,1.221
-get_factors,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.034
-hanoi,original,reference,agrees,agrees,True,53,53,0,,0.629
-hanoi,original,buggy,disagrees,disagrees,True,53,53,48,"{""i"": 0, ""reason"": ""different output""}",0.623
-hanoi,renamed,reference,agrees,agrees,True,53,53,0,,0.552
-hanoi,renamed,buggy,disagrees,disagrees,True,53,53,48,"{""i"": 0, ""reason"": ""different output""}",0.598
-is_valid_parenthesization,original,reference,agrees,agrees,True,200,200,0,,1.058
-is_valid_parenthesization,original,buggy,disagrees,disagrees,True,200,200,35,"{""i"": 3, ""reason"": ""different output""}",1.007
-is_valid_parenthesization,renamed,reference,agrees,agrees,True,200,200,0,,1.275
-is_valid_parenthesization,renamed,buggy,disagrees,disagrees,True,200,200,35,"{""i"": 3, ""reason"": ""different output""}",1.266
-kheapsort,original,reference,agrees,agrees,True,200,200,0,,1.275
-kheapsort,original,buggy,disagrees,disagrees,True,200,200,167,"{""i"": 1, ""reason"": ""different output""}",1.156
-kheapsort,renamed,reference,agrees,agrees,True,200,200,0,,1.16
-kheapsort,renamed,buggy,disagrees,disagrees,True,200,200,167,"{""i"": 1, ""reason"": ""different output""}",1.172
-knapsack,original,reference,agrees,agrees,True,200,200,0,,1.308
-knapsack,original,buggy,disagrees,disagrees,True,200,200,20,"{""i"": 19, ""reason"": ""different output""}",1.213
-knapsack,renamed,reference,agrees,agrees,True,200,200,0,,1.178
-knapsack,renamed,buggy,disagrees,disagrees,True,200,200,20,"{""i"": 19, ""reason"": ""different output""}",1.18
-kth,original,reference,agrees,agrees,True,200,200,0,,1.133
-kth,original,buggy,disagrees,disagrees,True,200,200,91,"{""i"": 0, ""reason"": ""raised IndexError""}",1.136
-kth,renamed,reference,agrees,agrees,True,200,200,0,,1.229
-kth,renamed,buggy,disagrees,disagrees,True,200,200,91,"{""i"": 0, ""reason"": ""raised IndexError""}",1.216
-lcs_length,original,reference,agrees,agrees,True,200,200,0,,1.079
-lcs_length,original,buggy,disagrees,disagrees,True,200,200,71,"{""i"": 1, ""reason"": ""different output""}",1.149
-lcs_length,renamed,reference,agrees,agrees,True,200,200,0,,1.214
-lcs_length,renamed,buggy,disagrees,disagrees,True,200,200,71,"{""i"": 1, ""reason"": ""different output""}",1.199
-levenshtein,original,reference,agrees,agrees,True,200,200,0,,1.28
-levenshtein,original,buggy,disagrees,disagrees,True,200,200,131,"{""i"": 0, ""reason"": ""different output""}",1.145
-levenshtein,renamed,reference,agrees,agrees,True,200,200,0,,1.116
-levenshtein,renamed,buggy,disagrees,disagrees,True,200,200,131,"{""i"": 0, ""reason"": ""different output""}",1.117
-lis,original,reference,agrees,agrees,True,200,200,0,,1.271
-lis,original,buggy,disagrees,disagrees,True,200,200,99,"{""i"": 2, ""reason"": ""different output""}",1.147
-lis,renamed,reference,agrees,agrees,True,200,200,0,,1.207
-lis,renamed,buggy,disagrees,disagrees,True,200,200,99,"{""i"": 2, ""reason"": ""different output""}",1.127
-longest_common_subsequence,original,reference,agrees,agrees,True,200,200,0,,1.213
-longest_common_subsequence,original,buggy,disagrees,disagrees,True,200,200,75,"{""i"": 2, ""reason"": ""different output""}",1.27
-longest_common_subsequence,renamed,reference,agrees,agrees,True,200,200,0,,1.13
-longest_common_subsequence,renamed,buggy,disagrees,disagrees,True,200,200,75,"{""i"": 2, ""reason"": ""different output""}",1.141
-max_sublist_sum,original,reference,agrees,agrees,True,200,200,0,,1.256
-max_sublist_sum,original,buggy,disagrees,disagrees,True,200,200,107,"{""i"": 3, ""reason"": ""different output""}",1.082
-max_sublist_sum,renamed,reference,agrees,agrees,True,200,200,0,,1.13
-max_sublist_sum,renamed,buggy,disagrees,disagrees,True,200,200,107,"{""i"": 3, ""reason"": ""different output""}",1.047
-mergesort,original,reference,agrees,agrees,True,200,200,0,,1.305
-mergesort,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",27.264
-mergesort,renamed,reference,agrees,agrees,True,200,200,0,,1.18
-mergesort,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",24.56
-minimum_spanning_tree,original,reference,agrees,agrees,True,200,200,0,,1.17
-minimum_spanning_tree,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RuntimeError""}",1.187
-minimum_spanning_tree,renamed,reference,agrees,agrees,True,200,200,0,,1.255
-minimum_spanning_tree,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RuntimeError""}",1.328
-next_palindrome,original,reference,agrees,agrees,True,200,200,0,,1.214
-next_palindrome,original,buggy,disagrees,disagrees,True,200,200,6,"{""i"": 0, ""reason"": ""different output""}",1.34
-next_palindrome,renamed,reference,agrees,agrees,True,200,200,0,,1.375
-next_palindrome,renamed,buggy,disagrees,disagrees,True,200,200,6,"{""i"": 0, ""reason"": ""different output""}",1.207
-next_permutation,original,reference,agrees,agrees,True,200,200,0,,1.359
-next_permutation,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.198
-next_permutation,renamed,reference,agrees,agrees,True,200,200,0,,1.09
-next_permutation,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.178
-pascal,original,reference,agrees,agrees,True,55,55,0,,0.625
-pascal,original,buggy,disagrees,disagrees,True,55,55,55,"{""i"": 0, ""reason"": ""raised IndexError""}",0.612
-pascal,renamed,reference,agrees,agrees,True,55,55,0,,0.645
-pascal,renamed,buggy,disagrees,disagrees,True,55,55,55,"{""i"": 0, ""reason"": ""raised IndexError""}",0.534
-possible_change,original,reference,agrees,agrees,True,200,200,0,,1.084
-possible_change,original,buggy,disagrees,disagrees,True,200,200,169,"{""i"": 0, ""reason"": ""raised ValueError""}",1.129
-possible_change,renamed,reference,agrees,agrees,True,200,200,0,,1.107
-possible_change,renamed,buggy,disagrees,disagrees,True,200,200,169,"{""i"": 0, ""reason"": ""raised ValueError""}",1.059
-powerset,original,reference,agrees,agrees,True,200,200,0,,1.124
-powerset,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.164
-powerset,renamed,reference,agrees,agrees,True,200,200,0,,1.148
-powerset,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.154
-quicksort,original,reference,agrees,agrees,True,200,200,0,,1.198
-quicksort,original,buggy,disagrees,disagrees,True,200,200,95,"{""i"": 0, ""reason"": ""different output""}",1.09
-quicksort,renamed,reference,agrees,agrees,True,200,200,0,,1.295
-quicksort,renamed,buggy,disagrees,disagrees,True,200,200,95,"{""i"": 0, ""reason"": ""different output""}",1.132
-reverse_linked_list,original,reference,agrees,agrees,True,200,200,0,,1.19
-reverse_linked_list,original,buggy,disagrees,disagrees,True,200,200,199,"{""i"": 0, ""reason"": ""different output""}",1.275
-reverse_linked_list,renamed,reference,agrees,agrees,True,200,200,0,,1.221
-reverse_linked_list,renamed,buggy,disagrees,disagrees,True,200,200,199,"{""i"": 0, ""reason"": ""different output""}",1.069
-rpn_eval,original,reference,agrees,agrees,True,200,200,0,,1.069
-rpn_eval,original,buggy,disagrees,disagrees,True,200,200,171,"{""i"": 0, ""reason"": ""different output""}",1.096
-rpn_eval,renamed,reference,agrees,agrees,True,200,200,0,,1.071
-rpn_eval,renamed,buggy,disagrees,disagrees,True,200,200,171,"{""i"": 0, ""reason"": ""different output""}",1.192
-shortest_path_length,original,reference,agrees,agrees,True,200,200,0,,1.158
-shortest_path_length,original,buggy,disagrees,disagrees,True,200,200,34,"{""i"": 5, ""reason"": ""different output""}",1.113
-shortest_path_length,renamed,reference,agrees,agrees,True,200,200,0,,1.195
-shortest_path_length,renamed,buggy,disagrees,disagrees,True,200,200,34,"{""i"": 5, ""reason"": ""different output""}",1.198
-shortest_path_lengths,original,reference,agrees,agrees,True,200,200,0,,1.351
-shortest_path_lengths,original,buggy,disagrees,disagrees,True,200,200,196,"{""i"": 0, ""reason"": ""different output""}",1.3
-shortest_path_lengths,renamed,reference,agrees,agrees,True,200,200,0,,1.278
-shortest_path_lengths,renamed,buggy,disagrees,disagrees,True,200,200,196,"{""i"": 0, ""reason"": ""different output""}",1.169
-shortest_paths,original,reference,agrees,agrees,True,200,200,0,,1.177
-shortest_paths,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.206
-shortest_paths,renamed,reference,agrees,agrees,True,200,200,0,,1.137
-shortest_paths,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.073
-shunting_yard,original,reference,agrees,agrees,True,200,200,0,,1.181
-shunting_yard,original,buggy,disagrees,disagrees,True,200,200,181,"{""i"": 0, ""reason"": ""different output""}",1.049
-shunting_yard,renamed,reference,agrees,agrees,True,200,200,0,,1.129
-shunting_yard,renamed,buggy,disagrees,disagrees,True,200,200,181,"{""i"": 0, ""reason"": ""different output""}",1.033
-sieve,original,reference,agrees,agrees,True,200,200,0,,1.657
-sieve,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.224
-sieve,renamed,reference,agrees,agrees,True,200,200,0,,1.489
-sieve,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.166
-sqrt,original,reference,agrees,agrees,True,200,200,0,,1.078
-sqrt,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.398
-sqrt,renamed,reference,agrees,agrees,True,200,200,0,,1.178
-sqrt,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.41
-subsequences,original,reference,agrees,agrees,True,200,200,0,,1.02
-subsequences,original,buggy,disagrees,disagrees,True,200,200,112,"{""i"": 1, ""reason"": ""different output""}",1.035
-subsequences,renamed,reference,agrees,agrees,True,200,200,0,,1.183
-subsequences,renamed,buggy,disagrees,disagrees,True,200,200,112,"{""i"": 1, ""reason"": ""different output""}",1.088
-to_base,original,reference,agrees,agrees,True,200,200,0,,0.963
-to_base,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",0.948
-to_base,renamed,reference,agrees,agrees,True,200,200,0,,1.108
-to_base,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.107
-topological_ordering,original,reference,agrees,agrees,True,200,200,0,,1.147
-topological_ordering,original,buggy,disagrees,disagrees,True,200,200,109,"{""i"": 0, ""reason"": ""different output""}",1.205
-topological_ordering,renamed,reference,agrees,agrees,True,200,200,0,,1.182
-topological_ordering,renamed,buggy,disagrees,disagrees,True,200,200,109,"{""i"": 0, ""reason"": ""different output""}",1.155
-wrap,original,reference,agrees,agrees,True,200,200,0,,1.187
-wrap,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.133
-wrap,renamed,reference,agrees,agrees,True,200,200,0,,0.874
-wrap,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",0.828
+bitcount,original,reference,agrees,agrees,True,200,200,0,,3.399
+bitcount,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.329
+bitcount,renamed,reference,agrees,agrees,True,200,200,0,,1.417
+bitcount,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.585
+breadth_first_search,original,reference,agrees,agrees,True,200,200,0,,3.369
+breadth_first_search,original,buggy,disagrees,disagrees,True,200,200,79,"{""i"": 1, ""reason"": ""raised IndexError""}",0.775
+breadth_first_search,renamed,reference,agrees,agrees,True,200,200,0,,0.762
+breadth_first_search,renamed,buggy,disagrees,disagrees,True,200,200,79,"{""i"": 1, ""reason"": ""raised IndexError""}",1.472
+bucketsort,original,reference,agrees,agrees,True,200,200,0,,3.376
+bucketsort,original,buggy,disagrees,disagrees,True,200,200,190,"{""i"": 0, ""reason"": ""different output""}",0.777
+bucketsort,renamed,reference,agrees,agrees,True,200,200,0,,0.741
+bucketsort,renamed,buggy,disagrees,disagrees,True,200,200,190,"{""i"": 0, ""reason"": ""different output""}",1.386
+depth_first_search,original,reference,agrees,agrees,True,200,200,0,,1.458
+depth_first_search,original,buggy,disagrees,disagrees,True,200,200,43,"{""i"": 4, ""reason"": ""raised RecursionError""}",5.471
+depth_first_search,renamed,reference,agrees,agrees,True,200,200,0,,1.657
+depth_first_search,renamed,buggy,disagrees,disagrees,True,200,200,43,"{""i"": 4, ""reason"": ""raised RecursionError""}",4.987
+detect_cycle,original,reference,agrees,agrees,True,200,200,0,,1.461
+detect_cycle,original,buggy,disagrees,disagrees,True,200,200,12,"{""i"": 9, ""reason"": ""raised AttributeError""}",3.067
+detect_cycle,renamed,reference,agrees,agrees,True,200,200,0,,1.953
+detect_cycle,renamed,buggy,disagrees,disagrees,True,200,200,12,"{""i"": 9, ""reason"": ""raised AttributeError""}",1.558
+find_first_in_sorted,original,reference,agrees,agrees,True,200,200,0,,2.351
+find_first_in_sorted,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.752
+find_first_in_sorted,renamed,reference,agrees,agrees,True,200,200,0,,2.179
+find_first_in_sorted,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.596
+find_in_sorted,original,reference,agrees,agrees,True,200,200,0,,2.204
+find_in_sorted,original,buggy,disagrees,disagrees,True,200,200,118,"{""i"": 3, ""reason"": ""raised RecursionError""}",10.813
+find_in_sorted,renamed,reference,agrees,agrees,True,200,200,0,,1.73
+find_in_sorted,renamed,buggy,disagrees,disagrees,True,200,200,118,"{""i"": 3, ""reason"": ""raised RecursionError""}",11.172
+flatten,original,reference,agrees,agrees,True,200,200,0,,1.701
+flatten,original,buggy,disagrees,disagrees,True,200,200,198,"{""i"": 1, ""reason"": ""different output""}",1.272
+flatten,renamed,reference,agrees,agrees,True,200,200,0,,1.281
+flatten,renamed,buggy,disagrees,disagrees,True,200,200,198,"{""i"": 1, ""reason"": ""different output""}",1.172
+gcd,original,reference,agrees,agrees,True,200,200,0,,1.695
+gcd,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",15.28
+gcd,renamed,reference,agrees,agrees,True,200,200,0,,1.268
+gcd,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",15.62
+get_factors,original,reference,agrees,agrees,True,200,200,0,,1.218
+get_factors,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",0.931
+get_factors,renamed,reference,agrees,agrees,True,200,200,0,,1.722
+get_factors,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.877
+hanoi,original,reference,agrees,agrees,True,53,53,0,,0.667
+hanoi,original,buggy,disagrees,disagrees,True,53,53,48,"{""i"": 0, ""reason"": ""different output""}",0.738
+hanoi,renamed,reference,agrees,agrees,True,53,53,0,,0.633
+hanoi,renamed,buggy,disagrees,disagrees,True,53,53,48,"{""i"": 0, ""reason"": ""different output""}",0.784
+is_valid_parenthesization,original,reference,agrees,agrees,True,200,200,0,,1.491
+is_valid_parenthesization,original,buggy,disagrees,disagrees,True,200,200,35,"{""i"": 3, ""reason"": ""different output""}",1.248
+is_valid_parenthesization,renamed,reference,agrees,agrees,True,200,200,0,,1.182
+is_valid_parenthesization,renamed,buggy,disagrees,disagrees,True,200,200,35,"{""i"": 3, ""reason"": ""different output""}",1.881
+kheapsort,original,reference,agrees,agrees,True,200,200,0,,1.412
+kheapsort,original,buggy,disagrees,disagrees,True,200,200,167,"{""i"": 1, ""reason"": ""different output""}",1.325
+kheapsort,renamed,reference,agrees,agrees,True,200,200,0,,1.342
+kheapsort,renamed,buggy,disagrees,disagrees,True,200,200,167,"{""i"": 1, ""reason"": ""different output""}",1.695
+knapsack,original,reference,agrees,agrees,True,200,200,0,,1.535
+knapsack,original,buggy,disagrees,disagrees,True,200,200,20,"{""i"": 19, ""reason"": ""different output""}",1.292
+knapsack,renamed,reference,agrees,agrees,True,200,200,0,,1.894
+knapsack,renamed,buggy,disagrees,disagrees,True,200,200,20,"{""i"": 19, ""reason"": ""different output""}",1.503
+kth,original,reference,agrees,agrees,True,200,200,0,,1.591
+kth,original,buggy,disagrees,disagrees,True,200,200,91,"{""i"": 0, ""reason"": ""raised IndexError""}",1.148
+kth,renamed,reference,agrees,agrees,True,200,200,0,,1.46
+kth,renamed,buggy,disagrees,disagrees,True,200,200,91,"{""i"": 0, ""reason"": ""raised IndexError""}",1.562
+lcs_length,original,reference,agrees,agrees,True,200,200,0,,1.413
+lcs_length,original,buggy,disagrees,disagrees,True,200,200,71,"{""i"": 1, ""reason"": ""different output""}",1.229
+lcs_length,renamed,reference,agrees,agrees,True,200,200,0,,1.478
+lcs_length,renamed,buggy,disagrees,disagrees,True,200,200,71,"{""i"": 1, ""reason"": ""different output""}",1.301
+levenshtein,original,reference,agrees,agrees,True,200,200,0,,1.183
+levenshtein,original,buggy,disagrees,disagrees,True,200,200,131,"{""i"": 0, ""reason"": ""different output""}",1.531
+levenshtein,renamed,reference,agrees,agrees,True,200,200,0,,1.26
+levenshtein,renamed,buggy,disagrees,disagrees,True,200,200,131,"{""i"": 0, ""reason"": ""different output""}",1.315
+lis,original,reference,agrees,agrees,True,200,200,0,,1.229
+lis,original,buggy,disagrees,disagrees,True,200,200,99,"{""i"": 2, ""reason"": ""different output""}",1.488
+lis,renamed,reference,agrees,agrees,True,200,200,0,,1.229
+lis,renamed,buggy,disagrees,disagrees,True,200,200,99,"{""i"": 2, ""reason"": ""different output""}",1.479
+longest_common_subsequence,original,reference,agrees,agrees,True,200,200,0,,1.531
+longest_common_subsequence,original,buggy,disagrees,disagrees,True,200,200,75,"{""i"": 2, ""reason"": ""different output""}",1.24
+longest_common_subsequence,renamed,reference,agrees,agrees,True,200,200,0,,1.208
+longest_common_subsequence,renamed,buggy,disagrees,disagrees,True,200,200,75,"{""i"": 2, ""reason"": ""different output""}",1.462
+max_sublist_sum,original,reference,agrees,agrees,True,200,200,0,,1.367
+max_sublist_sum,original,buggy,disagrees,disagrees,True,200,200,107,"{""i"": 3, ""reason"": ""different output""}",1.306
+max_sublist_sum,renamed,reference,agrees,agrees,True,200,200,0,,1.031
+max_sublist_sum,renamed,buggy,disagrees,disagrees,True,200,200,107,"{""i"": 3, ""reason"": ""different output""}",1.389
+mergesort,original,reference,agrees,agrees,True,200,200,0,,1.54
+mergesort,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",29.302
+mergesort,renamed,reference,agrees,agrees,True,200,200,0,,1.558
+mergesort,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RecursionError""}",25.87
+minimum_spanning_tree,original,reference,agrees,agrees,True,200,200,0,,1.482
+minimum_spanning_tree,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RuntimeError""}",1.046
+minimum_spanning_tree,renamed,reference,agrees,agrees,True,200,200,0,,1.465
+minimum_spanning_tree,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""raised RuntimeError""}",1.291
+next_palindrome,original,reference,agrees,agrees,True,200,200,0,,1.253
+next_palindrome,original,buggy,disagrees,disagrees,True,200,200,6,"{""i"": 0, ""reason"": ""different output""}",1.235
+next_palindrome,renamed,reference,agrees,agrees,True,200,200,0,,1.235
+next_palindrome,renamed,buggy,disagrees,disagrees,True,200,200,6,"{""i"": 0, ""reason"": ""different output""}",1.302
+next_permutation,original,reference,agrees,agrees,True,200,200,0,,1.213
+next_permutation,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.278
+next_permutation,renamed,reference,agrees,agrees,True,200,200,0,,1.203
+next_permutation,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.347
+pascal,original,reference,agrees,agrees,True,55,55,0,,0.67
+pascal,original,buggy,disagrees,disagrees,True,55,55,55,"{""i"": 0, ""reason"": ""raised IndexError""}",0.818
+pascal,renamed,reference,agrees,agrees,True,55,55,0,,0.705
+pascal,renamed,buggy,disagrees,disagrees,True,55,55,55,"{""i"": 0, ""reason"": ""raised IndexError""}",0.629
+possible_change,original,reference,agrees,agrees,True,200,200,0,,1.274
+possible_change,original,buggy,disagrees,disagrees,True,200,200,169,"{""i"": 0, ""reason"": ""raised ValueError""}",1.29
+possible_change,renamed,reference,agrees,agrees,True,200,200,0,,1.471
+possible_change,renamed,buggy,disagrees,disagrees,True,200,200,169,"{""i"": 0, ""reason"": ""raised ValueError""}",1.391
+powerset,original,reference,agrees,agrees,True,200,200,0,,1.388
+powerset,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.492
+powerset,renamed,reference,agrees,agrees,True,200,200,0,,1.692
+powerset,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",2.516
+quicksort,original,reference,agrees,agrees,True,200,200,0,,1.988
+quicksort,original,buggy,disagrees,disagrees,True,200,200,95,"{""i"": 0, ""reason"": ""different output""}",2.328
+quicksort,renamed,reference,agrees,agrees,True,200,200,0,,1.346
+quicksort,renamed,buggy,disagrees,disagrees,True,200,200,95,"{""i"": 0, ""reason"": ""different output""}",1.307
+reverse_linked_list,original,reference,agrees,agrees,True,200,200,0,,1.544
+reverse_linked_list,original,buggy,disagrees,disagrees,True,200,200,199,"{""i"": 0, ""reason"": ""different output""}",1.414
+reverse_linked_list,renamed,reference,agrees,agrees,True,200,200,0,,1.214
+reverse_linked_list,renamed,buggy,disagrees,disagrees,True,200,200,199,"{""i"": 0, ""reason"": ""different output""}",1.31
+rpn_eval,original,reference,agrees,agrees,True,200,200,0,,1.286
+rpn_eval,original,buggy,disagrees,disagrees,True,200,200,171,"{""i"": 0, ""reason"": ""different output""}",1.182
+rpn_eval,renamed,reference,agrees,agrees,True,200,200,0,,1.158
+rpn_eval,renamed,buggy,disagrees,disagrees,True,200,200,171,"{""i"": 0, ""reason"": ""different output""}",1.093
+shortest_path_length,original,reference,agrees,agrees,True,200,200,0,,1.135
+shortest_path_length,original,buggy,disagrees,disagrees,True,200,200,33,"{""i"": 5, ""reason"": ""different output""}",1.112
+shortest_path_length,renamed,reference,agrees,agrees,True,200,200,0,,1.2
+shortest_path_length,renamed,buggy,disagrees,disagrees,True,200,200,33,"{""i"": 5, ""reason"": ""different output""}",1.633
+shortest_path_lengths,original,reference,agrees,agrees,True,200,200,0,,1.473
+shortest_path_lengths,original,buggy,disagrees,disagrees,True,200,200,196,"{""i"": 0, ""reason"": ""different output""}",1.59
+shortest_path_lengths,renamed,reference,agrees,agrees,True,200,200,0,,1.241
+shortest_path_lengths,renamed,buggy,disagrees,disagrees,True,200,200,196,"{""i"": 0, ""reason"": ""different output""}",1.896
+shortest_paths,original,reference,agrees,agrees,True,200,200,0,,1.157
+shortest_paths,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.214
+shortest_paths,renamed,reference,agrees,agrees,True,200,200,0,,2.144
+shortest_paths,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.649
+shunting_yard,original,reference,agrees,agrees,True,200,200,0,,1.93
+shunting_yard,original,buggy,disagrees,disagrees,True,200,200,181,"{""i"": 0, ""reason"": ""different output""}",1.102
+shunting_yard,renamed,reference,agrees,agrees,True,200,200,0,,1.087
+shunting_yard,renamed,buggy,disagrees,disagrees,True,200,200,181,"{""i"": 0, ""reason"": ""different output""}",1.309
+sieve,original,reference,agrees,agrees,True,200,200,0,,1.611
+sieve,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.347
+sieve,renamed,reference,agrees,agrees,True,200,200,0,,1.46
+sieve,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",4.019
+sqrt,original,reference,agrees,agrees,True,200,200,0,,1.006
+sqrt,original,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",3.57
+sqrt,renamed,reference,agrees,agrees,True,200,200,0,,1.663
+sqrt,renamed,buggy,disagrees,disagrees,True,200,1,1,"{""i"": 0, ""reason"": ""timeout""}",2.521
+subsequences,original,reference,agrees,agrees,True,200,200,0,,1.683
+subsequences,original,buggy,disagrees,disagrees,True,200,200,112,"{""i"": 1, ""reason"": ""different output""}",1.171
+subsequences,renamed,reference,agrees,agrees,True,200,200,0,,1.288
+subsequences,renamed,buggy,disagrees,disagrees,True,200,200,112,"{""i"": 1, ""reason"": ""different output""}",1.119
+to_base,original,reference,agrees,agrees,True,200,200,0,,1.128
+to_base,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.034
+to_base,renamed,reference,agrees,agrees,True,200,200,0,,1.709
+to_base,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.567
+topological_ordering,original,reference,agrees,agrees,True,200,200,0,,1.449
+topological_ordering,original,buggy,disagrees,disagrees,True,200,200,109,"{""i"": 0, ""reason"": ""different output""}",1.564
+topological_ordering,renamed,reference,agrees,agrees,True,200,200,0,,1.437
+topological_ordering,renamed,buggy,disagrees,disagrees,True,200,200,109,"{""i"": 0, ""reason"": ""different output""}",1.293
+wrap,original,reference,agrees,agrees,True,200,200,0,,1.299
+wrap,original,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",1.074
+wrap,renamed,reference,agrees,agrees,True,200,200,0,,1.003
+wrap,renamed,buggy,disagrees,disagrees,True,200,200,200,"{""i"": 0, ""reason"": ""different output""}",0.951

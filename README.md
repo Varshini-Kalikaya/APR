@@ -20,6 +20,7 @@ All numbers below are read from `outputs/tables/` by `src/report.py`. 40 program
 ### Question 1: does the retrieved example help, and is it followed?
 
 **Showing an example does not improve repair in any setting.** All 12 comparisons against no example (C1, C2, C3 minus C0) are negative (-0.070 to -0.003). None of the 16 paired comparisons is significant after Holm correction (smallest Holm p = 0.136).
+Pooled over the 4 model-variant settings and the three example conditions, showing an example lowers the pass rate by 4.5 points (95 % CI -7.6 to -1.6, Wilcoxon p = 0.016; 14 programs up, 22 down, 4 equal). This pooled contrast is **exploratory**: it was chosen after seeing the per-setting results.
 
 | Pass rate (mean over programs) | C0 no example | C1 same fix type | C2 random | C3 different fix type |
 |---|---|---|---|---|
@@ -29,8 +30,8 @@ All numbers below are read from `outputs/tables/` by `src/report.py`. 40 program
 | 7B, renamed | 0.627 | 0.575 | 0.560 | 0.580 |
 
 - **Different vs same fix type (C3-C1):** no detectable harm; differences -0.033 to +0.005, every CI includes 0, although the mismatched example is more similar to the target (similarity gap +0.093).
-- **Standard RAG** (always the most similar example) is below no example in all 4 slices (-0.068 to -0.025).
-- **Renamed code is harder in every condition** (original minus renamed, every CI above 0): 1.5B +0.092 to +0.130; 7B +0.152 to +0.185. Part of the original-code performance is probably memorisation of the public benchmark.
+- **Standard RAG** (the top-1 retrieved example) is below no example in all 4 slices (-0.068 to -0.025).
+- **Renamed code is harder in every condition** (original minus renamed, every CI above 0): 1.5B +0.092 to +0.130; 7B +0.152 to +0.185. This study cannot separate memorisation of the public benchmark from the loss of meaning in renamed identifiers such as `v_7b8b`.
 
 **Models rarely follow the example's fix type.** Follow and misled rates in C3, against the same rate in C0 measured against the example the model never saw (5.9 counterfactual):
 
@@ -62,7 +63,7 @@ G is higher for misled than for non-following patches in 3 of 4 slices (1.5B, or
 - 40 small programs; the sensitivity analysis without fix type `other` keeps 15 of them. Small effects may be missed.
 - Passing the tests is not proof of correctness. The blinded manual review (60 patches, Cohen's kappa) is not filled in yet, so the share of test-passing but wrong patches is still open.
 
-**Bottom line:** in this setting a retrieved example, matched or not, does not help Qwen2.5-Coder repair QuixBugs, and standard RAG is slightly worse than no example. Following the example beyond the baseline is small and rare, and the grounding score G does not reliably flag misled patches. This is a null result; nothing was tuned to obtain an effect.
+**Bottom line** (40 Python QuixBugs programs, two Qwen2.5-Coder models): no example condition raises the pass rate in any of the 4 settings, and no single comparison is significant after Holm correction; pooled over settings (exploratory), an example lowers the pass rate by 4.5 points. Standard RAG is below no example in every setting. Following the example's fix type beyond the counterfactual baseline is at most +0.050 and clearly above it in 1 of 4 settings, and G does not predict which patches pass (AUC below 0.5 in every setting). Nothing was tuned to obtain an effect.
 <!-- RESULTS:END -->
 
 ## Repository layout

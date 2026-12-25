@@ -1,0 +1,25 @@
+# CPU unit tests on Windows and Linux with Python 3.10 (the version the stored tasks were built with).
+name: tests
+on:
+  push:
+  pull_request:
+jobs:
+  pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Install CPU requirements
+        run: python -m pip install -r requirements.txt
+      - name: Clone pinned QuixBugs
+        run: python -m src.clone_quixbugs
+      - name: Frozen first-study files match MANIFEST.sha256
+        run: python -m src.manifest check
+      - name: Unit tests
+        run: python -m pytest -q

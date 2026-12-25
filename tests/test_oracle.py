@@ -4,7 +4,7 @@ import random
 import pytest
 
 from src.input_domains import DOMAINS
-from src.oracle import N_INPUTS, judge, per_input, same
+from src.oracle import N_INPUTS, _dijkstra_length, inputs_md5, judge, per_input, same
 from src.oracle_harness import Opaque, dec, enc
 
 
@@ -58,3 +58,14 @@ def test_judge_in_sandbox_agrees_disagrees_and_timeout():
     with pytest.raises(ValueError):
         judge("gcd", good, {"specs": [], "ref_out": [], "ref_time": [], "n_inputs": 0})
     assert N_INPUTS == 200
+
+
+def test_independent_dijkstra_and_input_set_hash():
+    # 0 -> 1 (5), 0 -> 2 (1), 2 -> 1 (1), 1 -> 3 (1): shortest 0 -> 3 is 0-2-1-3 = 3
+    spec = {"n": 4, "edges": [[0, 1, 5], [0, 2, 1], [2, 1, 1], [1, 3, 1]], "start": 0, "goal": 3}
+    assert _dijkstra_length(spec) == 3
+    assert _dijkstra_length(dict(spec, goal=0)) == 0
+    assert _dijkstra_length(dict(spec, start=3, goal=0)) == float("inf")
+    a = {"specs": [spec], "ref_out": [3]}
+    assert inputs_md5(a) == inputs_md5({"ref_out": [3], "specs": [spec]})
+    assert inputs_md5(a) != inputs_md5({"specs": [spec], "ref_out": [4]})

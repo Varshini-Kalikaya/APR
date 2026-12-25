@@ -15,6 +15,10 @@ Inputs (per program, shared by both variants)
   REF_LIMIT_S seconds per input. Inputs on which the reference raises or exceeds the limit are dropped
   and counted. The first N_INPUTS (200) remaining inputs are kept, in generation order. A domain with
   fewer distinct inputs keeps all of them (``max_distinct``) and is reported.
+- Where an INDEPENDENT textbook implementation exists (``INDEPENDENT``; so far only
+  shortest_path_length, textbook Dijkstra), inputs on which the reference disagrees with it are also
+  dropped and listed ("reference_disagrees_independent"). Reason: the QuixBugs reference lowers a
+  heap key without re-heapifying and returns a too-long path on some graphs (ASSUMPTIONS 83, 85).
 Judging a program text
 - The harness runs it on the kept inputs, inside the sandbox (run_tests.run_command_in_sandbox), with
   a per-input limit of PATCH_LIMIT_BASE_S + PATCH_LIMIT_FACTOR x the reference's time on that input.
@@ -180,6 +184,34 @@ def reference_results(program: str, ref: str, specs: Sequence[Any]) -> Tuple[Lis
     return res, info
 
 
+def _dijkstra_length(spec: Dict[str, Any]) -> float:
+    """Textbook Dijkstra on a shortest_path_length spec: length of the shortest start -> goal path,
+    float("inf") if unreachable. Lengths are non-negative (domain)."""
+    import heapq
+    adj: Dict[int, List[Tuple[int, int]]] = {}
+    for u, v, w in spec["edges"]:
+        adj.setdefault(u, []).append((v, w))
+    dist: Dict[int, float] = {spec["start"]: 0}
+    heap: List[Tuple[float, int]] = [(0, spec["start"])]
+    done: set = set()
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u in done:
+            continue
+        if u == spec["goal"]:
+            return d
+        done.add(u)
+        for v, w in adj.get(u, []):
+            if d + w < dist.get(v, float("inf")):
+                dist[v] = d + w
+                heapq.heappush(heap, (d + w, v))
+    return float("inf")
+
+
+#: program -> independent implementation (spec -> expected output) the reference must agree with.
+INDEPENDENT = {"shortest_path_length": _dijkstra_length}
+
+
 def build_inputs(program: str, force: bool = False) -> Dict[str, Any]:
     """Seeded inputs + reference outputs for one program (cached in outputs/v2/oracle/inputs/)."""
     path = INPUT_DIR / f"{program}.json"
@@ -191,10 +223,18 @@ def build_inputs(program: str, force: bool = False) -> Dict[str, Any]:
     crashed = None
     kept, outs, times = [], [], []
     drop = Counter()
-    for spec, r in zip(specs, res):
+    disagreements: List[Dict[str, Any]] = []
+    for idx, (spec, r) in enumerate(zip(specs, res)):
         if r is None:
             drop["not_run" if crashed is None else "reference_crash_or_after"] += 1
         elif r["status"] == "ok":
+            if program in INDEPENDENT:
+                want = INDEPENDENT[program](spec)
+                if dec(r["out"]) != want:
+                    drop["reference_disagrees_independent"] += 1
+                    disagreements.append({"candidate": idx, "spec": spec,
+                                          "reference": dec(r["out"]), "independent": want})
+                    continue
             if len(kept) < N_INPUTS:
                 kept.append(spec)
                 outs.append(r["out"])
@@ -204,7 +244,9 @@ def build_inputs(program: str, force: bool = False) -> Dict[str, Any]:
     data = {"program": program, "seed": SEED, "domain": DOMAINS[program]["doc"],
             "max_distinct": DOMAINS[program]["max_distinct"], "n_candidates": len(specs),
             "candidate_skips": counts, "dropped": dict(drop), "n_inputs": len(kept),
-            "specs": kept, "ref_out": outs, "ref_time": times, "reference_run": info}
+            "specs": kept, "ref_out": outs, "ref_time": times, "reference_run": info,
+            "independent_disagreements": [dict(d, reference=repr(d["reference"]), independent=repr(d["independent"]))
+                                          for d in disagreements]}
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
     write_json(path, data)
     return data
@@ -366,6 +408,121 @@ def domains_markdown(rows: Sequence[Dict[str, Any]]) -> None:
     (ORACLE_DIR / "DOMAINS.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
 
 
+# =========================================================================== first study (STOP 0b)
+
+FIRST_STUDY_JSONL = ORACLE_DIR / "first_study_oracle.jsonl"
+
+
+def inputs_md5(inputs: Dict[str, Any]) -> str:
+    """md5 of the kept inputs and reference outputs: a verdict is valid only for this input set."""
+    return md5_hex(json.dumps({"specs": inputs["specs"], "ref_out": inputs["ref_out"]}, sort_keys=True))
+
+
+def current_verdicts(path: Path) -> Dict[str, Dict[str, Any]]:
+    """Stored verdicts whose ``inputs_md5`` matches the program's current input set (the JSONL is
+    append-only, so a later record for the same key wins). Verdicts on an older input set are stale."""
+    if not path.exists():
+        return {}
+    want: Dict[str, str] = {}
+    done: Dict[str, Dict[str, Any]] = {}
+    for r in read_jsonl(path):
+        prog = r["program"]
+        if prog not in want:
+            want[prog] = inputs_md5(build_inputs(prog))
+        if r.get("inputs_md5") == want[prog]:
+            done[r["key"]] = r
+    return done
+
+
+def _judge_job(job: Tuple[str, str, str]) -> Dict[str, Any]:
+    key, program, code = job
+    inputs = build_inputs(program)
+    j = judge(program, code, inputs)
+    return {"key": key, "program": program, "inputs_md5": inputs_md5(inputs), **j,
+            "first_difference": json.dumps(j["first_difference"]) if j["first_difference"] else ""}
+
+
+def first_study_samples() -> List[Dict[str, Any]]:
+    """Every PASSING first-study sample with its code and oracle key md5(program + normalised code)."""
+    from src.generate import load_complete_sets
+    from src.normalize import normalize_code
+    with open(OUTPUTS / "metrics.csv", encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["pass"].lower() == "true"]
+    sets = {m: load_complete_sets(OUTPUTS / "raw_outputs.jsonl", m) for m in sorted({r["model"] for r in rows})}
+    out = []
+    for r in rows:
+        code = sets[r["model"]][f"{r['program']}|{r['variant']}|{r['condition']}"][int(r["sample_idx"])]["code"]
+        norm = normalize_code(code)
+        out.append({"model": r["model"], "program": r["program"], "variant": r["variant"],
+                    "condition": r["condition"], "sample_idx": int(r["sample_idx"]),
+                    "ast_equal_ref": r["ast_equal_ref"].lower() == "true",
+                    "key": md5_hex(r["program"] + "\n" + norm), "code": norm})
+    return out
+
+
+def first_study(workers: int = 3) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Judge every unique passing patch once (resumable JSONL), then label every passing sample.
+    Writes first_study_oracle_samples.csv and first_study_oracle_summary.csv."""
+    from src.common import append_jsonl
+    samples = first_study_samples()
+    done = current_verdicts(FIRST_STUDY_JSONL)
+    todo, seen = [], set(done)
+    for s in samples:
+        if s["key"] not in seen:
+            seen.add(s["key"])
+            todo.append((s["key"], s["program"], s["code"]))
+    LOG.info("%d passing samples, %d unique patches, %d already judged, %d to judge",
+             len(samples), len(seen), len(done), len(todo))
+    if todo:
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            for k, res in enumerate(ex.map(_judge_job, todo, chunksize=1), 1):
+                append_jsonl(FIRST_STUDY_JSONL, [res])
+                done[res["key"]] = res
+                if k % 50 == 0:
+                    LOG.info("[%d/%d] unique patches judged", k, len(todo))
+    return label_samples(samples, done)
+
+
+def first_study_from_verdicts(path: Path = FIRST_STUDY_JSONL) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Rebuild the two first-study tables from stored verdicts only (no sandbox run); refuses if a
+    passing sample has no verdict on the current input set."""
+    done = current_verdicts(path)
+    samples = first_study_samples()
+    missing = {s["key"] for s in samples} - set(done)
+    if missing:
+        raise SystemExit(f"{len(missing)} unique passing patches have no stored verdict")
+    return label_samples(samples, done)
+
+
+def label_samples(samples: Sequence[Dict[str, Any]], done: Dict[str, Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Label every passing sample with its patch's verdict; write the sample and summary tables."""
+    labelled = []
+    for s in samples:
+        j = done[s["key"]]
+        labelled.append({k: v for k, v in s.items() if k != "code"} | {
+            "oracle": j["label"], "n_differing": j["n_differing"], "first_difference": j["first_difference"],
+            "correct": j["label"] == "agrees"})
+    summary = []
+    groups: Dict[Tuple[str, str, str], List[Dict[str, Any]]] = {}
+    for r in labelled:
+        for key in ((r["model"], r["variant"], r["condition"]), (r["model"], "both", r["condition"]),
+                    (r["model"], "both", "all")):
+            groups.setdefault(key, []).append(r)
+    for (m, v, c), rs in sorted(groups.items()):
+        cnt = Counter(r["oracle"] for r in rs)
+        nr = [r for r in rs if not r["ast_equal_ref"]]
+        summary.append({"model": m, "variant": v, "condition": c, "passing_samples": len(rs),
+                        "agrees": cnt["agrees"], "disagrees": cnt["disagrees"], "inconclusive": cnt["inconclusive"],
+                        "wrong_pct_of_passing": round(100 * cnt["disagrees"] / len(rs), 2),
+                        "needs_review_samples": len(nr),
+                        "needs_review_disagrees": sum(r["oracle"] == "disagrees" for r in nr),
+                        "ast_equal_ref_samples": len(rs) - len(nr),
+                        "ast_equal_ref_not_agrees": sum(r["oracle"] != "agrees" for r in rs if r["ast_equal_ref"])})
+    write_csv(labelled, ORACLE_DIR / "first_study_oracle_samples.csv")
+    write_csv(summary, ORACLE_DIR / "first_study_oracle_summary.csv")
+    return labelled, summary
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=["inputs", "validate", "domains", "first-study"])
@@ -390,7 +547,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         if not args.approved:
             raise SystemExit("first-study: the input domains must be approved first (STOP 0a); pass --approved")
-        raise SystemExit("first-study is implemented at STOP 0b")
+        labelled, summary = first_study(args.workers)
+        bad = sum(r["ast_equal_ref_not_agrees"] for r in summary if r["condition"] == "all")
+        print(f"{len(labelled)} passing samples labelled; AST-equal-to-reference patches not agreeing: {bad}")
+        for r in summary:
+            if r["variant"] == "both":
+                print(f"  {r['model']:9s} {r['condition']:4s} passing={r['passing_samples']:4d} agrees={r['agrees']:4d} "
+                      f"disagrees={r['disagrees']:3d} ({r['wrong_pct_of_passing']:5.2f} %) inconclusive={r['inconclusive']} "
+                      f"| needs_review {r['needs_review_samples']}: disagrees {r['needs_review_disagrees']}")
     return 0
 
 
