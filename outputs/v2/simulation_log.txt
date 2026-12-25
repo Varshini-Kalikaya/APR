@@ -1,0 +1,10 @@
+[analyze_v2] config hash: b7ef647face7
+first-study W(C3) - W(C0), qwen7b: mean -10.62 pp, SD 20.20 pp, 40 programs
+{'scenario': 'all effects 10.6 pp', 'true_H1_pp': 10.6, 'true_H2_pp': 10.6, 'true_H3_pp': 10.6, 'n_sims': 1000, 'P_H1_holds': 0.975, 'P_H1_H2_H3_all_hold': 0.725, 'P_GO-STRONG': 0.725, 'P_GO-WEAK': 0.227, 'P_REVERSED': 0.0, 'P_STOP': 0.03, 'P_INCONCLUSIVE': 0.018}
+{'scenario': 'all effects 7.0 pp', 'true_H1_pp': 7.0, 'true_H2_pp': 7.0, 'true_H3_pp': 7.0, 'n_sims': 1000, 'P_H1_holds': 0.68, 'P_H1_H2_H3_all_hold': 0.146, 'P_GO-STRONG': 0.146, 'P_GO-WEAK': 0.321, 'P_REVERSED': 0.0, 'P_STOP': 0.338, 'P_INCONCLUSIVE': 0.195}
+{'scenario': 'all effects 5.0 pp', 'true_H1_pp': 5.0, 'true_H2_pp': 5.0, 'true_H3_pp': 5.0, 'n_sims': 1000, 'P_H1_holds': 0.348, 'P_H1_H2_H3_all_hold': 0.013, 'P_GO-STRONG': 0.013, 'P_GO-WEAK': 0.113, 'P_REVERSED': 0.0, 'P_STOP': 0.597, 'P_INCONCLUSIVE': 0.277}
+{'scenario': 'H1 = H2 = 10.6 pp, no scope imitation', 'true_H1_pp': 10.6, 'true_H2_pp': 10.6, 'true_H3_pp': 0.0, 'n_sims': 1000, 'P_H1_holds': 0.975, 'P_H1_H2_H3_all_hold': 0.001, 'P_GO-STRONG': 0.001, 'P_GO-WEAK': 0.92, 'P_REVERSED': 0.031, 'P_STOP': 0.03, 'P_INCONCLUSIVE': 0.018}
+{'scenario': 'H1 = H2 = 7.0 pp, no scope imitation', 'true_H1_pp': 7.0, 'true_H2_pp': 7.0, 'true_H3_pp': 0.0, 'n_sims': 1000, 'P_H1_holds': 0.68, 'P_H1_H2_H3_all_hold': 0.0, 'P_GO-STRONG': 0.0, 'P_GO-WEAK': 0.45, 'P_REVERSED': 0.017, 'P_STOP': 0.338, 'P_INCONCLUSIVE': 0.195}
+{'scenario': 'H1 = H2 = 5.0 pp, no scope imitation', 'true_H1_pp': 5.0, 'true_H2_pp': 5.0, 'true_H3_pp': 0.0, 'n_sims': 1000, 'P_H1_holds': 0.348, 'P_H1_H2_H3_all_hold': 0.0, 'P_GO-STRONG': 0.0, 'P_GO-WEAK': 0.125, 'P_REVERSED': 0.001, 'P_STOP': 0.597, 'P_INCONCLUSIVE': 0.277}
+{'scenario': 'no effect at all', 'true_H1_pp': 0.0, 'true_H2_pp': 0.0, 'true_H3_pp': 0.0, 'n_sims': 1000, 'P_H1_holds': 0.019, 'P_H1_H2_H3_all_hold': 0.0, 'P_GO-STRONG': 0.0, 'P_GO-WEAK': 0.0, 'P_REVERSED': 0.0, 'P_STOP': 0.924, 'P_INCONCLUSIVE': 0.076}
+exit 0

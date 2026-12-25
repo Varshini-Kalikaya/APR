@@ -8,3 +8,5 @@ scipy>=1.10
 matplotlib>=3.7
 pyyaml>=6.0
 tqdm>=4.65
+tokenizers>=0.20      # v2: token lengths with the pinned Qwen2.5-Coder tokenizer.json (no torch)
+huggingface_hub>=0.23 # v2: fetches that tokenizer.json once at the pinned revision

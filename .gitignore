@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 data/quixbugs/
 outputs/review/review_key.csv
+data/tokenizers/

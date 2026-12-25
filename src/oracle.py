@@ -445,42 +445,72 @@ def _judge_job(job: Tuple[str, str, str]) -> Dict[str, Any]:
 def first_study_samples() -> List[Dict[str, Any]]:
     """Every PASSING first-study sample with its code and oracle key md5(program + normalised code)."""
     from src.generate import load_complete_sets
-    from src.normalize import normalize_code
     with open(OUTPUTS / "metrics.csv", encoding="utf-8", newline="") as fh:
         rows = [r for r in csv.DictReader(fh) if r["pass"].lower() == "true"]
     sets = {m: load_complete_sets(OUTPUTS / "raw_outputs.jsonl", m) for m in sorted({r["model"] for r in rows})}
     out = []
     for r in rows:
         code = sets[r["model"]][f"{r['program']}|{r['variant']}|{r['condition']}"][int(r["sample_idx"])]["code"]
-        norm = normalize_code(code)
+        key, norm = oracle_key(r["program"], code)
         out.append({"model": r["model"], "program": r["program"], "variant": r["variant"],
                     "condition": r["condition"], "sample_idx": int(r["sample_idx"]),
-                    "ast_equal_ref": r["ast_equal_ref"].lower() == "true",
-                    "key": md5_hex(r["program"] + "\n" + norm), "code": norm})
+                    "ast_equal_ref": r["ast_equal_ref"].lower() == "true", "key": key, "code": norm})
     return out
+
+
+def oracle_key(program: str, code: str) -> Tuple[str, str]:
+    """(key, normalised code): a patch is judged once per md5(program + newline + normalised code)."""
+    from src.normalize import normalize_code
+    norm = normalize_code(code)
+    return md5_hex(program + "\n" + norm), norm
+
+
+def judge_unique(items: Sequence[Dict[str, Any]], path: Path, workers: int = 3) -> Dict[str, Dict[str, Any]]:
+    """Judge every unique (key, program, code) of ``items`` not yet judged on its program's current
+    input set; append verdicts to ``path`` (resumable). Returns key -> current verdict."""
+    from src.common import append_jsonl
+    done = current_verdicts(path)
+    todo, seen = [], set(done)
+    for s in items:
+        if s["key"] not in seen:
+            seen.add(s["key"])
+            todo.append((s["key"], s["program"], s["code"]))
+    LOG.info("%d samples, %d unique patches, %d already judged, %d to judge",
+             len(items), len(seen), len(done), len(todo))
+    if todo:
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            for k, res in enumerate(ex.map(_judge_job, todo, chunksize=1), 1):
+                append_jsonl(path, [res])
+                done[res["key"]] = res
+                if k % 50 == 0:
+                    LOG.info("[%d/%d] unique patches judged", k, len(todo))
+    return done
 
 
 def first_study(workers: int = 3) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Judge every unique passing patch once (resumable JSONL), then label every passing sample.
     Writes first_study_oracle_samples.csv and first_study_oracle_summary.csv."""
-    from src.common import append_jsonl
     samples = first_study_samples()
-    done = current_verdicts(FIRST_STUDY_JSONL)
-    todo, seen = [], set(done)
-    for s in samples:
-        if s["key"] not in seen:
-            seen.add(s["key"])
-            todo.append((s["key"], s["program"], s["code"]))
-    LOG.info("%d passing samples, %d unique patches, %d already judged, %d to judge",
-             len(samples), len(seen), len(done), len(todo))
-    if todo:
-        with ProcessPoolExecutor(max_workers=workers) as ex:
-            for k, res in enumerate(ex.map(_judge_job, todo, chunksize=1), 1):
-                append_jsonl(FIRST_STUDY_JSONL, [res])
-                done[res["key"]] = res
-                if k % 50 == 0:
-                    LOG.info("[%d/%d] unique patches judged", k, len(todo))
-    return label_samples(samples, done)
+    return label_samples(samples, judge_unique(samples, FIRST_STUDY_JSONL, workers))
+
+
+V2_JSONL = OUTPUTS / "v2" / "oracle_v2.jsonl"
+
+
+def v2_passing(raw_path: Path, results_path: Path, tasks_path: Path) -> List[Dict[str, Any]]:
+    """Every PASSING v2 sample (latest complete set per task, test result present) with its key."""
+    from src.generate import load_complete_sets
+    tasks = {t["task_id"]: t for t in read_jsonl(tasks_path)}
+    passed = {(r["task_id"], r["model"], int(r["attempt"]), int(r["sample_idx"])) for r in read_jsonl(results_path)
+              if r["passed"]}
+    out = []
+    for m in sorted({r["model"] for r in read_jsonl(raw_path)}):
+        for task_id, rows in load_complete_sets(raw_path, m).items():
+            for r in rows:
+                if (task_id, m, int(r.get("attempt", 0)), int(r["sample_idx"])) in passed:
+                    key, norm = oracle_key(tasks[task_id]["program"], r["code"])
+                    out.append({"key": key, "program": tasks[task_id]["program"], "code": norm})
+    return out
 
 
 def first_study_from_verdicts(path: Path = FIRST_STUDY_JSONL) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
@@ -525,7 +555,11 @@ def label_samples(samples: Sequence[Dict[str, Any]], done: Dict[str, Dict[str, A
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["inputs", "validate", "domains", "first-study"])
+    ap.add_argument("step", choices=["inputs", "validate", "domains", "first-study", "v2"])
+    ap.add_argument("--raw", default=str(OUTPUTS / "v2" / "raw_outputs_v2.jsonl"), help="v2: raw outputs")
+    ap.add_argument("--results", default=str(OUTPUTS / "v2" / "test_results_v2.jsonl"), help="v2: test results")
+    ap.add_argument("--tasks", default=str(OUTPUTS / "v2" / "tasks_v2.jsonl"), help="v2: tasks")
+    ap.add_argument("--out", default=str(V2_JSONL), help="v2: verdict file")
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--force", action="store_true", help="inputs: rebuild cached inputs")
     ap.add_argument("--approved", action="store_true", help="first-study: the domains were approved")
@@ -544,6 +578,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         for r in bad:
             print(f"  NOT AS EXPECTED: {r['program']} {r['variant']} {r['kind']}: {r['label']} "
                   f"(expected {r['expected']}) {r['first_difference']}")
+    elif args.step == "v2":
+        done = judge_unique(v2_passing(Path(args.raw), Path(args.results), Path(args.tasks)), Path(args.out), args.workers)
+        print(f"{len(done)} current verdicts in {args.out}: {dict(Counter(r['label'] for r in done.values()))}")
     else:
         if not args.approved:
             raise SystemExit("first-study: the input domains must be approved first (STOP 0a); pass --approved")

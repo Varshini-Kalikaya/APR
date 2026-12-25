@@ -9,6 +9,8 @@ Each output row: task_id, model, backend, revision, sample_idx, seed, raw_text, 
 finish_reason, plus bookkeeping fields n (samples in the set), attempt and n_new_tokens.
 
 - Per-task seed = (base_seed + int(md5(task_id + model)[:8], 16)) % 2**31 (``stable_seed``).
+  ``base_seed`` comes from config.yaml unless ``--base-seed`` is given (default: not given, so the
+  behaviour is unchanged; the v2 seed replication uses 43 with a separate ``--out`` file).
 - Code extraction and parse_ok follow 5.6 (``src.prompts.extract_code`` / ``parse_ok``).
 - Resume per task: a task is done when its latest attempt holds a complete set of n samples
   (sample_idx 0..n-1). A task with fewer samples is regenerated WHOLE as a new attempt, and
@@ -197,7 +199,9 @@ def run(cfg: Dict[str, Any], args: argparse.Namespace, backend: Any = None,
     """Generate all missing task sets. ``backend`` can be injected (unit tests only)."""
     spec = model_spec(cfg, args.model, args.backend)
     n = args.n or int(cfg["sampling"]["n"])
-    s = cfg["sampling"]
+    s = dict(cfg["sampling"])
+    if getattr(args, "base_seed", None) is not None:
+        s["base_seed"] = int(args.base_seed)
     out = Path(args.out)
     guard_backend(out, args.model, args.backend, spec["revision"])
     tasks = select_tasks(read_jsonl(Path(args.tasks)), args.limit, args.conditions, args.variants)
@@ -256,6 +260,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--batch-tasks", type=int, default=40, help="tasks per generate call / write")
     ap.add_argument("--tp", type=int, default=1, help="vLLM tensor_parallel_size")
     ap.add_argument("--max-model-len", type=int, default=4096)
+    ap.add_argument("--base-seed", type=int, default=None,
+                    help="override sampling.base_seed of config.yaml (default: use the config)")
     ap.add_argument("--skip-revision-check", action="store_true", help="offline only; not for real runs")
     args = ap.parse_args(argv)
     cfg = start_script("generate")

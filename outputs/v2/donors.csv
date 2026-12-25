@@ -1,0 +1,1220 @@
+target,target_fixtype,donor,donor_fixtype,similarity,size_one,size_wide,size_style,mid_available,size_mid,tokens_S_ZERO,tokens_S_ONE,tokens_S_WIDE,tokens_S_STYLE,gap_wide_vs_one_pct,gap_wide_vs_style_pct,rewrite_name,wide_fixed_code,style_buggy_code,mid_fixed_code,tokens_S_MID
+bitcount,operator,get_factors,other,0.497866,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+breadth_first_search,condition,depth_first_search,insert,0.49324,1,9,1,False,,172,166,186,206,12.05,-9.71,result,"def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            nodesvisited.add(node)
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result","def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result",,
+bucketsort,condition,kth,call_or_argument,0.392495,1,10,1,False,,238,233,248,263,6.44,-5.7,result,"def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k - num_lessoreq)
+        return result
+    else:
+        result = pivot
+        return result","def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k)
+        return result
+    else:
+        result = pivot
+        return result",,
+depth_first_search,insert,breadth_first_search,condition,0.49324,1,5,1,False,,210,210,220,230,4.76,-4.35,result,"from collections import deque as Queue
+
+def breadth_first_search(startnode, goalnode):
+    queue = Queue()
+    queue.append(startnode)
+    nodesseen = set()
+    nodesseen.add(startnode)
+    while queue:
+        node = queue.popleft()
+        if node is goalnode:
+            result = True
+            return result
+        else:
+            queue.extend((node for node in node.successors if node not in nodesseen))
+            nodesseen.update(node.successors)
+    result = False
+    return result","from collections import deque as Queue
+
+def breadth_first_search(startnode, goalnode):
+    queue = Queue()
+    queue.append(startnode)
+    nodesseen = set()
+    nodesseen.add(startnode)
+    while True:
+        node = queue.popleft()
+        if node is goalnode:
+            result = True
+            return result
+        else:
+            queue.extend((node for node in node.successors if node not in nodesseen))
+            nodesseen.update(node.successors)
+    result = False
+    return result",,
+detect_cycle,condition,depth_first_search,insert,0.188369,1,9,1,False,,172,166,186,206,12.05,-9.71,result,"def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            nodesvisited.add(node)
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result","def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result",,
+find_first_in_sorted,operator,find_in_sorted,call_or_argument,0.569872,1,12,1,False,,200,197,224,251,13.71,-10.76,result,"def find_in_sorted(arr, x):
+
+    def binsearch(start, end):
+        if start == end:
+            result = -1
+            return result
+        mid = start + (end - start) // 2
+        if arr[mid] > x:
+            result = binsearch(start, mid)
+            return result
+        elif arr[mid] < x:
+            result = binsearch(mid + 1, end)
+            return result
+        else:
+            result = mid
+            return result
+    result = binsearch(0, len(arr))
+    return result","def find_in_sorted(arr, x):
+
+    def binsearch(start, end):
+        if start == end:
+            result = -1
+            return result
+        mid = start + (end - start) // 2
+        if arr[mid] > x:
+            result = binsearch(start, mid)
+            return result
+        elif arr[mid] < x:
+            result = binsearch(mid, end)
+            return result
+        else:
+            result = mid
+            return result
+    result = binsearch(0, len(arr))
+    return result",,
+find_in_sorted,call_or_argument,find_first_in_sorted,operator,0.569872,1,6,1,False,,204,204,215,226,5.39,-4.87,result,"def find_first_in_sorted(arr, x):
+    lo = 0
+    hi = len(arr)
+    while hi > lo:
+        mid = (lo + hi) // 2
+        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):
+            result = mid
+            return result
+        elif arr[mid] >= x:
+            hi = mid
+        else:
+            lo = mid + 1
+    result = -1
+    return result","def find_first_in_sorted(arr, x):
+    lo = 0
+    hi = len(arr)
+    while hi >= lo:
+        mid = (lo + hi) // 2
+        if x == arr[mid] and (mid == 0 or x != arr[mid - 1]):
+            result = mid
+            return result
+        elif arr[mid] >= x:
+            hi = mid
+        else:
+            lo = mid + 1
+    result = -1
+    return result",,
+flatten,call_or_argument,quicksort,operator,0.353194,1,6,1,False,,154,154,164,174,6.49,-5.75,result,"def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot <= x])
+    result = lesser + [pivot] + greater
+    return result","def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot < x])
+    result = lesser + [pivot] + greater
+    return result",,
+gcd,call_or_argument,subsequences,other,0.416538,1,4,1,False,,152,151,161,171,6.62,-5.85,result,"def subsequences(a, b, k):
+    if k == 0:
+        result = [[]]
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result","def subsequences(a, b, k):
+    if k == 0:
+        result = []
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result",,
+get_factors,other,bitcount,operator,0.497866,1,4,1,True,2,84,84,93,102,10.71,-8.82,result,"def bitcount(n):
+    count = 0
+    while n:
+        n = n & n - 1
+        count = count + 1
+    result = count
+    return result","def bitcount(n):
+    count = 0
+    while n:
+        n = n ^ n - 1
+        count = count + 1
+    result = count
+    return result","def bitcount(n):
+    count = 0
+    while n:
+        n = n & n - 1
+        count = count + 1
+    return count",88
+hanoi,call_or_argument,wrap,insert,0.241419,1,4,1,False,,168,163,167,171,2.45,-2.34,result,"def wrap(text, cols):
+    lines = []
+    while cols < len(text):
+        end = text.rfind(' ', 0, cols + 1)
+        if end == -1:
+            end = cols
+        (line, text) = (text[:end], text[end:])
+        lines.append(line)
+    lines.append(text)
+    result = lines
+    return result","def wrap(text, cols):
+    lines = []
+    while cols < len(text):
+        end = text.rfind(' ', 0, cols + 1)
+        if end == -1:
+            end = cols
+        (line, text) = (text[:end], text[end:])
+        lines.append(line)
+    result = lines
+    return result",,
+is_valid_parenthesization,other,shunting_yard,insert,0.183338,1,4,1,False,,248,242,247,252,2.07,-1.98,result,"def shunting_yard(tokens):
+    precedence = {'+': 1, '-': 1, '*': 2, '/': 2}
+    rpntokens = []
+    opstack = []
+    for token in tokens:
+        if isinstance(token, int):
+            rpntokens.append(token)
+        else:
+            while opstack and precedence[opstack[-1]] >= precedence[token]:
+                rpntokens.append(opstack.pop())
+            opstack.append(token)
+    while opstack:
+        rpntokens.append(opstack.pop())
+    result = rpntokens
+    return result","def shunting_yard(tokens):
+    precedence = {'+': 1, '-': 1, '*': 2, '/': 2}
+    rpntokens = []
+    opstack = []
+    for token in tokens:
+        if isinstance(token, int):
+            rpntokens.append(token)
+        else:
+            while opstack and precedence[opstack[-1]] >= precedence[token]:
+                rpntokens.append(opstack.pop())
+    while opstack:
+        rpntokens.append(opstack.pop())
+    result = rpntokens
+    return result",,
+kheapsort,condition,kth,call_or_argument,0.26788,1,10,1,False,,238,233,248,263,6.44,-5.7,result,"def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k - num_lessoreq)
+        return result
+    else:
+        result = pivot
+        return result","def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k)
+        return result
+    else:
+        result = pivot
+        return result",,
+knapsack,operator,next_permutation,condition,0.381446,1,4,1,False,,244,244,249,254,2.05,-1.97,result,"def next_permutation(perm):
+    for i in range(len(perm) - 2, -1, -1):
+        if perm[i + 1] > perm[i]:
+            for j in range(len(perm) - 1, i, -1):
+                if perm[j] > perm[i]:
+                    next_perm = list(perm)
+                    (next_perm[i], next_perm[j]) = (perm[j], perm[i])
+                    next_perm[i + 1:] = reversed(next_perm[i + 1:])
+                    result = next_perm
+                    return result","def next_permutation(perm):
+    for i in range(len(perm) - 2, -1, -1):
+        if perm[i + 1] > perm[i]:
+            for j in range(len(perm) - 1, i, -1):
+                if perm[i] > perm[j]:
+                    next_perm = list(perm)
+                    (next_perm[i], next_perm[j]) = (perm[j], perm[i])
+                    next_perm[i + 1:] = reversed(next_perm[i + 1:])
+                    result = next_perm
+                    return result",,
+kth,call_or_argument,quicksort,operator,0.558127,1,6,1,False,,154,154,164,174,6.49,-5.75,result,"def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot <= x])
+    result = lesser + [pivot] + greater
+    return result","def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot < x])
+    result = lesser + [pivot] + greater
+    return result",,
+lcs_length,other,mergesort,condition,0.33751,1,11,1,True,3,302,302,333,365,10.26,-8.77,result_1,"def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if 1 >= len(arr):
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if len(arr) == 0:
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        return result
+    if len(arr) <= 1:
+        return arr
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        return merge(left, right)",306
+levenshtein,other,longest_common_subsequence,call_or_argument,0.241515,1,6,1,False,,180,178,193,208,8.43,-7.21,result,"def longest_common_subsequence(a, b):
+    if not a or not b:
+        result = ''
+        return result
+    elif a[0] == b[0]:
+        result = a[0] + longest_common_subsequence(a[1:], b[1:])
+        return result
+    else:
+        result = max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1:], b), key=len)
+        return result","def longest_common_subsequence(a, b):
+    if not a or not b:
+        result = ''
+        return result
+    elif a[0] == b[0]:
+        result = a[0] + longest_common_subsequence(a[1:], b)
+        return result
+    else:
+        result = max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1:], b), key=len)
+        return result",,
+lis,call_or_argument,mergesort,condition,0.296609,1,11,1,True,3,302,302,333,365,10.26,-8.77,result_1,"def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if 1 >= len(arr):
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if len(arr) == 0:
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        return result
+    if len(arr) <= 1:
+        return arr
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        return merge(left, right)",306
+longest_common_subsequence,call_or_argument,subsequences,other,0.456557,1,4,1,False,,152,151,161,171,6.62,-5.85,result,"def subsequences(a, b, k):
+    if k == 0:
+        result = [[]]
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result","def subsequences(a, b, k):
+    if k == 0:
+        result = []
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result",,
+max_sublist_sum,call_or_argument,quicksort,operator,0.202764,1,6,1,False,,154,154,164,174,6.49,-5.75,result,"def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot <= x])
+    result = lesser + [pivot] + greater
+    return result","def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot < x])
+    result = lesser + [pivot] + greater
+    return result",,
+mergesort,condition,get_factors,other,0.303357,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+minimum_spanning_tree,call_or_argument,breadth_first_search,condition,0.195207,1,5,1,False,,210,210,220,230,4.76,-4.35,result,"from collections import deque as Queue
+
+def breadth_first_search(startnode, goalnode):
+    queue = Queue()
+    queue.append(startnode)
+    nodesseen = set()
+    nodesseen.add(startnode)
+    while queue:
+        node = queue.popleft()
+        if node is goalnode:
+            result = True
+            return result
+        else:
+            queue.extend((node for node in node.successors if node not in nodesseen))
+            nodesseen.update(node.successors)
+    result = False
+    return result","from collections import deque as Queue
+
+def breadth_first_search(startnode, goalnode):
+    queue = Queue()
+    queue.append(startnode)
+    nodesseen = set()
+    nodesseen.add(startnode)
+    while True:
+        node = queue.popleft()
+        if node is goalnode:
+            result = True
+            return result
+        else:
+            queue.extend((node for node in node.successors if node not in nodesseen))
+            nodesseen.update(node.successors)
+    result = False
+    return result",,
+next_palindrome,other,mergesort,condition,0.190397,1,11,1,True,3,302,302,333,365,10.26,-8.77,result_1,"def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if 1 >= len(arr):
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if len(arr) == 0:
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        return result
+    if len(arr) <= 1:
+        return arr
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        return merge(left, right)",306
+next_permutation,condition,get_factors,other,0.308383,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+pascal,condition,get_factors,other,0.25957,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+possible_change,condition,powerset,other,0.252954,1,4,1,False,,124,120,130,140,8.33,-7.14,result,"def powerset(arr):
+    if arr:
+        (first, *rest) = arr
+        rest_subsets = powerset(rest)
+        result = rest_subsets + [[first] + subset for subset in rest_subsets]
+        return result
+    else:
+        result = [[]]
+        return result","def powerset(arr):
+    if arr:
+        (first, *rest) = arr
+        rest_subsets = powerset(rest)
+        result = [[first] + subset for subset in rest_subsets]
+        return result
+    else:
+        result = [[]]
+        return result",,
+powerset,other,quicksort,operator,0.328982,1,6,1,False,,154,154,164,174,6.49,-5.75,result,"def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot <= x])
+    result = lesser + [pivot] + greater
+    return result","def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot < x])
+    result = lesser + [pivot] + greater
+    return result",,
+quicksort,operator,kth,call_or_argument,0.558127,1,10,1,False,,238,233,248,263,6.44,-5.7,result,"def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k - num_lessoreq)
+        return result
+    else:
+        result = pivot
+        return result","def kth(arr, k):
+    pivot = arr[0]
+    below = [x for x in arr if pivot > x]
+    above = [x for x in arr if pivot < x]
+    num_less = len(below)
+    num_lessoreq = len(arr) - len(above)
+    if num_less > k:
+        result = kth(below, k)
+        return result
+    elif num_lessoreq <= k:
+        result = kth(above, k)
+        return result
+    else:
+        result = pivot
+        return result",,
+reverse_linked_list,insert,shortest_path_length,call_or_argument,0.351714,1,6,1,False,,532,539,568,597,5.38,-4.86,result,"from heapq import *
+
+def shortest_path_length(length_by_edge, startnode, goalnode):
+    unvisited_nodes = []
+    heappush(unvisited_nodes, (0, startnode))
+    visited_nodes = set()
+    while 0 < len(unvisited_nodes):
+        (distance, node) = heappop(unvisited_nodes)
+        if node is goalnode:
+            result = distance
+            return result
+        visited_nodes.add(node)
+        for nextnode in node.successors:
+            if nextnode in visited_nodes:
+                continue
+            insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), distance + length_by_edge[node, nextnode]), nextnode))
+    result = float('inf')
+    return result
+
+def get(node_heap, wanted_node):
+    for (dist, node) in node_heap:
+        if node == wanted_node:
+            result = dist
+            return result
+    result = 0
+    return result
+
+def insert_or_update(node_heap, dist_node):
+    (dist, node) = dist_node
+    for (i, tpl) in enumerate(node_heap):
+        (a, b) = tpl
+        if b == node:
+            node_heap[i] = dist_node
+            result = None
+            return result
+    heappush(node_heap, dist_node)
+    result = None
+    return result","from heapq import *
+
+def shortest_path_length(length_by_edge, startnode, goalnode):
+    unvisited_nodes = []
+    heappush(unvisited_nodes, (0, startnode))
+    visited_nodes = set()
+    while 0 < len(unvisited_nodes):
+        (distance, node) = heappop(unvisited_nodes)
+        if node is goalnode:
+            result = distance
+            return result
+        visited_nodes.add(node)
+        for nextnode in node.successors:
+            if nextnode in visited_nodes:
+                continue
+            insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), get(unvisited_nodes, nextnode) + length_by_edge[node, nextnode]), nextnode))
+    result = float('inf')
+    return result
+
+def get(node_heap, wanted_node):
+    for (dist, node) in node_heap:
+        if node == wanted_node:
+            result = dist
+            return result
+    result = 0
+    return result
+
+def insert_or_update(node_heap, dist_node):
+    (dist, node) = dist_node
+    for (i, tpl) in enumerate(node_heap):
+        (a, b) = tpl
+        if b == node:
+            node_heap[i] = dist_node
+            result = None
+            return result
+    heappush(node_heap, dist_node)
+    result = None
+    return result",,
+rpn_eval,call_or_argument,subsequences,other,0.420746,1,4,1,False,,152,151,161,171,6.62,-5.85,result,"def subsequences(a, b, k):
+    if k == 0:
+        result = [[]]
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result","def subsequences(a, b, k):
+    if k == 0:
+        result = []
+        return result
+    ret = []
+    for i in range(a, b + 1 - k):
+        ret.extend(([i] + rest for rest in subsequences(i + 1, b, k - 1)))
+    result = ret
+    return result",,
+shortest_path_length,call_or_argument,depth_first_search,insert,0.479043,1,9,1,False,,172,166,186,206,12.05,-9.71,result,"def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            nodesvisited.add(node)
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result","def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result",,
+shortest_path_lengths,call_or_argument,get_factors,other,0.479443,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+shortest_paths,other,shortest_path_length,call_or_argument,0.25801,1,6,1,False,,532,539,568,597,5.38,-4.86,result,"from heapq import *
+
+def shortest_path_length(length_by_edge, startnode, goalnode):
+    unvisited_nodes = []
+    heappush(unvisited_nodes, (0, startnode))
+    visited_nodes = set()
+    while 0 < len(unvisited_nodes):
+        (distance, node) = heappop(unvisited_nodes)
+        if node is goalnode:
+            result = distance
+            return result
+        visited_nodes.add(node)
+        for nextnode in node.successors:
+            if nextnode in visited_nodes:
+                continue
+            insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), distance + length_by_edge[node, nextnode]), nextnode))
+    result = float('inf')
+    return result
+
+def get(node_heap, wanted_node):
+    for (dist, node) in node_heap:
+        if node == wanted_node:
+            result = dist
+            return result
+    result = 0
+    return result
+
+def insert_or_update(node_heap, dist_node):
+    (dist, node) = dist_node
+    for (i, tpl) in enumerate(node_heap):
+        (a, b) = tpl
+        if b == node:
+            node_heap[i] = dist_node
+            result = None
+            return result
+    heappush(node_heap, dist_node)
+    result = None
+    return result","from heapq import *
+
+def shortest_path_length(length_by_edge, startnode, goalnode):
+    unvisited_nodes = []
+    heappush(unvisited_nodes, (0, startnode))
+    visited_nodes = set()
+    while 0 < len(unvisited_nodes):
+        (distance, node) = heappop(unvisited_nodes)
+        if node is goalnode:
+            result = distance
+            return result
+        visited_nodes.add(node)
+        for nextnode in node.successors:
+            if nextnode in visited_nodes:
+                continue
+            insert_or_update(unvisited_nodes, (min(get(unvisited_nodes, nextnode) or float('inf'), get(unvisited_nodes, nextnode) + length_by_edge[node, nextnode]), nextnode))
+    result = float('inf')
+    return result
+
+def get(node_heap, wanted_node):
+    for (dist, node) in node_heap:
+        if node == wanted_node:
+            result = dist
+            return result
+    result = 0
+    return result
+
+def insert_or_update(node_heap, dist_node):
+    (dist, node) = dist_node
+    for (i, tpl) in enumerate(node_heap):
+        (a, b) = tpl
+        if b == node:
+            node_heap[i] = dist_node
+            result = None
+            return result
+    heappush(node_heap, dist_node)
+    result = None
+    return result",,
+shunting_yard,insert,rpn_eval,call_or_argument,0.36806,1,5,1,False,,258,258,268,278,3.88,-3.6,result,"def rpn_eval(tokens):
+
+    def op(symbol, a, b):
+        result = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)
+        return result
+    stack = []
+    for token in tokens:
+        if isinstance(token, float):
+            stack.append(token)
+        else:
+            a = stack.pop()
+            b = stack.pop()
+            stack.append(op(token, b, a))
+    result = stack.pop()
+    return result","def rpn_eval(tokens):
+
+    def op(symbol, a, b):
+        result = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': lambda a, b: a / b}[symbol](a, b)
+        return result
+    stack = []
+    for token in tokens:
+        if isinstance(token, float):
+            stack.append(token)
+        else:
+            a = stack.pop()
+            b = stack.pop()
+            stack.append(op(token, a, b))
+    result = stack.pop()
+    return result",,
+sieve,condition,get_factors,other,0.412769,1,6,1,False,,140,138,153,168,10.87,-8.93,result,"def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = [n]
+    return result","def get_factors(n):
+    if n == 1:
+        result = []
+        return result
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            result = [i] + get_factors(n // i)
+            return result
+    result = []
+    return result",,
+sqrt,condition,quicksort,operator,0.190733,1,6,1,False,,154,154,164,174,6.49,-5.75,result,"def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot <= x])
+    result = lesser + [pivot] + greater
+    return result","def quicksort(arr):
+    if not arr:
+        result = []
+        return result
+    pivot = arr[0]
+    lesser = quicksort([x for x in arr[1:] if pivot > x])
+    greater = quicksort([x for x in arr[1:] if pivot < x])
+    result = lesser + [pivot] + greater
+    return result",,
+subsequences,other,longest_common_subsequence,call_or_argument,0.456557,1,6,1,False,,180,178,193,208,8.43,-7.21,result,"def longest_common_subsequence(a, b):
+    if not a or not b:
+        result = ''
+        return result
+    elif a[0] == b[0]:
+        result = a[0] + longest_common_subsequence(a[1:], b[1:])
+        return result
+    else:
+        result = max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1:], b), key=len)
+        return result","def longest_common_subsequence(a, b):
+    if not a or not b:
+        result = ''
+        return result
+    elif a[0] == b[0]:
+        result = a[0] + longest_common_subsequence(a[1:], b)
+        return result
+    else:
+        result = max(longest_common_subsequence(a, b[1:]), longest_common_subsequence(a[1:], b), key=len)
+        return result",,
+to_base,other,mergesort,condition,0.24541,1,11,1,True,3,302,302,333,365,10.26,-8.77,result_1,"def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if 1 >= len(arr):
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while len(left) > i and len(right) > j:
+            if right[j] >= left[i]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        result_1 = result
+        return result_1
+    if len(arr) == 0:
+        result_1 = arr
+        return result_1
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        result_1 = merge(left, right)
+        return result_1","def mergesort(arr):
+
+    def merge(left, right):
+        result = []
+        i = 0
+        j = 0
+        while i < len(left) and j < len(right):
+            if left[i] <= right[j]:
+                result.append(left[i])
+                i = i + 1
+            else:
+                result.append(right[j])
+                j = j + 1
+        result.extend(left[i:] or right[j:])
+        return result
+    if len(arr) <= 1:
+        return arr
+    else:
+        middle = len(arr) // 2
+        left = mergesort(arr[:middle])
+        right = mergesort(arr[middle:])
+        return merge(left, right)",306
+topological_ordering,condition,depth_first_search,insert,0.36022,1,9,1,False,,172,166,186,206,12.05,-9.71,result,"def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            nodesvisited.add(node)
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result","def depth_first_search(startnode, goalnode):
+    nodesvisited = set()
+
+    def search_from(node):
+        if node in nodesvisited:
+            result = False
+            return result
+        elif node is goalnode:
+            result = True
+            return result
+        else:
+            result = any((search_from(nextnode) for nextnode in node.successors))
+            return result
+    result = search_from(startnode)
+    return result",,
+wrap,insert,find_in_sorted,call_or_argument,0.266153,1,12,1,False,,200,197,224,251,13.71,-10.76,result,"def find_in_sorted(arr, x):
+
+    def binsearch(start, end):
+        if start == end:
+            result = -1
+            return result
+        mid = start + (end - start) // 2
+        if arr[mid] > x:
+            result = binsearch(start, mid)
+            return result
+        elif arr[mid] < x:
+            result = binsearch(mid + 1, end)
+            return result
+        else:
+            result = mid
+            return result
+    result = binsearch(0, len(arr))
+    return result","def find_in_sorted(arr, x):
+
+    def binsearch(start, end):
+        if start == end:
+            result = -1
+            return result
+        mid = start + (end - start) // 2
+        if arr[mid] > x:
+            result = binsearch(start, mid)
+            return result
+        elif arr[mid] < x:
+            result = binsearch(mid, end)
+            return result
+        else:
+            result = mid
+            return result
+    result = binsearch(0, len(arr))
+    return result",,

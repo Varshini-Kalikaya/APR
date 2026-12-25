@@ -193,13 +193,27 @@ def check_provenance() -> Result:
 
 
 def check_leakage() -> Result:
+    """First study: no self-evidence, no reference code in a prompt. v2 (once built): no example from
+    the target itself, no reference code in a BUGGY-target prompt (5.2; correct targets show it)."""
     bad = []
     rows = read_jsonl(OUTPUTS / "tasks.jsonl")
     for t in rows:
         if t["evidence_program"] == t["program"] or t["reference_code"] in t["user_prompt"]:
             bad.append(t["task_id"])
-    return ("FAIL" if bad else "PASS"), "outputs/tasks.jsonl", \
-        ", ".join(bad[:5]) or f"first study: {len(rows)} prompts clean; v2 tasks checked from Stage 1"
+    files = ["outputs/tasks.jsonl"]
+    note = f"first study: {len(rows)} prompts clean"
+    v2 = V2 / "tasks_v2.jsonl"
+    if v2.exists():
+        rows2 = read_jsonl(v2)
+        for t in rows2:
+            if (t["evidence_program"] == t["program"]
+                    or (t["target_state"] == "buggy" and t["reference_code"] in t["user_prompt"])):
+                bad.append(t["task_id"])
+        files.append(_rel(v2))
+        note += f"; v2: {len(rows2)} prompts clean"
+    else:
+        note += "; v2 tasks not built yet"
+    return ("FAIL" if bad else "PASS"), ", ".join(files), ", ".join(bad[:5]) or note
 
 
 def check_seed_replication() -> Result:
