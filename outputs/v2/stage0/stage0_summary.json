@@ -1,0 +1,13 @@
+{
+  "samples": 6400,
+  "labels": {
+    "narrow": 2703,
+    "invalid": 12,
+    "wide": 1310,
+    "unchanged": 2024,
+    "outside": 351
+  },
+  "reference_fix_edit_sizes": {
+    "1": 80
+  }
+}

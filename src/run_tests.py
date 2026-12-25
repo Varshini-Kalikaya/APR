@@ -306,40 +306,50 @@ def run_program_tests(
         build_sandbox(sandbox, Path(quixbugs), program_name, code_text)
         cmd: List[str] = [sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
                           f"python_testcases/test_{program_name}.py"]
-        popen_kw: Dict[str, Any] = dict(cwd=sandbox, env=child_env(sandbox), stdin=subprocess.DEVNULL,
-                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        job: Optional[_WinJob] = None
-        if IS_WINDOWS:
-            popen_kw["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
-        else:
-            popen_kw["start_new_session"] = True
-            popen_kw["preexec_fn"] = _linux_limits(timeout_s)
-        t0 = time.perf_counter()
-        proc = subprocess.Popen(cmd, **popen_kw)
-        if IS_WINDOWS:
-            try:
-                job = _WinJob()
-                job.assign(proc.pid)
-            except OSError:
-                job = None  # fall back to taskkill /T
-        timed_out = False
-        try:
-            raw, _ = proc.communicate(timeout=timeout_s)
-        except subprocess.TimeoutExpired:
-            timed_out = True
-            _kill_tree(proc, job)
-            try:
-                raw, _ = proc.communicate(timeout=5)
-            except subprocess.TimeoutExpired:
-                raw = b""
-        runtime = time.perf_counter() - t0
-        _kill_tree(proc, job)  # also reaps any stray grandchildren left after a normal exit
-        output = _cap((raw or b"").decode("utf-8", errors="replace"))
-        status = "timeout" if timed_out else classify(proc.returncode, output)
-        return {"status": status, "passed": status == "pass", "runtime_s": round(runtime, 3),
+        run = run_command_in_sandbox(sandbox, cmd, timeout_s)
+        output = run["output"]
+        status = "timeout" if run["timed_out"] else classify(run["returncode"], output)
+        return {"status": status, "passed": status == "pass", "runtime_s": run["runtime_s"],
                 "output": output, "sandbox": str(sandbox)}
     finally:
         _rmtree(sandbox)
+
+
+def run_command_in_sandbox(sandbox: Path, cmd: List[str], timeout_s: float) -> Dict[str, Any]:
+    """Run ``cmd`` with cwd = ``sandbox`` (an existing folder the caller created and removes): allow-
+    listed environment, stdin closed, stdout+stderr captured (capped), hard timeout that kills the
+    whole process tree, and on Linux CPU / address-space rlimits.
+    Returns {timed_out, returncode, output, runtime_s}. Used by the test runner and the v2 oracle."""
+    popen_kw: Dict[str, Any] = dict(cwd=sandbox, env=child_env(sandbox), stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    job: Optional[_WinJob] = None
+    if IS_WINDOWS:
+        popen_kw["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
+    else:
+        popen_kw["start_new_session"] = True
+        popen_kw["preexec_fn"] = _linux_limits(timeout_s)
+    t0 = time.perf_counter()
+    proc = subprocess.Popen(cmd, **popen_kw)
+    if IS_WINDOWS:
+        try:
+            job = _WinJob()
+            job.assign(proc.pid)
+        except OSError:
+            job = None  # fall back to taskkill /T
+    timed_out = False
+    try:
+        raw, _ = proc.communicate(timeout=timeout_s)
+    except subprocess.TimeoutExpired:
+        timed_out = True
+        _kill_tree(proc, job)
+        try:
+            raw, _ = proc.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            raw = b""
+    runtime = time.perf_counter() - t0
+    _kill_tree(proc, job)  # also reaps any stray grandchildren left after a normal exit
+    return {"timed_out": timed_out, "returncode": proc.returncode,
+            "output": _cap((raw or b"").decode("utf-8", errors="replace")), "runtime_s": round(runtime, 3)}
 
 
 # --------------------------------------------------------------------------- test summary (5.5)

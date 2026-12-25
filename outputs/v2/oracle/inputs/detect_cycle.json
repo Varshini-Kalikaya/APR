@@ -1,0 +1,1225 @@
+{
+  "program": "detect_cycle",
+  "seed": 42,
+  "domain": "Singly linked list of 1-25 Node objects (successor); with probability 0.5 the last node points back to a random node of the list (itself included), else to None. Argument: the head. Output bool.",
+  "max_distinct": null,
+  "n_candidates": 350,
+  "candidate_skips": {
+    "duplicate": 19650
+  },
+  "dropped": {},
+  "n_inputs": 200,
+  "specs": [
+    {
+      "n": 4,
+      "cycle_to": 3
+    },
+    {
+      "n": 23,
+      "cycle_to": null
+    },
+    {
+      "n": 9,
+      "cycle_to": 8
+    },
+    {
+      "n": 8,
+      "cycle_to": 1
+    },
+    {
+      "n": 21,
+      "cycle_to": 5
+    },
+    {
+      "n": 25,
+      "cycle_to": 14
+    },
+    {
+      "n": 13,
+      "cycle_to": 3
+    },
+    {
+      "n": 8,
+      "cycle_to": 5
+    },
+    {
+      "n": 3,
+      "cycle_to": 0
+    },
+    {
+      "n": 6,
+      "cycle_to": null
+    },
+    {
+      "n": 10,
+      "cycle_to": 7
+    },
+    {
+      "n": 14,
+      "cycle_to": null
+    },
+    {
+      "n": 9,
+      "cycle_to": null
+    },
+    {
+      "n": 7,
+      "cycle_to": 6
+    },
+    {
+      "n": 23,
+      "cycle_to": 0
+    },
+    {
+      "n": 24,
+      "cycle_to": 14
+    },
+    {
+      "n": 15,
+      "cycle_to": null
+    },
+    {
+      "n": 21,
+      "cycle_to": null
+    },
+    {
+      "n": 8,
+      "cycle_to": null
+    },
+    {
+      "n": 17,
+      "cycle_to": null
+    },
+    {
+      "n": 6,
+      "cycle_to": 5
+    },
+    {
+      "n": 17,
+      "cycle_to": 3
+    },
+    {
+      "n": 13,
+      "cycle_to": 0
+    },
+    {
+      "n": 13,
+      "cycle_to": null
+    },
+    {
+      "n": 22,
+      "cycle_to": 16
+    },
+    {
+      "n": 12,
+      "cycle_to": null
+    },
+    {
+      "n": 20,
+      "cycle_to": null
+    },
+    {
+      "n": 14,
+      "cycle_to": 5
+    },
+    {
+      "n": 2,
+      "cycle_to": null
+    },
+    {
+      "n": 5,
+      "cycle_to": null
+    },
+    {
+      "n": 19,
+      "cycle_to": null
+    },
+    {
+      "n": 3,
+      "cycle_to": null
+    },
+    {
+      "n": 16,
+      "cycle_to": null
+    },
+    {
+      "n": 11,
+      "cycle_to": null
+    },
+    {
+      "n": 1,
+      "cycle_to": null
+    },
+    {
+      "n": 2,
+      "cycle_to": 0
+    },
+    {
+      "n": 11,
+      "cycle_to": 0
+    },
+    {
+      "n": 5,
+      "cycle_to": 2
+    },
+    {
+      "n": 23,
+      "cycle_to": 20
+    },
+    {
+      "n": 14,
+      "cycle_to": 12
+    },
+    {
+      "n": 24,
+      "cycle_to": null
+    },
+    {
+      "n": 6,
+      "cycle_to": 2
+    },
+    {
+      "n": 19,
+      "cycle_to": 9
+    },
+    {
+      "n": 10,
+      "cycle_to": 2
+    },
+    {
+      "n": 11,
+      "cycle_to": 1
+    },
+    {
+      "n": 14,
+      "cycle_to": 13
+    },
+    {
+      "n": 22,
+      "cycle_to": null
+    },
+    {
+      "n": 10,
+      "cycle_to": null
+    },
+    {
+      "n": 24,
+      "cycle_to": 23
+    },
+    {
+      "n": 19,
+      "cycle_to": 4
+    },
+    {
+      "n": 19,
+      "cycle_to": 12
+    },
+    {
+      "n": 4,
+      "cycle_to": 2
+    },
+    {
+      "n": 3,
+      "cycle_to": 2
+    },
+    {
+      "n": 1,
+      "cycle_to": 0
+    },
+    {
+      "n": 18,
+      "cycle_to": null
+    },
+    {
+      "n": 16,
+      "cycle_to": 6
+    },
+    {
+      "n": 22,
+      "cycle_to": 5
+    },
+    {
+      "n": 9,
+      "cycle_to": 4
+    },
+    {
+      "n": 16,
+      "cycle_to": 4
+    },
+    {
+      "n": 12,
+      "cycle_to": 9
+    },
+    {
+      "n": 17,
+      "cycle_to": 6
+    },
+    {
+      "n": 10,
+      "cycle_to": 9
+    },
+    {
+      "n": 25,
+      "cycle_to": null
+    },
+    {
+      "n": 14,
+      "cycle_to": 6
+    },
+    {
+      "n": 24,
+      "cycle_to": 8
+    },
+    {
+      "n": 25,
+      "cycle_to": 9
+    },
+    {
+      "n": 9,
+      "cycle_to": 6
+    },
+    {
+      "n": 21,
+      "cycle_to": 0
+    },
+    {
+      "n": 7,
+      "cycle_to": null
+    },
+    {
+      "n": 4,
+      "cycle_to": 0
+    },
+    {
+      "n": 25,
+      "cycle_to": 1
+    },
+    {
+      "n": 22,
+      "cycle_to": 18
+    },
+    {
+      "n": 14,
+      "cycle_to": 7
+    },
+    {
+      "n": 25,
+      "cycle_to": 21
+    },
+    {
+      "n": 23,
+      "cycle_to": 16
+    },
+    {
+      "n": 22,
+      "cycle_to": 12
+    },
+    {
+      "n": 18,
+      "cycle_to": 6
+    },
+    {
+      "n": 10,
+      "cycle_to": 6
+    },
+    {
+      "n": 12,
+      "cycle_to": 2
+    },
+    {
+      "n": 24,
+      "cycle_to": 9
+    },
+    {
+      "n": 20,
+      "cycle_to": 5
+    },
+    {
+      "n": 25,
+      "cycle_to": 12
+    },
+    {
+      "n": 23,
+      "cycle_to": 4
+    },
+    {
+      "n": 4,
+      "cycle_to": 1
+    },
+    {
+      "n": 11,
+      "cycle_to": 9
+    },
+    {
+      "n": 15,
+      "cycle_to": 14
+    },
+    {
+      "n": 20,
+      "cycle_to": 9
+    },
+    {
+      "n": 20,
+      "cycle_to": 15
+    },
+    {
+      "n": 14,
+      "cycle_to": 2
+    },
+    {
+      "n": 4,
+      "cycle_to": null
+    },
+    {
+      "n": 21,
+      "cycle_to": 15
+    },
+    {
+      "n": 10,
+      "cycle_to": 8
+    },
+    {
+      "n": 13,
+      "cycle_to": 10
+    },
+    {
+      "n": 15,
+      "cycle_to": 3
+    },
+    {
+      "n": 21,
+      "cycle_to": 20
+    },
+    {
+      "n": 5,
+      "cycle_to": 4
+    },
+    {
+      "n": 21,
+      "cycle_to": 9
+    },
+    {
+      "n": 21,
+      "cycle_to": 18
+    },
+    {
+      "n": 11,
+      "cycle_to": 3
+    },
+    {
+      "n": 15,
+      "cycle_to": 10
+    },
+    {
+      "n": 23,
+      "cycle_to": 14
+    },
+    {
+      "n": 7,
+      "cycle_to": 2
+    },
+    {
+      "n": 16,
+      "cycle_to": 1
+    },
+    {
+      "n": 22,
+      "cycle_to": 17
+    },
+    {
+      "n": 16,
+      "cycle_to": 14
+    },
+    {
+      "n": 20,
+      "cycle_to": 3
+    },
+    {
+      "n": 18,
+      "cycle_to": 15
+    },
+    {
+      "n": 7,
+      "cycle_to": 4
+    },
+    {
+      "n": 25,
+      "cycle_to": 2
+    },
+    {
+      "n": 9,
+      "cycle_to": 1
+    },
+    {
+      "n": 9,
+      "cycle_to": 2
+    },
+    {
+      "n": 12,
+      "cycle_to": 7
+    },
+    {
+      "n": 16,
+      "cycle_to": 2
+    },
+    {
+      "n": 9,
+      "cycle_to": 5
+    },
+    {
+      "n": 8,
+      "cycle_to": 2
+    },
+    {
+      "n": 25,
+      "cycle_to": 13
+    },
+    {
+      "n": 21,
+      "cycle_to": 3
+    },
+    {
+      "n": 25,
+      "cycle_to": 17
+    },
+    {
+      "n": 3,
+      "cycle_to": 1
+    },
+    {
+      "n": 15,
+      "cycle_to": 7
+    },
+    {
+      "n": 23,
+      "cycle_to": 19
+    },
+    {
+      "n": 20,
+      "cycle_to": 14
+    },
+    {
+      "n": 21,
+      "cycle_to": 13
+    },
+    {
+      "n": 2,
+      "cycle_to": 1
+    },
+    {
+      "n": 23,
+      "cycle_to": 9
+    },
+    {
+      "n": 17,
+      "cycle_to": 16
+    },
+    {
+      "n": 19,
+      "cycle_to": 8
+    },
+    {
+      "n": 5,
+      "cycle_to": 0
+    },
+    {
+      "n": 23,
+      "cycle_to": 22
+    },
+    {
+      "n": 5,
+      "cycle_to": 1
+    },
+    {
+      "n": 12,
+      "cycle_to": 5
+    },
+    {
+      "n": 13,
+      "cycle_to": 1
+    },
+    {
+      "n": 15,
+      "cycle_to": 4
+    },
+    {
+      "n": 14,
+      "cycle_to": 11
+    },
+    {
+      "n": 19,
+      "cycle_to": 16
+    },
+    {
+      "n": 16,
+      "cycle_to": 10
+    },
+    {
+      "n": 18,
+      "cycle_to": 8
+    },
+    {
+      "n": 16,
+      "cycle_to": 15
+    },
+    {
+      "n": 25,
+      "cycle_to": 19
+    },
+    {
+      "n": 15,
+      "cycle_to": 1
+    },
+    {
+      "n": 18,
+      "cycle_to": 14
+    },
+    {
+      "n": 24,
+      "cycle_to": 16
+    },
+    {
+      "n": 5,
+      "cycle_to": 3
+    },
+    {
+      "n": 6,
+      "cycle_to": 1
+    },
+    {
+      "n": 19,
+      "cycle_to": 2
+    },
+    {
+      "n": 12,
+      "cycle_to": 6
+    },
+    {
+      "n": 18,
+      "cycle_to": 13
+    },
+    {
+      "n": 23,
+      "cycle_to": 2
+    },
+    {
+      "n": 15,
+      "cycle_to": 0
+    },
+    {
+      "n": 22,
+      "cycle_to": 3
+    },
+    {
+      "n": 24,
+      "cycle_to": 4
+    },
+    {
+      "n": 12,
+      "cycle_to": 1
+    },
+    {
+      "n": 20,
+      "cycle_to": 11
+    },
+    {
+      "n": 8,
+      "cycle_to": 0
+    },
+    {
+      "n": 21,
+      "cycle_to": 11
+    },
+    {
+      "n": 22,
+      "cycle_to": 2
+    },
+    {
+      "n": 17,
+      "cycle_to": 14
+    },
+    {
+      "n": 21,
+      "cycle_to": 16
+    },
+    {
+      "n": 18,
+      "cycle_to": 5
+    },
+    {
+      "n": 14,
+      "cycle_to": 0
+    },
+    {
+      "n": 11,
+      "cycle_to": 2
+    },
+    {
+      "n": 8,
+      "cycle_to": 7
+    },
+    {
+      "n": 18,
+      "cycle_to": 12
+    },
+    {
+      "n": 23,
+      "cycle_to": 17
+    },
+    {
+      "n": 7,
+      "cycle_to": 3
+    },
+    {
+      "n": 8,
+      "cycle_to": 6
+    },
+    {
+      "n": 18,
+      "cycle_to": 10
+    },
+    {
+      "n": 20,
+      "cycle_to": 2
+    },
+    {
+      "n": 17,
+      "cycle_to": 13
+    },
+    {
+      "n": 11,
+      "cycle_to": 10
+    },
+    {
+      "n": 9,
+      "cycle_to": 7
+    },
+    {
+      "n": 19,
+      "cycle_to": 14
+    },
+    {
+      "n": 19,
+      "cycle_to": 17
+    },
+    {
+      "n": 19,
+      "cycle_to": 10
+    },
+    {
+      "n": 23,
+      "cycle_to": 7
+    },
+    {
+      "n": 17,
+      "cycle_to": 0
+    },
+    {
+      "n": 23,
+      "cycle_to": 3
+    },
+    {
+      "n": 25,
+      "cycle_to": 22
+    },
+    {
+      "n": 6,
+      "cycle_to": 4
+    },
+    {
+      "n": 17,
+      "cycle_to": 15
+    },
+    {
+      "n": 12,
+      "cycle_to": 10
+    },
+    {
+      "n": 6,
+      "cycle_to": 0
+    },
+    {
+      "n": 15,
+      "cycle_to": 9
+    },
+    {
+      "n": 21,
+      "cycle_to": 7
+    },
+    {
+      "n": 24,
+      "cycle_to": 0
+    },
+    {
+      "n": 13,
+      "cycle_to": 4
+    },
+    {
+      "n": 24,
+      "cycle_to": 20
+    },
+    {
+      "n": 23,
+      "cycle_to": 10
+    },
+    {
+      "n": 16,
+      "cycle_to": 8
+    },
+    {
+      "n": 12,
+      "cycle_to": 11
+    },
+    {
+      "n": 19,
+      "cycle_to": 7
+    },
+    {
+      "n": 17,
+      "cycle_to": 1
+    },
+    {
+      "n": 11,
+      "cycle_to": 4
+    },
+    {
+      "n": 8,
+      "cycle_to": 3
+    },
+    {
+      "n": 24,
+      "cycle_to": 6
+    },
+    {
+      "n": 10,
+      "cycle_to": 5
+    },
+    {
+      "n": 22,
+      "cycle_to": 13
+    },
+    {
+      "n": 7,
+      "cycle_to": 5
+    },
+    {
+      "n": 10,
+      "cycle_to": 4
+    },
+    {
+      "n": 13,
+      "cycle_to": 6
+    }
+  ],
+  "ref_out": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "ref_time": [
+    0.001672,
+    0.001122,
+    0.00095,
+    0.000787,
+    0.000727,
+    0.000788,
+    0.000827,
+    0.000777,
+    0.001057,
+    0.000791,
+    0.001029,
+    0.001005,
+    0.001155,
+    0.000935,
+    0.0008,
+    0.000834,
+    0.000727,
+    0.00076,
+    0.000726,
+    0.001201,
+    0.000927,
+    0.000784,
+    0.000912,
+    0.000876,
+    0.00089,
+    0.000757,
+    0.000898,
+    0.000845,
+    0.000901,
+    0.000964,
+    0.000842,
+    0.000887,
+    0.000679,
+    0.000738,
+    0.00078,
+    0.000721,
+    0.000693,
+    0.001032,
+    0.000776,
+    0.000733,
+    0.000722,
+    0.00071,
+    0.000793,
+    0.000801,
+    0.000691,
+    0.000727,
+    0.00094,
+    0.000703,
+    0.000665,
+    0.00066,
+    0.000701,
+    0.000628,
+    0.000592,
+    0.00076,
+    0.000763,
+    0.000585,
+    0.000669,
+    0.000742,
+    0.000947,
+    0.001718,
+    0.000929,
+    0.000979,
+    0.000742,
+    0.001124,
+    0.000804,
+    0.000719,
+    0.000713,
+    0.000701,
+    0.000679,
+    0.000975,
+    0.000763,
+    0.000745,
+    0.000783,
+    0.00074,
+    0.000787,
+    0.000676,
+    0.000722,
+    0.000723,
+    0.000998,
+    0.000737,
+    0.000756,
+    0.000743,
+    0.000707,
+    0.000677,
+    0.000752,
+    0.000769,
+    0.000653,
+    0.001083,
+    0.000756,
+    0.000684,
+    0.000852,
+    0.000701,
+    0.000701,
+    0.000741,
+    0.000844,
+    0.000692,
+    0.001387,
+    0.001077,
+    0.000738,
+    0.000844,
+    0.001111,
+    0.000895,
+    0.000907,
+    0.001378,
+    0.001152,
+    0.000875,
+    0.000814,
+    0.000788,
+    0.000961,
+    0.000909,
+    0.00115,
+    0.001316,
+    0.000994,
+    0.000922,
+    0.000879,
+    0.000908,
+    0.001021,
+    0.00114,
+    0.001121,
+    0.000883,
+    0.000897,
+    0.000859,
+    0.001251,
+    0.000963,
+    0.000815,
+    0.00148,
+    0.000995,
+    0.000802,
+    0.001421,
+    0.000919,
+    0.001129,
+    0.000985,
+    0.001512,
+    0.001287,
+    0.000905,
+    0.001068,
+    0.001004,
+    0.001252,
+    0.001354,
+    0.001349,
+    0.001347,
+    0.001065,
+    0.000863,
+    0.000732,
+    0.000987,
+    0.000832,
+    0.000815,
+    0.001095,
+    0.000866,
+    0.00112,
+    0.000958,
+    0.000875,
+    0.001297,
+    0.000946,
+    0.000932,
+    0.000939,
+    0.001068,
+    0.000998,
+    0.000886,
+    0.000983,
+    0.000894,
+    0.000876,
+    0.000879,
+    0.000952,
+    0.00107,
+    0.00092,
+    0.000927,
+    0.000925,
+    0.00088,
+    0.000841,
+    0.000954,
+    0.000934,
+    0.001121,
+    0.001004,
+    0.000989,
+    0.00094,
+    0.000893,
+    0.001059,
+    0.000854,
+    0.001606,
+    0.001013,
+    0.001068,
+    0.000985,
+    0.001024,
+    0.001021,
+    0.001108,
+    0.001409,
+    0.00101,
+    0.000948,
+    0.000928,
+    0.001025,
+    0.001029,
+    0.001104,
+    0.001125,
+    0.00118,
+    0.00101,
+    0.001002,
+    0.000928,
+    0.001254,
+    0.001084
+  ],
+  "reference_run": {
+    "timed_out": false,
+    "returncode": 0,
+    "runtime_s": 1.098,
+    "stderr_tail": "",
+    "harness_runs": 1
+  }
+}

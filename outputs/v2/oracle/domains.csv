@@ -1,0 +1,41 @@
+program,compare,n_inputs,n_candidates,max_distinct,candidate_skips,dropped_by_reference,domain
+bitcount,eq,200,400,,"{""duplicate"": 1}",{},"n: int, 0 <= n <= 2**20 (non-negative)."
+breadth_first_search,eq,200,400,,"{""duplicate"": 88}",{},"Directed graph of 1-8 Node objects (successors lists, edge probability 0.15/0.3/0.5, no self loops, cycles allowed); startnode and goalnode are random nodes of it (may be equal). Output bool."
+bucketsort,eq,200,400,,"{""duplicate"": 23, ""equals_test_input"": 1}",{},"k: int 1-20; arr: list of 0-20 ints, each in [0, k)."
+depth_first_search,eq,200,400,,"{""duplicate"": 120}",{},Same graph domain as breadth_first_search. Output bool.
+detect_cycle,eq,200,350,,"{""duplicate"": 19650}",{},"Singly linked list of 1-25 Node objects (successor); with probability 0.5 the last node points back to a random node of the list (itself included), else to None. Argument: the head. Output bool."
+find_first_in_sorted,eq,200,400,,"{""duplicate"": 16}",{},"arr: SORTED (non-decreasing) list of 0-15 ints in 0-9, duplicates allowed; x: int in -1..10."
+find_in_sorted,eq,200,400,,"{""duplicate"": 11}",{},arr: STRICTLY increasing list of 0-15 distinct ints in 0-29 (so the answer is unique); x: int in -1..30.
+flatten,eq,200,400,,"{""duplicate"": 219}",{},"arr: nested list, depth <= 3, each list 0-4 items, leaves ints 0-9. Output compared as list(...)."
+gcd,eq,200,400,,{},{},"a, b: ints in 0..10000."
+get_factors,eq,200,400,,"{""duplicate"": 13}",{},n: int in 1..10000.
+hanoi,eq,53,53,60,"{""duplicate"": 19940, ""equals_test_input"": 7}",{},"height: int 0..9; start, end: two DIFFERENT pegs in {1, 2, 3}. Output: list of tuples."
+is_valid_parenthesization,eq,200,400,,"{""duplicate"": 706, ""equals_test_input"": 2}",{},"parens: string of '(' and ')', length 0-12; half are random strings, half balanced strings of 0-6 pairs."
+kheapsort,eq,200,400,,"{""duplicate"": 26}",{},arr: 0-12 DISTINCT ints in 0-99 where every element is at most k positions from its sorted position; k: int 0..len(arr). Output compared as list(...).
+knapsack,eq,200,400,,"{""duplicate"": 12}",{},"capacity: int 0-50; items: list of 0-8 [weight 1-20, value 0-50] lists."
+kth,eq,200,400,,"{""duplicate"": 31}",{},arr: 1-12 ints in 0-9 (duplicates allowed); k: int in 0..len(arr)-1.
+lcs_length,eq,200,400,,"{""duplicate"": 23}",{},"s, t: strings over {a, b, c}, length 0-8 each."
+levenshtein,eq,200,400,,"{""duplicate"": 70, ""equals_test_input"": 1}",{},"source, target: strings over {a, b, c}, length 0-5 each (the reference is exponential)."
+lis,eq,200,400,,"{""duplicate"": 45, ""equals_test_input"": 2}",{},arr: 0-12 DISTINCT ints in 0-49.
+longest_common_subsequence,lcs,200,400,,"{""duplicate"": 26}",{},"a, b: strings over {a, b, c}, length 0-7. Several answers can be valid: PROPERTY = the output is a common subsequence of a and b with the reference's length."
+max_sublist_sum,eq,200,400,,"{""duplicate"": 60}",{},arr: 0-12 ints in -10..10.
+mergesort,eq,200,400,,"{""duplicate"": 26, ""equals_test_input"": 1}",{},arr: 0-15 ints in -20..20.
+minimum_spanning_tree,eq,200,400,,"{""duplicate"": 21}",{},"weight_by_edge: CONNECTED undirected graph on nodes 1..n (n 2-7), keys (u, v) with u < v, DISTINCT weights 1-99 (so the minimum spanning tree is unique). Output: set of edges."
+next_palindrome,eq,200,400,,"{""duplicate"": 443, ""equals_test_input"": 1}",{},"digit_list: a PALINDROME of 1-7 digits, first digit 1-9 (list of ints); 40 % of the inputs are 9-heavy (each digit 9 with probability 0.8)."
+next_permutation,eq,200,400,,"{""duplicate"": 19}",{},"perm: 2-7 DISTINCT ints in 0-9, NOT in descending order (a next permutation exists)."
+pascal,eq,55,55,60,"{""duplicate"": 19940, ""equals_test_input"": 5}",{},n: int 1..60.
+possible_change,eq,200,400,,"{""duplicate"": 66}",{},coins: 0-4 DISTINCT ints in 1-10 (any order); total: int -5..30.
+powerset,eq,200,400,,"{""duplicate"": 238, ""equals_test_input"": 2}",{},"arr: 0-6 DISTINCT one-letter strings from a-h (output order is checked, as in the tests)."
+quicksort,eq,200,400,,"{""duplicate"": 31}",{},arr: 0-15 ints in -20..20.
+reverse_linked_list,eq,200,400,,"{""duplicate"": 29}",{},Singly linked list of 0-15 Node objects with DISTINCT int values 0-99 (successor); argument: the head (None for the empty list). Output compared as the values along successor from the result.
+rpn_eval,eq,200,400,,"{""duplicate"": 152}","{""reference_exc_ZeroDivisionError"": 10}","tokens: a VALID postfix expression, tree depth <= 3, float leaves 1.0-9.0, operators + - * /. Inputs on which the reference divides by zero are dropped."
+shortest_path_length,eq,200,400,,"{""duplicate"": 102}","{""reference_exc_TypeError"": 24}","Directed graph of 1-7 Node objects (edge probability 0.25/0.4), NON-NEGATIVE int lengths 0-10 keyed by (node, node); startnode, goalnode random nodes. Output: length (inf if unreachable)."
+shortest_path_lengths,eq,200,400,,"{""duplicate"": 188}",{},"n: int 1-6; length_by_edge: DAG edges (i, j) (order fixed by a random permutation, probability 0.4), int lengths -5..10, so NO negative cycles. Output compared on all n*n pairs."
+shortest_paths,eq,200,400,,"{""duplicate"": 41}",{},"weight_by_edge: DAG on 2-7 nodes named A-G (random order, edge probability 0.45), int weights -5..10, so NO negative cycles; source = the first node of the order, and every other node has at least one incoming edge (precondition of the reference). Output: dict node -> distance."
+shunting_yard,eq,200,400,,"{""duplicate"": 52, ""equals_test_input"": 2}",{},"tokens: infix list ints 1-50 alternating with + - * / (0-5 operators, no parentheses), or []."
+sieve,eq,200,400,,"{""duplicate"": 92}",{},max: int 0..1000.
+sqrt,approx_eps,200,400,,"{""duplicate"": 9}",{},"x: int 1-1000 or float 0.5-1000.0; epsilon in {0.5, 0.1, 0.01, 0.001}. Compared with pytest.approx(reference, abs=epsilon), as test_sqrt."
+subsequences,eq,200,400,,"{""duplicate"": 100, ""equals_test_input"": 2}",{},a: int -2..10; b: int -2..12; k: int 0..4.
+to_base,eq,200,400,,{},{},num: int 1..10**6; b: int 2..36.
+topological_ordering,topo,200,400,,"{""duplicate"": 170}",{},"nodes: list (random order) of 1-8 Node objects forming a DAG (incoming_nodes/outgoing_nodes consistent, edge probability 0.35). Several orders are valid: PROPERTY = every node exactly once and every edge u -> v has u before v."
+wrap,eq,200,400,,"{""duplicate"": 22}",{},"cols: int 2..20; text: 0-15 random lowercase words joined by single spaces, every word 1-10 letters and STRICTLY shorter than cols (precondition: the reference loops forever otherwise)."
