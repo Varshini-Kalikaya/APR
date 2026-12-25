@@ -228,3 +228,32 @@ def test_n1_dose_response_is_descriptive_and_limited_to_mid_targets():
     assert [r["cell"] for r in out] == ["S_ZERO", "S_ONE", "S_MID", "S_WIDE"]
     assert all(r["programs"] == 2 for r in out)
     assert out[0]["W_program_mean_pct"] < out[3]["W_program_mean_pct"]
+
+
+@pytest.mark.skipif(not TASKS_V2.exists(), reason="tasks_v2.jsonl not built")
+def test_generate_gen_log_and_check_raw_v2(tmp_path):
+    """Fake generation on the first program's v2 tasks, its own log file, then the Kaggle check."""
+    from src import check_raw_v2, generate
+
+    class Fake:
+        def __init__(self, *a, **k):
+            pass
+
+        def prompt_text(self, user):
+            return user
+
+        def generate(self, prompts, seeds, n, s):
+            return [[("```python\nx = 1\n```", "stop", 3)] * n for _ in seeds]
+
+    raw, log = tmp_path / "raw.jsonl", tmp_path / "gen_log.jsonl"
+    orig = generate.VLLMBackend
+    generate.VLLMBackend = Fake
+    try:
+        generate.main(["--model", "qwen7b", "--tasks", str(TASKS_V2), "--limit", "1", "--n", "2", "--out", str(raw),
+                       "--gen-log", str(log), "--base-seed", "43", "--skip-revision-check"])
+    finally:
+        generate.VLLMBackend = orig
+    assert len(read_jsonl(log)) == 1
+    args = ["--raw", str(raw), "--limit", "1", "--n", "2", "--models", "qwen7b"]
+    assert check_raw_v2.main(args) == 1                       # wrong base seed is caught
+    assert check_raw_v2.main(args + ["--base-seed", "43"]) == 0

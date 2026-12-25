@@ -45,7 +45,9 @@ def test_every_domain_generates_json_specs_deterministically():
         assert a == b, name
 
 
-def test_judge_in_sandbox_agrees_disagrees_and_timeout():
+def test_judge_in_sandbox_agrees_disagrees_and_timeout(monkeypatch):
+    import src.oracle
+    monkeypatch.setattr(src.oracle, "PATCH_LIMIT_BASE_S", 0.5)   # shorter timeout case; the rule is unchanged
     inputs = {"specs": [[12, 18], [7, 0], [0, 5]], "ref_out": [6, 7, 5], "ref_time": [0.0] * 3, "n_inputs": 3}
     good = "def gcd(a, b):\n    return a if b == 0 else gcd(b, a % b)\n"
     wrong = "def gcd(a, b):\n    return a\n"

@@ -260,12 +260,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--batch-tasks", type=int, default=40, help="tasks per generate call / write")
     ap.add_argument("--tp", type=int, default=1, help="vLLM tensor_parallel_size")
     ap.add_argument("--max-model-len", type=int, default=4096)
+    ap.add_argument("--gen-log", default=str(GEN_LOG),
+                    help="run-summary log (default: the first study's; v2 runs pass outputs/v2/generation_log_v2.jsonl)")
     ap.add_argument("--base-seed", type=int, default=None,
                     help="override sampling.base_seed of config.yaml (default: use the config)")
     ap.add_argument("--skip-revision-check", action="store_true", help="offline only; not for real runs")
     args = ap.parse_args(argv)
     cfg = start_script("generate")
-    run(cfg, args)
+    run(cfg, args, gen_log=Path(args.gen_log))
     return 0
 
 
