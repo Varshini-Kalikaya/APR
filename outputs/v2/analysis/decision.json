@@ -1,0 +1,10 @@
+{
+  "decision": "GO-WEAK",
+  "other_models": {
+    "qwen1_5b": "STOP"
+  },
+  "replication_decisions_reported_only": {
+    "qwen1_5b": "STOP",
+    "qwen7b": "GO-WEAK"
+  }
+}

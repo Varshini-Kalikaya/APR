@@ -1,0 +1,3 @@
+[oracle] config hash: b7ef647face7
+INFO esapr.oracle: 4206 samples, 682 unique patches, 668 already judged, 14 to judge
+682 current verdicts in C:\Users\Win11\OneDrive\Desktop\MAJ_PROJ\evidence-sycophancy-apr\outputs\v2\oracle_v2.jsonl: {'agrees': 665, 'disagrees': 16, 'inconclusive': 1}

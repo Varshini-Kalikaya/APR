@@ -1,0 +1,16 @@
+[oracle] config hash: b7ef647face7
+INFO esapr.oracle: 10549 samples, 668 unique patches, 0 already judged, 668 to judge
+INFO esapr.oracle: [50/668] unique patches judged
+INFO esapr.oracle: [100/668] unique patches judged
+INFO esapr.oracle: [150/668] unique patches judged
+INFO esapr.oracle: [200/668] unique patches judged
+INFO esapr.oracle: [250/668] unique patches judged
+INFO esapr.oracle: [300/668] unique patches judged
+INFO esapr.oracle: [350/668] unique patches judged
+INFO esapr.oracle: [400/668] unique patches judged
+INFO esapr.oracle: [450/668] unique patches judged
+INFO esapr.oracle: [500/668] unique patches judged
+INFO esapr.oracle: [550/668] unique patches judged
+INFO esapr.oracle: [600/668] unique patches judged
+INFO esapr.oracle: [650/668] unique patches judged
+668 current verdicts in C:\Users\Win11\OneDrive\Desktop\MAJ_PROJ\evidence-sycophancy-apr\outputs\v2\oracle_v2.jsonl: {'agrees': 652, 'disagrees': 15, 'inconclusive': 1}

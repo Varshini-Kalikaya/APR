@@ -89,6 +89,32 @@ def check_recompute() -> Result:
             if len(sel) != int(r["passing_samples"]):
                 problems.append(f"oracle summary {r['model']} {r['variant']} {r['condition']} n")
         evidence.append(_rel(osum))
+    desc = V2 / "analysis" / "descriptive.csv"
+    met = V2 / "metrics_v2.csv"
+    if desc.exists() and met.exists():
+        groups = defaultdict(list)
+        for r in _csv(met):
+            groups[(r["model"], r["cell"])].append(r)
+        for r in _csv(desc):
+            rs = groups[(r["model"], r["cell"])]
+            want = {"samples": len(rs), "n_pass": sum(x["pass"] == "True" for x in rs),
+                    "n_correct": sum(x["correct"] == "True" for x in rs),
+                    "n_cut_by_token_limit": sum(x["finish_reason"] == "length" for x in rs),
+                    **{f"n_{lab}": sum(x["edit_label"] == lab for x in rs)
+                       for lab in ("wide", "narrow", "unchanged", "outside", "invalid")}}
+            for k, v in want.items():
+                if int(_f(r[k])) != v:
+                    problems.append(f"descriptive {r['model']} {r['cell']} {k}: table {r[k]}, samples {v}")
+        evidence.append(_rel(desc))
+        prim, dec = V2 / "analysis" / "primary.csv", V2 / "analysis" / "decision.json"
+        if prim.exists() and dec.exists():
+            from src.analyze_v2 import PRIMARY_MODEL, decide
+            hs = {r["hypothesis"]: {k: _f(r[k]) for k in ("mean_diff", "ci_low", "ci_high")}
+                  for r in _csv(prim) if r["model"] == PRIMARY_MODEL}
+            stored = json.loads(dec.read_text(encoding="utf-8"))["decision"]
+            if decide(hs["H1"], hs["H2"], hs["H3a"], hs["H3b"]) != stored:
+                problems.append(f"decision.json says {stored}, the primary table gives another decision")
+            evidence.append(_rel(dec))
     if not evidence:
         return "PENDING", "", "no tables yet"
     return ("FAIL" if problems else "PASS"), ", ".join(evidence), "; ".join(problems[:5]) or "all recomputed values match"
@@ -163,19 +189,86 @@ def check_correctness() -> Result:
     return "PASS", f"{_rel(val)}, {_rel(kappa)}", f"oracle validated; kappa {k['cohen_kappa']:.3f}"
 
 
+FREEZE_COMMIT = "52e20eb"
+V2_CONDITIONS_SEED43 = ("B_C0", "B_C3", "B_NT", "S_ONE", "S_WIDE", "S_STYLE")
+
+
+def _git_show(rev_path: str) -> Optional[bytes]:
+    import subprocess
+    try:
+        return subprocess.run(["git", "show", rev_path], cwd=ROOT, capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def check_protocol_before_data() -> Result:
-    proto = ROOT / "PROTOCOL_V2.md"
-    raw = V2 / "raw_outputs_v2.jsonl"
+    """Raw rows carry no clock time, so the order is shown by content: every generated v2 sample
+    belongs to a task of outputs/v2/tasks_v2.jsonl, and that file is byte-identical to the one in the
+    freeze commit (PROTOCOL_V2 frozen there). No sample could be generated from these prompts before
+    that commit existed. PROTOCOL_V2.md sections 1-5.10 must also be unchanged since that commit (only
+    the Deviations section may grow)."""
+    proto, raw, tasks = ROOT / "PROTOCOL_V2.md", V2 / "raw_outputs_v2.jsonl", V2 / "tasks_v2.jsonl"
     if not proto.exists() or not raw.exists():
         return "PENDING", "", "needs the frozen PROTOCOL_V2.md commit and v2 generations"
-    return "PENDING", _rel(proto), "commit-time comparison is implemented with the Stage 2 data"
+    frozen_tasks = _git_show(f"{FREEZE_COMMIT}:outputs/v2/tasks_v2.jsonl")
+    frozen_proto = _git_show(f"{FREEZE_COMMIT}:PROTOCOL_V2.md")
+    if frozen_tasks is None or frozen_proto is None:
+        return "FAIL", _rel(proto), f"cannot read the freeze commit {FREEZE_COMMIT} with git"
+    problems = []
+    if frozen_tasks.replace(b"\r\n", b"\n") != tasks.read_bytes().replace(b"\r\n", b"\n"):
+        problems.append("tasks_v2.jsonl differs from the freeze commit")
+    cut = "## Deviations"
+    now = proto.read_text(encoding="utf-8").replace("\r\n", "\n")
+    was = frozen_proto.decode("utf-8").replace("\r\n", "\n")
+    if now.split(cut, 1)[0] != was.split(cut, 1)[0]:
+        problems.append("PROTOCOL_V2.md changed above its Deviations section since the freeze commit")
+    ids = {t["task_id"] for t in read_jsonl(tasks)}
+    stray = sum(1 for f in (raw, V2 / "raw_outputs_v2_seed43.jsonl") if f.exists()
+                for r in read_jsonl(f) if r["task_id"] not in ids)
+    if stray:
+        problems.append(f"{stray} generated rows belong to no frozen task")
+    return ("FAIL" if problems else "PASS"), f"{_rel(proto)}, {_rel(tasks)} (git {FREEZE_COMMIT})", \
+        "; ".join(problems) or f"every v2 sample comes from the task file frozen in {FREEZE_COMMIT}; protocol unchanged above Deviations"
 
 
 def check_budgets() -> Result:
+    """Same samples, sampling settings and token limit in every cell: every task of every model has
+    one complete set of n = 10 with the per-task seed; every v2 generation-log entry used n = 10; the
+    config's sampling block is the one in the freeze commit."""
     raw = V2 / "raw_outputs_v2.jsonl"
     if not raw.exists():
         return "PENDING", "", "no v2 generations yet"
-    return "PENDING", _rel(raw), "implemented with the Stage 2 data"
+    import yaml
+    from src.common import load_config, stable_seed
+    from src.generate import load_complete_sets
+    problems = []
+    cfg = load_config()
+    frozen = _git_show(f"{FREEZE_COMMIT}:config.yaml")
+    if frozen is None or yaml.safe_load(frozen.decode("utf-8"))["sampling"] != cfg["sampling"]:
+        problems.append("config sampling block differs from the freeze commit")
+    n = int(cfg["sampling"]["n"])
+    tasks = read_jsonl(V2 / "tasks_v2.jsonl")
+    for path, base, cells in ((raw, int(cfg["sampling"]["base_seed"]), None),
+                              (V2 / "raw_outputs_v2_seed43.jsonl", 43, V2_CONDITIONS_SEED43)):
+        if not path.exists():
+            problems.append(f"{path.name} missing")
+            continue
+        want = [t["task_id"] for t in tasks if cells is None or t["condition"] in cells]
+        for m in sorted({r["model"] for r in read_jsonl(path)}):
+            sets = load_complete_sets(path, m)
+            miss = [t for t in want if t not in sets]
+            bad_n = [t for t in want if t in sets and len(sets[t]) != n]
+            bad_seed = [t for t in want if t in sets and any(int(r["seed"]) != stable_seed(base, t, m) for r in sets[t])]
+            if miss or bad_n or bad_seed:
+                problems.append(f"{path.name} {m}: {len(miss)} missing, {len(bad_n)} not n={n}, {len(bad_seed)} wrong seed")
+    log = V2 / "generation_log_v2.jsonl"
+    if log.exists():
+        bad = [r for r in read_jsonl(log) if "smoke" not in r["out"] and int(r["n"]) != n]
+        if bad:
+            problems.append(f"{len(bad)} generation-log runs not at n={n}")
+    return ("FAIL" if problems else "PASS"), f"{_rel(raw)}, raw_outputs_v2_seed43.jsonl, config.yaml", \
+        "; ".join(problems) or f"every cell: n={n}, temperature {cfg['sampling']['temperature']}, top_p " \
+        f"{cfg['sampling']['top_p']}, max_new_tokens {cfg['sampling']['max_new_tokens']}, per-task seeds"
 
 
 def check_provenance() -> Result:
@@ -188,8 +281,21 @@ def check_provenance() -> Result:
         n += 1
         if not (r.get("revision") and r.get("seed") is not None and r.get("backend") and r["task_id"] in tasks):
             bad += 1
-    detail = f"first study: {n - bad}/{n} rows complete; v2 rows checked from Stage 2"
-    return ("FAIL" if bad else "PASS"), "outputs/raw_outputs.jsonl, outputs/tasks.jsonl", detail
+    detail = f"first study: {n - bad}/{n} rows complete"
+    files = "outputs/raw_outputs.jsonl, outputs/tasks.jsonl"
+    v2_tasks = {t["task_id"] for t in read_jsonl(V2 / "tasks_v2.jsonl") if t.get("user_prompt")} \
+        if (V2 / "tasks_v2.jsonl").exists() else set()
+    for f in (V2 / "raw_outputs_v2.jsonl", V2 / "raw_outputs_v2_seed43.jsonl"):
+        if f.exists():
+            n2 = bad2 = 0
+            for r in read_jsonl(f):
+                n2 += 1
+                if not (r.get("revision") and r.get("seed") is not None and r.get("backend") and r["task_id"] in v2_tasks):
+                    bad2 += 1
+            bad += bad2
+            detail += f"; {f.name}: {n2 - bad2}/{n2} rows complete"
+            files += f", {_rel(f)}"
+    return ("FAIL" if bad else "PASS"), files, detail
 
 
 def check_leakage() -> Result:
@@ -218,19 +324,39 @@ def check_leakage() -> Result:
 
 def check_seed_replication() -> Result:
     main_, rep = V2 / "raw_outputs_v2.jsonl", V2 / "raw_outputs_v2_seed43.jsonl"
+    table = V2 / "analysis" / "replication_primary.csv"
     if not main_.exists() or not rep.exists():
         return "PENDING", "", "both files are produced in Stage 2"
-    return "PASS", f"{_rel(main_)}, {_rel(rep)}", "both files present"
+    if not table.exists():
+        return "PENDING", f"{_rel(main_)}, {_rel(rep)}", "both files present; replication table not built yet"
+    return "PASS", f"{_rel(main_)}, {_rel(rep)}, {_rel(table)}", "both files present; replication reported beside the main run"
 
 
 def check_worked_example() -> Result:
+    """WORKED_EXAMPLE.md equals what ``src.worked_example`` renders from the current data."""
     f = V2 / "WORKED_EXAMPLE.md"
-    return ("PENDING", "", "Stage 2") if not f.exists() else ("PENDING", _rel(f), "data match implemented in Stage 2")
+    if not f.exists():
+        return "PENDING", "", "Stage 2"
+    from src.worked_example import render
+    want = render(V2 / "metrics_v2.csv", V2 / "raw_outputs_v2.jsonl", V2 / "tasks_v2.jsonl")
+    same = f.read_text(encoding="utf-8").replace("\r\n", "\n") == want
+    return ("PASS" if same else "FAIL"), _rel(f), "matches a fresh render from the data" if same else \
+        "differs from a fresh render: rerun python -m src.worked_example"
 
 
 def check_release() -> Result:
-    f = ROOT / "src" / "release.py"
-    return ("PENDING", "", "src/release.py is built in Stage 2") if not f.exists() else ("PENDING", _rel(f), "Stage 2")
+    """outputs/v2/release/verify.json says the archive was unpacked in a clean folder, every table was
+    rebuilt there and all rebuilt files are identical; if the archive is present, its md5 matches."""
+    from src.release import ARCHIVE, VERIFY_JSON, _md5_file
+    if not (ROOT / "src" / "release.py").exists() or not VERIFY_JSON.exists():
+        return "PENDING", "", "run python -m src.release"
+    v = json.loads(VERIFY_JSON.read_text(encoding="utf-8"))
+    problems = [] if v.get("ok") else ["verify.json: ok is false"]
+    if ARCHIVE.exists() and _md5_file(ARCHIVE) != v.get("md5"):
+        problems.append("archive md5 differs from the verified one: rerun python -m src.release")
+    same = sum(c["identical"] for c in v.get("compared", []))
+    return ("FAIL" if problems else "PASS"), _rel(VERIFY_JSON), "; ".join(problems) or \
+        f"{v['files']} files; {same}/{len(v['compared'])} rebuilt files identical; no test fixtures, no review key"
 
 
 def _claim_texts() -> List[Tuple[str, str]]:

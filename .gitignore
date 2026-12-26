@@ -5,3 +5,5 @@ __pycache__/
 data/quixbugs/
 outputs/review/review_key.csv
 data/tokenizers/
+outputs/v2/review/review_key_wide.csv
+outputs/v2/release/*.zip

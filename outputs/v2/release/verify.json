@@ -1,0 +1,97 @@
+{
+  "archive": "outputs/v2/release/esapr_v2_release.zip",
+  "md5": "565bd3a0f723f9bb7a25e6b49415aa81",
+  "files": 125,
+  "forbidden_files": [],
+  "empty_files": [],
+  "steps": [
+    {
+      "command": "python -m src.metrics_v2 --out _rebuilt/metrics_v2.csv",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "command": "python -m src.metrics_v2 --raw outputs/v2/raw_outputs_v2_seed43.jsonl --results outputs/v2/test_results_v2_seed43.jsonl --out _rebuilt/metrics_v2_seed43.csv",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "command": "python -m src.analyze_v2 run --metrics _rebuilt/metrics_v2.csv --replication _rebuilt/metrics_v2_seed43.csv --out _rebuilt/analysis",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "command": "python -m src.report_v2 --analysis _rebuilt/analysis --metrics _rebuilt/metrics_v2.csv --out _rebuilt/RESULT_REPORT.md --no-figures",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "command": "python -m src.worked_example --metrics _rebuilt/metrics_v2.csv --out _rebuilt/WORKED_EXAMPLE.md",
+      "returncode": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "compared": [
+    {
+      "archived": "outputs/v2/metrics_v2.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/metrics_v2_seed43.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/decision.json",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/descriptive.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/n1_dose_response.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/pass_loss_split.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/primary.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/replication_primary.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/secondary.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/analysis/sensitivity.csv",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/RESULT_REPORT.md",
+      "exists_in_archive": true,
+      "identical": true
+    },
+    {
+      "archived": "outputs/v2/WORKED_EXAMPLE.md",
+      "exists_in_archive": true,
+      "identical": true
+    }
+  ],
+  "ok": true
+}

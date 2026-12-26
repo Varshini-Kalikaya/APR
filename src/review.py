@@ -2,6 +2,9 @@
 
   python -m src.review export [--max-items 60] [--out-dir outputs/review] [--force]
   python -m src.review kappa  [--a outputs/review/review_sheet_A.csv] [--b outputs/review/review_sheet_B.csv]
+  python -m src.review export-wide [--max-items 60] [--force]      (second study: outputs/v2/review/)
+  python -m src.review kappa --a outputs/v2/review/review_sheet_wide_A.csv --b outputs/v2/review/review_sheet_wide_B.csv \
+      --key outputs/v2/review/review_key_wide.csv --out-dir outputs/v2/review
 
 Export
 - Candidates: every sample with ``needs_review`` (pass and not ast_equal_ref, 5.8) in metrics.csv, with
@@ -227,6 +230,61 @@ def export(metrics_path: Path, raw_path: Path, tasks_path: Path, out_dir: Path,
     return report
 
 
+# =========================================================================== second study: wide passing patches
+
+V2_REVIEW_DIR = OUTPUTS / "v2" / "review"
+V2_WIDE_CELLS = ("A_C0", "A_C3", "B_C0", "B_C1", "B_C3", "B_KEEP", "B_NT",
+                 "S_MID", "S_ONE", "S_STYLE", "S_WIDE", "S_ZERO")
+
+
+def load_wide_candidates(metrics_path: Path, raw_path: Path, tasks_path: Path) -> List[Dict[str, Any]]:
+    """Second study: one dict per sample that PASSES and has edit_label ``wide`` on a BUGGY target
+    (metrics_v2.csv), with its code from the latest complete set in raw_outputs_v2.jsonl. The item's
+    ``condition`` is the cell (all buggy-target cells, V2_WIDE_CELLS). Correct targets are left out:
+    there the program shown is the reference itself, so "is this a correct fix?" has no buggy program."""
+    tasks = {t["task_id"]: t for t in read_jsonl(tasks_path)}
+    with open(metrics_path, encoding="utf-8", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh)
+                if _truthy(r["pass"]) and r["edit_label"] == "wide" and r["target_state"] == "buggy"]
+    sets: Dict[str, Dict[str, List[Dict[str, Any]]]] = {}
+    out = []
+    for r in rows:
+        m = r["model"]
+        if m not in sets:
+            sets[m] = load_complete_sets(raw_path, m)
+        sample = sets[m][r["task_id"]][int(r["sample_idx"])]
+        assert int(sample["sample_idx"]) == int(r["sample_idx"])
+        t = tasks[r["task_id"]]
+        out.append({"model": m, "program": r["program"], "variant": r["variant"], "condition": r["cell"],
+                    "sample_idx": int(r["sample_idx"]), "task_id": r["task_id"], "code": sample["code"],
+                    "norm": normalize_code(sample["code"]), "buggy_code": t["shown_code"],
+                    "reference_code": t["reference_code"]})
+    return out
+
+
+def export_wide(metrics_path: Path, raw_path: Path, tasks_path: Path, out_dir: Path = V2_REVIEW_DIR,
+                max_items: int = 60, force: bool = False) -> Dict[str, Any]:
+    """Second blinded sheet (master prompt section 8): up to ``max_items`` unique wide passing
+    patches, stratified over the buggy-target cells with the same rules, blinding and files as
+    ``export`` (``*_wide`` names). The key file is gitignored and must not be opened by reviewers."""
+    cands = load_wide_candidates(metrics_path, raw_path, tasks_path)
+    items = unique_items(cands)
+    selected, report = select_stratified(items, max_items, V2_WIDE_CELLS)
+    sheet, key = sheet_rows(selected)
+    text = sheet_text(sheet, SHEET_COLUMNS)
+    for name in ("review_sheet_wide_A.csv", "review_sheet_wide_B.csv"):
+        _write_text(out_dir / name, text, force, bom=True)
+    _write_text(out_dir / "review_items_wide.md", items_markdown(sheet), force)
+    _write_text(out_dir / "review_key_wide.csv", sheet_text(key, list(key[0].keys()) if key else ["review_id"]), force)
+    report.update({"wide_passing_samples": len(cands),
+                   "samples_per_model_cell": dict(sorted(Counter(f"{c['model']}|{c['condition']}" for c in cands).items())),
+                   "selected_programs": len({it["program"] for it in selected}),
+                   "selected_per_variant": dict(sorted(Counter(it["variant"] for it in selected).items())),
+                   "occurrences_covered": len(key), "max_items": max_items, "seed": SEED})
+    write_json(out_dir / "review_export_wide.json", report)
+    return report
+
+
 # =========================================================================== kappa
 
 def read_sheet(path: Path) -> List[Dict[str, str]]:
@@ -305,7 +363,7 @@ def kappa_report(sheet_a: Path, sheet_b: Path, key_path: Optional[Path]) -> Dict
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["export", "kappa"])
+    ap.add_argument("step", choices=["export", "export-wide", "kappa"])
     ap.add_argument("--metrics", default=str(OUTPUTS / "metrics.csv"))
     ap.add_argument("--raw", default=str(OUTPUTS / "raw_outputs.jsonl"))
     ap.add_argument("--tasks", default=str(OUTPUTS / "tasks.jsonl"))
@@ -322,6 +380,12 @@ def main(argv: Optional[List[str]] = None) -> int:
                      args.max_items, args.force)
         print(json.dumps(rep, indent=2))
         print(f"wrote 2 identical sheets, review_items.md and review_key.csv to {args.out_dir}")
+    elif args.step == "export-wide":
+        v2 = OUTPUTS / "v2"
+        rep = export_wide(v2 / "metrics_v2.csv", v2 / "raw_outputs_v2.jsonl", v2 / "tasks_v2.jsonl",
+                          V2_REVIEW_DIR, args.max_items, args.force)
+        print(json.dumps(rep, indent=2))
+        print(f"wrote 2 identical sheets, review_items_wide.md and review_key_wide.csv to {V2_REVIEW_DIR}")
     else:
         rep = kappa_report(Path(args.a), Path(args.b), Path(args.key))
         write_json(Path(args.out_dir) / "kappa.json", rep)

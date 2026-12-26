@@ -257,4 +257,4 @@ result is the likely outcome unless the true effects are near the first estimate
 - Passing the tests and the oracle is strong evidence of correctness, not proof.
 
 ## Deviations
-None yet (protocol not frozen).
+None. The protocol was frozen at commit 52e20eb (user approval, 25 Dec 2026) before any v2 sample was generated; nothing above this section has changed since.

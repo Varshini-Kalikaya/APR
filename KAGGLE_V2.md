@@ -33,7 +33,7 @@ first add the previous version's output as an input (Add Input -> Your Work).
 ```
 !mkdir -p outputs/v2
 !for f in smoke_raw_outputs_v2.jsonl raw_outputs_v2.jsonl raw_outputs_v2_seed43.jsonl generation_log_v2.jsonl; do \
-   src=$(ls /kaggle/input/*/esapr/outputs/v2/$f 2>/dev/null | head -1); \
+   src=$(find /kaggle/input -path "*esapr/outputs/v2/$f" 2>/dev/null | head -1); \
    [ -n "$src" ] && cp -v "$src" outputs/v2/$f; done; true
 ```
 
