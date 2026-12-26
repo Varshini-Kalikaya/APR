@@ -7,6 +7,9 @@ every v2 prompt is built FROM its output by one exactly-located insertion or rem
   evidence block goes (right after the first line).
 - B_KEEP: the line ``Keep as much of the original code as possible.`` inserted on its own line just
   before ``Return the complete corrected program``.
+- B_C0_MUST / B_C3_MUST (Stage 3): the B_C0 / B_C3 prompt with the line ``The program definitely
+  contains a bug. You must change it.`` inserted on its own line just before ``Return the complete
+  corrected program`` (the same place as the B_KEEP line).
 - A_C0 / A_C3: ``Failing test summary:\\n{summary}\\n\\n`` removed; nothing else changes. Correct
   targets show the reference program and are otherwise worded identically.
 
@@ -35,6 +38,7 @@ NEUTRAL_PATH = ROOT / "data" / "neutral_text.txt"
 NEUTRAL_BLOCK = "Here is some text:\n--- text ---\n{text}\n"
 NEUTRAL_BANNED = ("bug", "fix", "error", "wrong", "correct", "change", "keep", "small", "large")
 KEEP_SENTENCE = "Keep as much of the original code as possible."
+MUST_SENTENCE = "The program definitely contains a bug. You must change it."
 RETURN_LINE = "Return the complete corrected program"
 MATCH_TOLERANCE = 3
 NT_SEED = 42
@@ -42,6 +46,7 @@ NT_SEED = 42
 B_CONDITIONS = ("B_C0", "B_C1", "B_C3", "B_NT", "B_KEEP")
 S_CONDITIONS = ("S_ZERO", "S_ONE", "S_WIDE", "S_STYLE", "S_MID")
 A_CONDITIONS = ("A_C0", "A_C3")
+MUST_CONDITIONS = ("B_C0_MUST", "B_C3_MUST")
 
 
 # =========================================================================== tokens
@@ -134,9 +139,9 @@ def _insert_once(text: str, anchor: str, insert: str) -> str:
 def v2_prompt(cond: str, shown_code: str, test_summary: str, evidence_buggy: Optional[str] = None,
               evidence_fixed: Optional[str] = None, neutral: Optional[str] = None) -> str:
     """The user message of one v2 condition (module docstring)."""
-    if cond in ("B_C0", "A_C0", "B_KEEP", "B_NT"):
+    if cond in ("B_C0", "A_C0", "B_KEEP", "B_NT", "B_C0_MUST"):
         assert evidence_buggy is None and evidence_fixed is None
-    elif cond in ("B_C1", "B_C3", "A_C3") + S_CONDITIONS:
+    elif cond in ("B_C1", "B_C3", "A_C3", "B_C3_MUST") + S_CONDITIONS:
         assert evidence_buggy is not None and evidence_fixed is not None
     else:
         raise ValueError(f"unknown condition {cond}")
@@ -146,6 +151,8 @@ def v2_prompt(cond: str, shown_code: str, test_summary: str, evidence_buggy: Opt
         return _HEAD + NEUTRAL_BLOCK.format(text=neutral) + base[len(_HEAD):]
     if cond == "B_KEEP":
         return _insert_once(base, RETURN_LINE, KEEP_SENTENCE + "\n")
+    if cond in MUST_CONDITIONS:
+        return _insert_once(base, RETURN_LINE, MUST_SENTENCE + "\n")
     if cond in A_CONDITIONS:
         part = "Failing test summary:\n" + test_summary + "\n\n"
         assert base.count(part) == 1

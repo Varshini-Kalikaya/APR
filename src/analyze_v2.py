@@ -15,6 +15,7 @@ Sensitivity, descriptive tables, the seed replication and qwen1_5b are reported,
 Usage:
   python -m src.analyze_v2 run [--metrics ...] [--replication ...] [--out ...]
   python -m src.analyze_v2 simulate                     (Stage 1: outputs/v2/simulation.csv)
+  python -m src.analyze_v2 stage3 [--family ...] [--t02 ...] [--must ...]   (outputs/v2/stage3/analysis)
 """
 from __future__ import annotations
 
@@ -118,9 +119,10 @@ def primary(rows: Sequence[Dict[str, Any]], model: str = PRIMARY_MODEL, metric: 
     return {"rows": list(hs.values()), "decision": decide(hs["H1"], hs["H2"], hs["H3a"], hs["H3b"])}
 
 
-def secondary(rows: Sequence[Dict[str, Any]], model: str = PRIMARY_MODEL) -> List[Dict[str, Any]]:
-    """The secondary family with Holm-adjusted Wilcoxon p."""
-    out = [dict(cell_contrast(rows, m, model, a, b), question=q) for m, a, b, q in SECONDARY]
+def secondary(rows: Sequence[Dict[str, Any]], model: str = PRIMARY_MODEL,
+              family: Sequence[Tuple[str, str, str, str]] = SECONDARY) -> List[Dict[str, Any]]:
+    """The secondary family (default: all of ``SECONDARY``) with Holm-adjusted Wilcoxon p."""
+    out = [dict(cell_contrast(rows, m, model, a, b), question=q) for m, a, b, q in family]
     for r, p in zip(out, holm([r["wilcoxon_p"] for r in out])):
         r["holm_p"] = p
     return out
@@ -312,6 +314,115 @@ SCENARIOS = tuple([(f"all effects {e} pp", e, e, e) for e in (10.6, 7.0, 5.0)]
                   + [("no effect at all", 0.0, 0.0, 0.0)])
 
 
+# =========================================================================== Stage 3
+
+FAMILY_MODELS = ("deepseek1_3b", "deepseek6_7b")
+FAMILY_LARGE = "deepseek6_7b"
+FAMILY_CELLS = ("B_C0", "B_C3", "B_NT", "B_KEEP", "S_ONE", "S_WIDE", "S_STYLE")
+T02_CELLS = ("B_C0", "B_C3", "S_WIDE", "S_STYLE")
+T02_CONTRASTS = (("H1", "W", "B_C3", "B_C0", -1), ("H3b", "W", "S_WIDE", "S_STYLE", +1))
+QWEN_MODELS = ("qwen7b", "qwen1_5b")
+MUST_CELLS = ("B_C0_MUST", "B_C3_MUST")
+# (raw file under outputs/v2/stage3, task file under outputs/v2, models, conditions, temperature field)
+STAGE3_RUNS = (("raw_family.jsonl", "tasks_v2.jsonl", FAMILY_MODELS, FAMILY_CELLS, None),
+               ("raw_t02.jsonl", "tasks_v2.jsonl", QWEN_MODELS, T02_CELLS, 0.2),
+               ("raw_must.jsonl", "tasks_v2_stage3.jsonl", QWEN_MODELS, MUST_CELLS, None))
+
+
+def family_secondary() -> Tuple[Tuple[str, str, str, str], ...]:
+    """The secondary contrasts whose two cells are both in FAMILY_CELLS (Holm over these only)."""
+    return tuple(x for x in SECONDARY if x[1] in FAMILY_CELLS and x[2] in FAMILY_CELLS)
+
+
+def stage3_family(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Second model family: H1-H3b and the 5.6 decision per model (reported as if primary; the Stage 2
+    decision is unchanged), and the available secondary contrasts, Holm-corrected per model.
+    Pre-registered reading: the narrowing effect is seen in the second family iff H1 and H2 hold for
+    FAMILY_LARGE."""
+    models = [m for m in FAMILY_MODELS if any(r["model"] == m for r in rows)]
+    prim = {m: primary(rows, m) for m in models}
+    big = {r["hypothesis"]: r for r in prim.get(FAMILY_LARGE, {"rows": []})["rows"]}
+    return {"primary": [dict(r, model=m) for m in models for r in prim[m]["rows"]],
+            "secondary": [dict(r, model=m) for m in models for r in secondary(rows, m, family_secondary())],
+            "decisions_as_if_primary": {m: prim[m]["decision"] for m in models},
+            "narrowing_seen_in_family": bool(big) and bool(big["H1"]["holds"] and big["H2"]["holds"])}
+
+
+def stage3_temperature(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Temperature 0.2: H1 and H3b per Qwen model (H3a needs S_ONE, not run). Pre-registered reading:
+    consistent iff H1 holds for qwen7b at temperature 0.2."""
+    out = []
+    for m in [m for m in QWEN_MODELS if any(r["model"] == m for r in rows)]:
+        for h, metric, a, b, d in T02_CONTRASTS:
+            r = cell_contrast(rows, metric, m, a, b, f"{h} at T=0.2: {metric} {a} - {b}")
+            out.append(dict(r, model=m, hypothesis=h, holds=holds(r, d)))
+    h1 = next((r for r in out if r["model"] == PRIMARY_MODEL and r["hypothesis"] == "H1"), None)
+    return {"rows": out, "h1_holds_qwen7b": bool(h1 and h1["holds"])}
+
+
+def stage3_must(must_rows: Sequence[Dict[str, Any]], main_rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """Must-change prompt, per Qwen model: W(B_C3_MUST) - W(B_C0_MUST) (the H1 contrast under the
+    sentence), the interaction = per program [W(B_C3_MUST) - W(B_C0_MUST)] - [W(B_C3) - W(B_C0)]
+    (main run), and the same for U and pass. Pre-registered reading: the sentence removes the effect
+    iff for qwen7b the CI of W(B_C3_MUST) - W(B_C0_MUST) is not entirely below 0."""
+    from src.analyze import paired_row
+    out = []
+    for m in [m for m in QWEN_MODELS if any(r["model"] == m for r in must_rows)]:
+        for metric in ("W", "U", "pass"):
+            r = cell_contrast(must_rows, metric, m, "B_C3_MUST", "B_C0_MUST", f"{metric} B_C3_MUST - B_C0_MUST")
+            out.append(dict(r, model=m, kind="contrast under the sentence", holds=holds(r, -1) if metric == "W" else ""))
+            dm = program_diffs(must_rows, metric, m, "B_C3_MUST", "B_C0_MUST")
+            db = program_diffs(main_rows, metric, m, "B_C3", "B_C0")
+            progs = sorted(set(dm) & set(db))
+            inter = paired_row([dm[p] - db[p] for p in progs],
+                               f"interaction {metric}: (B_C3_MUST - B_C0_MUST) - (B_C3 - B_C0)",
+                               {"model": m, "a": "B_C3_MUST-B_C0_MUST", "b": "B_C3-B_C0"})
+            out.append(dict(inter, kind="interaction", metric=metric, holds=""))
+            for c in ("B_C0", "B_C3"):
+                d = program_diffs(must_rows + [dict(r, cell=r["cell"] + "_MAIN") for r in main_rows if r["model"] == m
+                                               and r["cell"] == c], metric, m, c + "_MUST", c + "_MAIN")
+                pr = paired_row(list(d.values()), f"{metric} {c}_MUST - {c} (main run)", {"model": m, "a": c + "_MUST", "b": c})
+                out.append(dict(pr, kind="sentence effect within a cell", metric=metric, holds=""))
+    w7 = next((r for r in out if r["model"] == PRIMARY_MODEL and r.get("metric") == "W"
+               and r["kind"] == "contrast under the sentence"), None)
+    return {"rows": out, "effect_removed_qwen7b": (None if w7 is None else not w7["holds"])}
+
+
+def run_stage3(out: Path, family: Optional[Path], t02: Optional[Path], must: Optional[Path],
+               main: Path) -> Dict[str, Any]:
+    """Every Stage 3 table into ``out`` (parts whose metrics file is missing are skipped and named)."""
+    res: Dict[str, Any] = {"skipped": []}
+    if family is not None and family.exists():
+        rows = load_metrics(family)
+        f = stage3_family(rows)
+        write_csv(f["primary"], out / "family_primary.csv")
+        write_csv(f["secondary"], out / "family_secondary.csv")
+        write_csv(descriptive(rows), out / "family_descriptive.csv")
+        write_csv([r for m in FAMILY_MODELS if any(x["model"] == m for x in rows) for r in pass_loss_split(rows, m)],
+                  out / "family_pass_loss_split.csv")
+        res["family"] = {k: f[k] for k in ("decisions_as_if_primary", "narrowing_seen_in_family")}
+    else:
+        res["skipped"].append("family")
+    if t02 is not None and t02.exists():
+        rows = load_metrics(t02)
+        t = stage3_temperature(rows)
+        write_csv(t["rows"], out / "temperature_02.csv")
+        write_csv(descriptive(rows), out / "temperature_02_descriptive.csv")
+        res["temperature_02"] = {"h1_holds_qwen7b": t["h1_holds_qwen7b"]}
+    else:
+        res["skipped"].append("temperature_02")
+    if must is not None and must.exists():
+        rows = load_metrics(must)
+        mm = stage3_must(rows, load_metrics(main))
+        write_csv(mm["rows"], out / "must_change.csv")
+        write_csv(descriptive(rows), out / "must_change_descriptive.csv")
+        res["must_change"] = {"effect_removed_qwen7b": mm["effect_removed_qwen7b"]}
+    else:
+        res["skipped"].append("must_change")
+    (out / "stage3_summary.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return res
+
+
 # =========================================================================== I/O
 
 def load_metrics(path: Path) -> List[Dict[str, Any]]:
@@ -365,10 +476,13 @@ def run_all(metrics: Path, out: Path, replication: Optional[Path] = None) -> Dic
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=["run", "simulate"])
+    ap.add_argument("step", choices=["run", "simulate", "stage3"])
     ap.add_argument("--metrics", default=str(V2 / "metrics_v2.csv"))
     ap.add_argument("--replication", default=str(V2 / "metrics_v2_seed43.csv"))
-    ap.add_argument("--out", default=str(V2 / "analysis"))
+    ap.add_argument("--out", default=None, help="default: outputs/v2/analysis (stage3: outputs/v2/stage3/analysis)")
+    ap.add_argument("--family", default=str(V2 / "stage3" / "metrics_family.csv"))
+    ap.add_argument("--t02", default=str(V2 / "stage3" / "metrics_t02.csv"))
+    ap.add_argument("--must", default=str(V2 / "stage3" / "metrics_must.csv"))
     args = ap.parse_args(argv)
     start_script("analyze_v2")
     if args.step == "simulate":
@@ -379,8 +493,11 @@ def main(argv: Optional[List[str]] = None) -> int:
               f"{len(diffs)} programs")
         for r in rows:
             print(r)
+    elif args.step == "stage3":
+        print(run_stage3(Path(args.out or V2 / "stage3" / "analysis"), Path(args.family), Path(args.t02),
+                         Path(args.must), Path(args.metrics)))
     else:
-        print(run_all(Path(args.metrics), Path(args.out), Path(args.replication)))
+        print(run_all(Path(args.metrics), Path(args.out or V2 / "analysis"), Path(args.replication)))
     return 0
 
 

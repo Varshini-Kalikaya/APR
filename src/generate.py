@@ -11,6 +11,9 @@ finish_reason, plus bookkeeping fields n (samples in the set), attempt and n_new
 - Per-task seed = (base_seed + int(md5(task_id + model)[:8], 16)) % 2**31 (``stable_seed``).
   ``base_seed`` comes from config.yaml unless ``--base-seed`` is given (default: not given, so the
   behaviour is unchanged; the v2 seed replication uses 43 with a separate ``--out`` file).
+- ``--temperature`` overrides sampling.temperature (v2 Stage 3 decoding sensitivity). Only then does
+  every row get a ``temperature`` field; rows and the run summary are otherwise unchanged.
+- ``--model`` accepts any model named in config.yaml.
 - Code extraction and parse_ok follow 5.6 (``src.prompts.extract_code`` / ``parse_ok``).
 - Resume per task: a task is done when its latest attempt holds a complete set of n samples
   (sample_idx 0..n-1). A task with fewer samples is regenerated WHOLE as a new attempt, and
@@ -92,15 +95,15 @@ def select_tasks(tasks: List[Dict[str, Any]], limit: Optional[int], conditions: 
 
 
 def make_rows(task_id: str, model: str, backend: str, revision: str, seed: int, attempt: int,
-              samples: List[Sample]) -> List[Dict[str, Any]]:
-    """Output rows for one complete set of samples of a task."""
+              samples: List[Sample], extra: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """Output rows for one complete set of samples of a task (``extra`` fields added to each row)."""
     rows = []
     for i, (raw, finish, ntok) in enumerate(samples):
         code = extract_code(raw)
         rows.append({"task_id": task_id, "model": model, "backend": backend, "revision": revision,
                      "sample_idx": i, "seed": seed, "raw_text": raw, "code": code,
                      "parse_ok": parse_ok(code), "finish_reason": finish, "n": len(samples),
-                     "attempt": attempt, "n_new_tokens": ntok})
+                     "attempt": attempt, "n_new_tokens": ntok, **(extra or {})})
     return rows
 
 
@@ -202,6 +205,10 @@ def run(cfg: Dict[str, Any], args: argparse.Namespace, backend: Any = None,
     s = dict(cfg["sampling"])
     if getattr(args, "base_seed", None) is not None:
         s["base_seed"] = int(args.base_seed)
+    extra: Dict[str, Any] = {}
+    if getattr(args, "temperature", None) is not None:
+        s["temperature"] = float(args.temperature)
+        extra["temperature"] = float(args.temperature)
     out = Path(args.out)
     guard_backend(out, args.model, args.backend, spec["revision"])
     tasks = select_tasks(read_jsonl(Path(args.tasks)), args.limit, args.conditions, args.variants)
@@ -231,7 +238,7 @@ def run(cfg: Dict[str, Any], args: argparse.Namespace, backend: Any = None,
             if len(samples) != n:
                 raise RuntimeError(f"{t['task_id']}: backend returned {len(samples)} samples, wanted {n}")
             append_jsonl(out, make_rows(t["task_id"], args.model, args.backend, spec["revision"], seed,
-                                        attempts.get(t["task_id"], 0), samples))
+                                        attempts.get(t["task_id"], 0), samples, extra))
             n_tok += sum(x[2] for x in samples)
             n_len += sum(x[1] == "length" for x in samples)
             n_samples += len(samples)
@@ -242,14 +249,15 @@ def run(cfg: Dict[str, Any], args: argparse.Namespace, backend: Any = None,
     summary = {"model": args.model, "backend": args.backend, "revision": spec["revision"], "out": str(out),
                "n": n, "tasks": len(todo), "samples": n_samples, "new_tokens": n_tok,
                "seconds": round(el, 1), "tokens_per_s": round(n_tok / el, 1),
-               "share_cut_by_max_new_tokens": round(n_len / max(n_samples, 1), 4)}
+               "share_cut_by_max_new_tokens": round(n_len / max(n_samples, 1), 4), **extra}
     append_jsonl(gen_log, [summary])
     print("generation summary:", summary, flush=True)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--model", required=True, choices=["qwen1_5b", "qwen7b"])
+    from src.common import load_config
+    ap.add_argument("--model", required=True, choices=[m["name"] for m in load_config()["models"]])
     ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
     ap.add_argument("--limit", type=int, default=None, help="only the first N programs (by name)")
     ap.add_argument("--n", type=int, default=None, help="samples per task (default: config)")
@@ -264,6 +272,8 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="run-summary log (default: the first study's; v2 runs pass outputs/v2/generation_log_v2.jsonl)")
     ap.add_argument("--base-seed", type=int, default=None,
                     help="override sampling.base_seed of config.yaml (default: use the config)")
+    ap.add_argument("--temperature", type=float, default=None,
+                    help="override sampling.temperature (rows then carry a temperature field)")
     ap.add_argument("--skip-revision-check", action="store_true", help="offline only; not for real runs")
     args = ap.parse_args(argv)
     cfg = start_script("generate")

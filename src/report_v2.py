@@ -228,7 +228,9 @@ def holds_text(r: Dict[str, Any]) -> str:
 
 def deviations() -> str:
     text = (ROOT / "PROTOCOL_V2.md").read_text(encoding="utf-8")
-    return text.split("## Deviations", 1)[1].strip() if "## Deviations" in text else "(section missing)"
+    if "## Deviations" not in text:
+        return "(section missing)"
+    return text.split("## Deviations", 1)[1].split("\n## ", 1)[0].strip()
 
 
 def limits() -> List[str]:

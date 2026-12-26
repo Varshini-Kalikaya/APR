@@ -3,8 +3,10 @@ samples per set, parse_ok, outputs cut by the token limit, one backend and revis
 seeds equal to stable_seed(base_seed, task_id, model), and tasks still missing.
 
 Usage:  python -m src.check_raw_v2 --raw outputs/v2/raw_outputs_v2.jsonl [--base-seed 43]
-                                   [--conditions B_C0 ...] [--n 10] [--limit N]
-Exit 1 if any selected task lacks a complete set of n samples or a seed is wrong.
+                                   [--conditions B_C0 ...] [--n 10] [--limit N] [--tasks ...]
+                                   [--models ...] [--temperature 0.2]
+Exit 1 if any selected task lacks a complete set of n samples, a seed is wrong, or a row's
+``temperature`` field differs from ``--temperature`` (rows of a run without the override have none).
 """
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--n", type=int, default=None)
     ap.add_argument("--base-seed", type=int, default=None)
+    ap.add_argument("--temperature", type=float, default=None)
     args = ap.parse_args(argv)
     cfg = start_script("check_raw_v2")
     n = args.n or int(cfg["sampling"]["n"])
@@ -39,7 +42,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         sets = load_complete_sets(Path(args.raw), m)
         backends = {(r["backend"], r["revision"]) for r in raw if r["model"] == m}
         per_cell, samples = Counter(), Counter()
-        parse, cut, bad_seed = Counter(), Counter(), 0
+        parse, cut, bad_seed, bad_temp = Counter(), Counter(), 0, 0
         missing = []
         for t in tasks:
             rows = sets.get(t["task_id"])
@@ -52,15 +55,16 @@ def main(argv: Optional[List[str]] = None) -> int:
             parse[c] += sum(bool(r["parse_ok"]) for r in rows)
             cut[c] += sum(r["finish_reason"] == "length" for r in rows)
             bad_seed += sum(int(r["seed"]) != stable_seed(base, t["task_id"], m) for r in rows)
+            bad_temp += sum(r.get("temperature") != args.temperature for r in rows)
         total = sum(samples.values())
         print(f"\n{m}: backend/revision {sorted(backends)}; {sum(per_cell.values())}/{len(tasks)} tasks complete "
-              f"with n={n}; {total} samples; wrong seeds {bad_seed}; missing {len(missing)}")
+              f"with n={n}; {total} samples; wrong seeds {bad_seed}; wrong temperature {bad_temp}; missing {len(missing)}")
         for c in sorted(per_cell):
             print(f"  {c:14s} tasks {per_cell[c]:3d} samples {samples[c]:5d} parse_ok {parse[c]:5d} "
                   f"cut_by_token_limit {cut[c]:4d}")
         if missing:
             print("  first missing:", missing[:5])
-        ok = ok and not missing and bad_seed == 0 and len(backends) <= 1
+        ok = ok and not missing and bad_seed == 0 and bad_temp == 0 and len(backends) <= 1
     print("\nALL COMPLETE" if ok else "\nNOT COMPLETE (see above)")
     return 0 if ok else 1
 

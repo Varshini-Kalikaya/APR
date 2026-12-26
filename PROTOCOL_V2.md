@@ -258,3 +258,30 @@ result is the likely outcome unless the true effects are near the first estimate
 
 ## Deviations
 None. The protocol was frozen at commit 52e20eb (user approval, 25 Dec 2026) before any v2 sample was generated; nothing above this section has changed since.
+
+## Stage 3 (written after the Stage 2 decision GO-WEAK and the user's approval, 26 Dec 2026; committed before any Stage 3 sample)
+Stage 2 is accepted and committed (d39f7d9). Nothing in sections 5.1-5.10 changes: same edit size, labels, metrics, program-level analysis (paired bootstrap 10,000 resamples, seed 42, Wilcoxon), sampling (temperature 0.7 unless stated, top_p 0.95, n = 10, 768 new tokens, base seed 42, per-task seeds), system message, oracle and audit. Stage 3 asks whether the Stage 2 result is general and useful. It changes no Stage 2 decision, and none of its readings is confirmatory.
+
+### S3.1 Second model family
+- Models: DeepSeek-Coder-Instruct 1.3B (`deepseek-ai/deepseek-coder-1.3b-instruct` @ e063262dac8366fc1f28a4da0ff3c50ea66259ca) and 6.7B (`deepseek-ai/deepseek-coder-6.7b-instruct` @ e5d64addd26a6a1db0f9b863abf6ee3141936807). Both run **unquantised in fp16** with vLLM, so this family has the same quantisation at both sizes; 6.7B uses tensor parallel size 2 on the two T4s. Chat template from the pinned tokenizer, system message "You are a helpful coding assistant." (it replaces DeepSeek's default system text). Generation stops at `<|EOT|>` (token 32021, the pinned generation_config).
+- Cells: B_C0, B_C3, B_NT, B_KEEP, S_ONE, S_WIDE, S_STYLE from the frozen `outputs/v2/tasks_v2.jsonl` (unchanged prompts): 7 x 80 = 560 tasks, 5,600 samples per model.
+- The B_NT blocks were length-matched with the Qwen tokenizer (5.4); DeepSeek's tokenizer is not used for matching.
+- Analysis per model: H1, H2, H3a, H3b and the 5.6 decision table, reported "as if primary"; the secondary contrasts whose cells were run (correct S_WIDE - S_ONE; W and correct B_C3 - B_KEEP; N2 W S_WIDE - B_KEEP), Holm-corrected together per model; the pass-loss split.
+- Pre-registered reading: **the narrowing effect is seen in the second family if H1 and H2 hold for DeepSeek-Coder-6.7B.** Otherwise the report says it is not seen there.
+
+### S3.2 Decoding sensitivity
+- qwen7b and qwen1_5b (Stage 2 revisions), cells B_C0, B_C3, S_WIDE, S_STYLE, **temperature 0.2**, everything else as Stage 2, base seed 42 (same per-task seeds as the main run): 320 tasks, 3,200 samples per model. Rows carry `temperature: 0.2`.
+- Analysis per model: H1 (W B_C3 - B_C0) and H3b (W S_WIDE - S_STYLE) at temperature 0.2, beside the Stage 2 values. H3a cannot be computed (S_ONE is not run).
+- Pre-registered reading: **the result is consistent at temperature 0.2 if H1 holds for qwen7b at temperature 0.2.**
+
+### S3.3 Must-change prompt
+- New cells B_C0_MUST and B_C3_MUST: the frozen B_C0 / B_C3 prompt with the line "The program definitely contains a bug. You must change it." inserted on its own line just before "Return the complete corrected program" (the B_KEEP position). Built by `python -m src.build_tasks_stage3` into `outputs/v2/tasks_v2_stage3.jsonl` (160 tasks; each prompt is its B prompt plus that one line, 12 tokens).
+- qwen7b and qwen1_5b, Stage 2 sampling: 1,600 samples per model.
+- Analysis per model: W(B_C3_MUST) - W(B_C0_MUST); the interaction per program [W(B_C3_MUST) - W(B_C0_MUST)] - [W(B_C3) - W(B_C0)] against the Stage 2 main run (paired bootstrap); the sentence's own effect within each cell (B_C0_MUST - B_C0, B_C3_MUST - B_C3); the same for U and pass.
+- Pre-registered reading: **the sentence removes the effect if, for qwen7b, the CI of W(B_C3_MUST) - W(B_C0_MUST) is not entirely below 0.** If so, the report says so plainly.
+
+### S3.4 Pipeline and checks
+- Kaggle (cells in KAGGLE_V2.md, section Stage 3): a smoke test of 2 programs at n = 2 for every new run, then the full runs into `outputs/v2/stage3/raw_family.jsonl`, `raw_t02.jsonl` and `raw_must.jsonl`, with the run log in `outputs/v2/stage3/generation_log_stage3.jsonl`.
+- Laptop: `run_tests`, `oracle v2` (same verdict file), `metrics_v2` into `outputs/v2/stage3/metrics_{family,t02,must}.csv`, `analyze_v2 stage3`, `report_stage3` (STAGE3_REPORT.md), `audit`.
+- Accept: 5,600 samples per DeepSeek model, 3,200 (temperature 0.2) and 1,600 (must-change) per Qwen model, none missing, every seed and temperature as stated; the audit passes. Then STOP.
+- Three readings, no multiplicity correction across them: Stage 3 is exploratory. Words such as "generalises" still need the user's approval.

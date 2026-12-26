@@ -227,8 +227,50 @@ def check_protocol_before_data() -> Result:
                 for r in read_jsonl(f) if r["task_id"] not in ids)
     if stray:
         problems.append(f"{stray} generated rows belong to no frozen task")
+    detail = f"every v2 sample comes from the task file frozen in {FREEZE_COMMIT}; protocol unchanged above Deviations"
+    s3 = _stage3_protocol_check(ids)
+    if s3 is not None:
+        problems += s3[0]
+        detail += "; " + s3[1]
     return ("FAIL" if problems else "PASS"), f"{_rel(proto)}, {_rel(tasks)} (git {FREEZE_COMMIT})", \
-        "; ".join(problems) or f"every v2 sample comes from the task file frozen in {FREEZE_COMMIT}; protocol unchanged above Deviations"
+        "; ".join(problems) or detail
+
+
+STAGE3_MARK = "## Stage 3 (written after the Stage 2 decision"
+
+
+def _stage3_commit() -> Optional[str]:
+    """The first commit whose PROTOCOL_V2.md holds the Stage 3 section, or None."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "--reverse", "--format=%H", "-S", STAGE3_MARK, "--", "PROTOCOL_V2.md"],
+                             cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out[0] if out else None
+
+
+def _stage3_protocol_check(v2_ids: set) -> Optional[Tuple[List[str], str]]:
+    """Stage 3 data, if any: the Stage 3 protocol section must be committed, tasks_v2_stage3.jsonl must
+    equal the file in that commit, and every Stage 3 row must belong to a frozen task."""
+    from src.analyze_v2 import STAGE3_RUNS
+    raws = [(V2 / "stage3" / f, t) for f, t, *_ in STAGE3_RUNS if (V2 / "stage3" / f).exists()]
+    if not raws:
+        return None
+    commit = _stage3_commit()
+    if commit is None:
+        return ["Stage 3 data exist but no commit holds the Stage 3 protocol section"], ""
+    problems = []
+    s3_tasks = V2 / "tasks_v2_stage3.jsonl"
+    frozen = _git_show(f"{commit}:outputs/v2/tasks_v2_stage3.jsonl")
+    if frozen is None or not s3_tasks.exists() or \
+            frozen.replace(b"\r\n", b"\n") != s3_tasks.read_bytes().replace(b"\r\n", b"\n"):
+        problems.append(f"tasks_v2_stage3.jsonl differs from the Stage 3 protocol commit {commit[:7]}")
+    ids = v2_ids | ({t["task_id"] for t in read_jsonl(s3_tasks)} if s3_tasks.exists() else set())
+    stray = sum(1 for f, _ in raws for r in read_jsonl(f) if r["task_id"] not in ids)
+    if stray:
+        problems.append(f"{stray} Stage 3 rows belong to no frozen task")
+    return problems, f"Stage 3: {len(raws)} files, tasks frozen in {commit[:7]} before generation"
 
 
 def check_budgets() -> Result:
@@ -261,6 +303,22 @@ def check_budgets() -> Result:
             bad_seed = [t for t in want if t in sets and any(int(r["seed"]) != stable_seed(base, t, m) for r in sets[t])]
             if miss or bad_n or bad_seed:
                 problems.append(f"{path.name} {m}: {len(miss)} missing, {len(bad_n)} not n={n}, {len(bad_seed)} wrong seed")
+    from src.analyze_v2 import STAGE3_RUNS
+    s3_done = []
+    for fname, tname, models, cells, temp in STAGE3_RUNS:
+        path = V2 / "stage3" / fname
+        if not path.exists():
+            continue
+        want = [t["task_id"] for t in read_jsonl(V2 / tname) if t["condition"] in cells]
+        for m in models:
+            sets = load_complete_sets(path, m)
+            miss = [t for t in want if t not in sets]
+            bad = [t for t in want if t in sets and (len(sets[t]) != n or any(
+                int(r["seed"]) != stable_seed(int(cfg["sampling"]["base_seed"]), t, m) or r.get("temperature") != temp
+                for r in sets[t]))]
+            if miss or bad:
+                problems.append(f"stage3/{fname} {m}: {len(miss)} missing, {len(bad)} with wrong n, seed or temperature")
+        s3_done.append(fname)
     log = V2 / "generation_log_v2.jsonl"
     if log.exists():
         bad = [r for r in read_jsonl(log) if "smoke" not in r["out"] and int(r["n"]) != n]
@@ -268,7 +326,8 @@ def check_budgets() -> Result:
             problems.append(f"{len(bad)} generation-log runs not at n={n}")
     return ("FAIL" if problems else "PASS"), f"{_rel(raw)}, raw_outputs_v2_seed43.jsonl, config.yaml", \
         "; ".join(problems) or f"every cell: n={n}, temperature {cfg['sampling']['temperature']}, top_p " \
-        f"{cfg['sampling']['top_p']}, max_new_tokens {cfg['sampling']['max_new_tokens']}, per-task seeds"
+        f"{cfg['sampling']['top_p']}, max_new_tokens {cfg['sampling']['max_new_tokens']}, per-task seeds" + \
+        (f"; Stage 3 files complete: {', '.join(s3_done)}" if s3_done else "")
 
 
 def check_provenance() -> Result:
@@ -285,7 +344,11 @@ def check_provenance() -> Result:
     files = "outputs/raw_outputs.jsonl, outputs/tasks.jsonl"
     v2_tasks = {t["task_id"] for t in read_jsonl(V2 / "tasks_v2.jsonl") if t.get("user_prompt")} \
         if (V2 / "tasks_v2.jsonl").exists() else set()
-    for f in (V2 / "raw_outputs_v2.jsonl", V2 / "raw_outputs_v2_seed43.jsonl"):
+    s3_tasks = V2 / "tasks_v2_stage3.jsonl"
+    if s3_tasks.exists():
+        v2_tasks |= {t["task_id"] for t in read_jsonl(s3_tasks) if t.get("user_prompt")}
+    for f in (V2 / "raw_outputs_v2.jsonl", V2 / "raw_outputs_v2_seed43.jsonl",
+              *sorted((V2 / "stage3").glob("raw_*.jsonl"))):
         if f.exists():
             n2 = bad2 = 0
             for r in read_jsonl(f):
@@ -359,6 +422,15 @@ def check_release() -> Result:
         f"{v['files']} files; {same}/{len(v['compared'])} rebuilt files identical; no test fixtures, no review key"
 
 
+def check_baselines() -> Result:
+    """PASS once the second model family's primary table exists (Stage 3); OPEN before."""
+    f = V2 / "stage3" / "analysis" / "family_primary.csv"
+    if not f.exists():
+        return "OPEN", "", "second model family in Stage 3"
+    models = sorted({r["model"] for r in _csv(f)})
+    return "PASS", _rel(f), f"B_C0, B_NT, B_C1, B_KEEP baselines in Stage 2; second family {', '.join(models)} in Stage 3"
+
+
 def _claim_texts() -> List[Tuple[str, str]]:
     """(file, text) of generated claim texts: the README Results section and v2 reports."""
     from src.report import END, START
@@ -419,7 +491,7 @@ ROWS: List[Tuple[str, str, str, Callable[[], Result]]] = [
     ("Missing prompts, versions, checkpoints", "Revisions, prompts, seeds and backend stored on or beside every row", "AUTO", check_provenance),
     ("Leakage from the target fix", "Target never its own donor; reference code never in a buggy-target prompt", "AUTO", check_leakage),
     ("Only one seed", "Seed replication reported beside the main run", "AUTO: both files present", check_seed_replication),
-    ("Weak baselines", "No example, neutral text, matched example, preservation clause; second model family in Stage 3", "OPEN until Stage 3", lambda: ("OPEN", "", "second model family in Stage 3")),
+    ("Weak baselines", "No example, neutral text, matched example, preservation clause; second model family in Stage 3", "OPEN until Stage 3", check_baselines),
     ("Narrow benchmark, unclear language", "\"40 Python QuixBugs programs\" stated everywhere; Stage 5 for more", "OPEN until Stage 5", check_benchmark_named),
     ("No worked example", "`WORKED_EXAMPLE.md`", "AUTO: exists and matches the data", check_worked_example),
     ("Released archive was empty or held test fixtures", "`python -m src.release` builds the archive from an explicit list", "AUTO: unpack in a clean folder, rebuild every table, compare", check_release),
