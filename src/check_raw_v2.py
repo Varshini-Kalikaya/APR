@@ -5,7 +5,7 @@ seeds equal to stable_seed(base_seed, task_id, model), and tasks still missing.
 Usage:  python -m src.check_raw_v2 --raw outputs/v2/raw_outputs_v2.jsonl [--base-seed 43]
                                    [--conditions B_C0 ...] [--n 10] [--limit N] [--tasks ...]
                                    [--models ...] [--temperature 0.2]
-Exit 1 if any selected task lacks a complete set of n samples, a seed is wrong, or a row's
+Exit 1 if no task is selected, if any selected task lacks a complete set of n samples, a seed is wrong, or a row's
 ``temperature`` field differs from ``--temperature`` (rows of a run without the override have none).
 """
 from __future__ import annotations
@@ -65,6 +65,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         if missing:
             print("  first missing:", missing[:5])
         ok = ok and not missing and bad_seed == 0 and bad_temp == 0 and len(backends) <= 1
+    if not tasks:
+        print("\nno task selected: check --tasks, --conditions and --limit")
+        ok = False
     print("\nALL COMPLETE" if ok else "\nNOT COMPLETE (see above)")
     return 0 if ok else 1
 

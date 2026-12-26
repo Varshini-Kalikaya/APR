@@ -106,3 +106,10 @@ def test_stage3_temperature_and_must_readings():
     assert inter["mean_diff"] == 0
     flat = _rows("qwen7b", ("B_C0_MUST", "B_C3_MUST"), {"B_C0_MUST": 0.3, "B_C3_MUST": 0.3})
     assert stage3_must(flat, main)["effect_removed_qwen7b"] is True
+
+
+def test_check_raw_refuses_an_empty_selection(tmp_path):
+    from src import check_raw_v2
+    raw = tmp_path / "raw.jsonl"
+    raw.write_text("", encoding="utf-8")
+    assert check_raw_v2.main(["--raw", str(raw), "--conditions", "NO_SUCH_CELL"]) == 1
