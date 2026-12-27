@@ -1,9 +1,9 @@
 # Confirmatory plan (Stage 4, design only)
 
-Status: **APPROVED by the user on 26 Dec 2026, revised for the Codeforces fallback and approved on 27 Dec
-2026, with qwen7b as the decisive model and N = 150 bugs. Registered publicly by commit af42bb9 on 27 Dec
-2026.** Stage 5 model output has not been generated. The count-only pass used public submission metadata
-and did not download source code.
+Status: **APPROVED by the user on 26 Dec 2026, revised for licensed GitHub Python repositories and approved
+on 27 Dec 2026, with qwen7b as the decisive model and N = 150 bugs. The Codeforces registration af42bb9
+is superseded before Stage 5 collection. This plan must be pushed as a new registration commit before model
+output.** Nothing has been downloaded or scraped for the revised source.
 Written 26 Dec 2026, while the last Stage 3 runs (DeepSeek-Coder-1.3B, temperature 0.2, must-change) were
 still on Kaggle; the user asked to start Stage 4 before the Stage 3 STOP (ASSUMPTIONS 114). Two conditions
 remain before Stage 5 can start (section 7): the user checks the selected source's Terms of Use, and the user registers
@@ -38,24 +38,23 @@ is added before registration, the cut-off moves to after its release.
 
 | Source | What it is | Count (as found) | Dates | Licence / terms | Fit |
 |---|---|---|---|---|---|
-| **New Codeforces pairs, ConDefects method** (approved fallback) | A wrong submission and a later accepted submission by the same user to the same Python problem; real hidden tests of the contest | Unknown until counted. Counting needs a count-only pass after approval | contests from 1 Jan 2025 through 31 Dec 2026 | Codeforces Terms and Conditions and API Help checked; API use is public, anonymous and limited to one call per two seconds. The research is non-commercial and does not damage or commercialize the website. No Codeforces opt-out mechanism is identified. | Newer: yes. Distinct problems: yes (one bug per problem). Multi-statement fixes: yes, naturally. Python: yes. No Docker. |
+| **Licensed GitHub Python bug-fix PRs** (revised fallback) | A merged bug-fix PR and its parent commit, on a licensed Python repository; real repository tests | Unknown until counted | merged PRs after 1 Jan 2025 | Repository LICENSE must permit research use (MIT, Apache-2.0, BSD or equivalent); the PR and repository terms are checked per item. No Docker. | Newer: yes. Distinct issues/problems: yes (one bug per issue/PR). Multi-statement fixes: yes, naturally. Python: yes. |
 | ConDefects (Wu et al., FSE 2024 demo) | The same method, released dataset | 1,625 Python and 1,254 Java faulty programs (Oct 2021 - Sep 2023); README mentions an update to Jun 2024 | Oct 2021 - Jun 2024 | Data CC BY-SA 4.0 (per a mirror of the README; confirm on github.com/appmlk/ConDefects) | **Older than Qwen2.5-Coder: fails the date rule.** Useful only as the method and its tooling. |
 | LiveCodeBench (code generation) | Contest problems with hidden tests, tagged by release date | release_v5: 880 problems, May 2023 - Jan 2025 (later releases not checked) | to Jan 2025+ | Dataset card says "cc" without a version; confirm | Problems and tests only, **no bugs**. Could supply tests for problems after the cut-off. |
 | SWE-bench-Live (Microsoft, NeurIPS 2025 D&B) | Real GitHub issues with tests, repository level | 1,319 tasks at release; later 1,890 (counts differ by version); +50 per month | issues from Jan 2024 | repo shows MIT (unconfirmed); per-repository licences | Newer and multi-statement, but **needs Docker per repository**, which this project does not use (hard constraint). Not proposed unless the user lifts that constraint. |
 | SWE-rebench (Nebius) | Continuously collected GitHub tasks | not checked | continuous | CC BY 4.0, plus each repository's licence per row | Same Docker issue as SWE-bench-Live. |
 | DebugBench (ACL Findings 2024) | LeetCode solutions with bugs **implanted by GPT-4** | 4,253 (C++, Java, Python) | after Jun/Jul 2022 | Apache-2.0 (dataset card); hidden tests need a LeetCode account | Synthetic bugs, old: **excluded.** |
 
-**Proposal.** Build the Stage 5 benchmark with the ConDefects method on Codeforces contests from 1 Jan 2025
-through 31 Dec 2026, after (1) the user approves the Codeforces Terms and Conditions/API restrictions and
-(2) a count-only pass shows enough pairs. Keep a pair only if: the wrong submission fails at least one test
-and the accepted one passes all; both parse; the diff stays inside the program's functions (5.1 edit size
-computable); the submissions use Python; the same user, the same problem, and the accepted submission is
-within 24 hours. Label every bug by its **reference fix size** (statements changed, 5.1): size 1 versus 2+.
-The design needs both kinds; target at least 40 % with size 2+.
+**Proposal.** Build the Stage 5 benchmark from merged GitHub bug-fix pull requests in licensed Python
+repositories after 1 Jan 2025. For each bug, keep the parent commit plus the merge commit, one reproducible
+test command, and 150 distinct issues/PRs. Keep a pair only if: the buggy parent fails at least one test,
+the merge passes the relevant tests, both parse, the diff stays inside Python functions (5.1 edit size
+computable), and the repository license permits research use. Label every bug by its **reference fix size**
+(statements changed, 5.1): size 1 versus 2+. The design needs both kinds; target at least 40 % with size 2+.
 
-**Source change.** AtCoder was removed because public submission metadata and submission pages do not expose
-an enforceable opt-out flag. This fallback was approved by the user on 27 Dec 2026 before any Codeforces
-source scrape or model data.
+**Source change.** AtCoder was removed because public submission opt-out status is not exposed. Codeforces
+was revised but automated and authenticated submission pages returned `Source: N/A`, so source pairs could
+not be collected. The GitHub fallback was selected by the user on 27 Dec 2026 before any model data.
 
 ## 3. Sample size (simulated from Stage 2)
 
@@ -123,9 +122,10 @@ statement.
 > **Hypothesis:** For Qwen2.5-Coder-7B-Instruct (AWQ) (`Qwen/Qwen2.5-Coder-7B-Instruct-AWQ` @ 8e8ed243bbe6f9a5aff549a0924562fc719b2b8a, vLLM), a retrieved fix example whose real fix changes two
 > or more statements makes the model's patch change more statements than an example whose real fix changes
 > one statement, on the same bug.
-> **Data:** 150 Python bugs from 150 distinct Codeforces problems (one bug per problem), contests from 1 Jan 2025 to 31 Dec 2026, built by
-> pairing a failing and a later accepted submission of the same user (method of ConDefects). Inclusion rules
-> as in section 2 of the plan. Fixed before any model output is generated.
+> **Data:** 150 Python bugs from 150 distinct GitHub issues or merged bug-fix PRs (one bug per issue/PR),
+> from licensed repositories, with merge commits after 1 Jan 2025. Each bug pairs the parent commit (failing)
+> with the merge commit (fixed), using the repository's own tests. Inclusion rules as in section 2 of the plan.
+> Fixed before any model output is generated.
 > **Primary outcome:** W, the share of samples whose patch changes two or more statements inside the target
 > function (edit size as defined in PROTOCOL_V2 5.1, commit 52e20eb).
 > **Analysis:** per problem, W(WIDE example) − W(ONE example) over 10 samples per cell; mean over problems
@@ -140,7 +140,7 @@ statement.
   revision at registration. Cosine similarity between the target's buggy program and each pool program's
   buggy version. Run on CPU; no GPU needed.
 - **Evidence pool, kept separate from the test bugs by project and by problem:** fix pairs (failing,
-  accepted) from Codeforces problems **not** used as test bugs, from contests **before** the test window (for
+  accepted) from licensed GitHub issues/PRs **not** used as test bugs, from merged fixes **before** the test window (for
   example 2024), so no pool item shares a problem or a contest with any test bug. Asserted in code; the audit
   fails if any pool problem id equals a test problem id.
 - **Use:** the retriever proposes the `WIDE` and `ONE` examples for each bug (top-ranked pool pair of each
@@ -159,11 +159,12 @@ Decided on 26 Dec 2026: the plan is approved with qwen7b as the decisive model a
 problem), the cut-off of 1 Jan 2025 and the inclusion rules of section 2.
 
 Closed:
-1. **Codeforces Terms/API.** The user approved the fallback on 27 Dec 2026. The implementation obeyed
-   the public API limit of one request per two seconds and kept the work non-commercial. No source was
-   downloaded during the count-only pass.
-2. **Registration.** Public GitHub commit `af42bb9` contains this plan. It is older than all Stage 5 model
-   output.
+1. **Previous registrations.** Commit `af42bb9` registered the Codeforces fallback, but authenticated and
+   anonymous submission pages returned `Source: N/A`; it was superseded before any bug source or model output.
+   This revised GitHub-plan text must be pushed as a new registration commit before Stage 5 collection.
+2. **GitHub license and test rules.** The fallback requires a per-repository license check and a runnable
+   test command. Repositories must not require Docker. The planned evidence pool is separate by repository
+   and issue/PR.
 3. **Stage 3.** The must-change reading did not remove the narrowing effect for qwen7b; the 1.3B model was
    GO-WEAK and temperature 0.2 remained consistent with the narrowing reading. The confirmatory hypothesis
    in section 4 was not changed.
