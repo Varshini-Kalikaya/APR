@@ -35,7 +35,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     n = args.n or int(cfg["sampling"]["n"])
     base = args.base_seed if args.base_seed is not None else int(cfg["sampling"]["base_seed"])
     tasks = select_tasks(read_jsonl(Path(args.tasks)), args.limit, args.conditions, None)
-    cell = {t["task_id"]: t["cell"] for t in tasks}
+    cell = {t["task_id"]: t.get("cell", t.get("condition", "unknown")) for t in tasks}
     raw = read_jsonl(Path(args.raw))
     ok = True
     for m in args.models:

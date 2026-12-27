@@ -81,6 +81,7 @@ def build_rows(limit: int = 150) -> list[dict]:
                     "program": program,
                     "variant": variant,
                     "condition": condition,
+                    "cell": condition,
                     "target_state": "buggy",
                     "buggy_code": buggy,
                     "reference_code": fixed,

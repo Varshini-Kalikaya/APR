@@ -3,7 +3,7 @@
 # Accelerator: GPU T4 x2
 # Internet: on
 # Current subset: 26 bugs, 52 tasks, 520 patches
-# Task MD5: 1c98948a3d5cddaa9d676d4993123d69
+# Task MD5: 4b5c346ca2ac0394fb9d2cd67cb8c92c
 
 ## Cell 1: clone
 
@@ -31,7 +31,7 @@ if [ -n "$src" ]; then cp -v "$src" outputs/v2/stage5/$f; fi; done; true
 ## Cell 4: verify task file
 
 !md5sum outputs/v2/tasks_v2_stage5.jsonl
-!python -c "import hashlib, json; p='outputs/v2/tasks_v2_stage5.jsonl'; md5=hashlib.md5(open(p,'rb').read()).hexdigest(); rows=[json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]; print('tasks=',len(rows)); print('md5=',md5); assert md5=='1c98948a3d5cddaa9d676d4993123d69', 'Unexpected Stage 5 task file'"
+!python -c "import hashlib, json; p='outputs/v2/tasks_v2_stage5.jsonl'; md5=hashlib.md5(open(p,'rb').read()).hexdigest(); rows=[json.loads(l) for l in open(p,encoding='utf-8') if l.strip()]; print('tasks=',len(rows)); print('md5=',md5); assert md5=='4b5c346ca2ac0394fb9d2cd67cb8c92c', 'Unexpected Stage 5 task file'; assert all('cell' in r for r in rows)"
 !python -c "import json,collections; rows=[json.loads(l) for l in open('outputs/v2/tasks_v2_stage5.jsonl',encoding='utf-8') if l.strip()]; print('bugs=',len({r['program'] for r in rows})); print('conditions=',dict(collections.Counter(r['condition'] for r in rows)))"
 
 ## Cell 5: smoke test
