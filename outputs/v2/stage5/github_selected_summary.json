@@ -1,0 +1,11 @@
+{
+  "candidate_count": 150,
+  "repo_counts": {
+    "astropy/astropy": 28,
+    "numpy/numpy": 28,
+    "pandas-dev/pandas": 28,
+    "psf/requests": 10,
+    "scipy/scipy": 28,
+    "sympy/sympy": 28
+  }
+}

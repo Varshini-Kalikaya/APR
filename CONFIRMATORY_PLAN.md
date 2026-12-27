@@ -161,7 +161,7 @@ problem), the cut-off of 1 Jan 2025 and the inclusion rules of section 2.
 Closed:
 1. **Previous registrations.** Commit `af42bb9` registered the Codeforces fallback, but authenticated and
    anonymous submission pages returned `Source: N/A`; it was superseded before any bug source or model output.
-   This revised GitHub-plan text must be pushed as a new registration commit before Stage 5 collection.
+   Commit `b0eab9b` registered the licensed-GitHub fallback before candidate discovery.
 2. **GitHub license and test rules.** The fallback requires a per-repository license check and a runnable
    test command. Repositories must not require Docker. The planned evidence pool is separate by repository
    and issue/PR.
@@ -173,3 +173,8 @@ Count-only result: 146 finished Codeforces CF contests in the 1 Jan 2025–31 De
 3,916 same-user Python wrong→accepted pairs across 522 distinct problems. This pass counted metadata only;
 it did not download source code or model output. It shows enough distinct problems for the 150-bug target,
 subject to the final inclusion, parse, edit-size and 40 % wide-fix checks.
+
+GitHub discovery result: 150 selected PR candidates now have public PR-head commits in licensed repositories:
+28 pandas, 28 SymPy, 28 NumPy, 28 Astropy, 28 SciPy and 10 Requests. These are candidates, not yet bugs;
+final inclusion requires the parent commit to fail a repository test and the fixed commit to pass it, plus
+parsing and edit-size checks.
