@@ -76,10 +76,10 @@ candidate discovery and structural validation pipeline is implemented:
 - `python -m src.build_tasks_stage5 --force` builds `outputs/v2/tasks_v2_stage5.jsonl`.
 - Generation remains the GPU step and uses `python -m src.generate --model qwen7b --backend vllm`.
 
-The current verified subset contains 7 candidates (14 WIDE/ONE tasks). The 150-bug confirmatory
-benchmark is not complete until repository test validation reaches 150 distinct bugs and is committed
-before model generation. Passing test and oracle correctness checks must be run with the repository
-sandbox and existing `src.run_tests` / `src.oracle` pipeline.
+The current verified subset contains 26 structurally validated candidates (52 WIDE/ONE tasks).
+The 150-bug confirmatory benchmark is not complete until repository test validation reaches 150
+distinct bugs and is committed before model generation. Passing test and oracle correctness checks
+must be run with the repository sandbox and existing `src.run_tests` / `src.oracle` pipeline.
 
 ## Repository layout
 ```

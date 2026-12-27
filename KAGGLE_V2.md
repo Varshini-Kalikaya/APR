@@ -235,7 +235,8 @@ Stage 5 starts only after the public registration commit is older than the first
 Do not generate until `outputs/v2/tasks_v2_stage5.jsonl` contains 150 distinct repository bugs and
 the repository test/oracle validation has passed.
 
-Once the task file is frozen:
+The current task file contains 26 structurally validated bugs (52 tasks), not the registered 150.
+Do not generate until repository test validation reaches 150 bugs. Once the task file is frozen:
 
 ```text
 python -m src.generate --model qwen7b --backend vllm \

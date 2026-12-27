@@ -1,11 +1,16 @@
 {
   "candidate_count": 150,
   "repo_counts": {
-    "astropy/astropy": 28,
-    "numpy/numpy": 28,
-    "pandas-dev/pandas": 28,
+    "astropy/astropy": 18,
+    "django/django": 10,
+    "fastapi/fastapi": 8,
+    "numpy/numpy": 18,
+    "pandas-dev/pandas": 18,
     "psf/requests": 10,
-    "scipy/scipy": 28,
-    "sympy/sympy": 28
+    "pypa/pip": 10,
+    "pytest-dev/pytest": 14,
+    "python-pillow/Pillow": 8,
+    "scipy/scipy": 18,
+    "sympy/sympy": 18
   }
 }

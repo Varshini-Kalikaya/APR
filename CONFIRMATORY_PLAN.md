@@ -175,6 +175,7 @@ it did not download source code or model output. It shows enough distinct proble
 subject to the final inclusion, parse, edit-size and 40 % wide-fix checks.
 
 GitHub discovery result: 150 selected PR candidates now have public PR-head commits in licensed repositories:
-28 pandas, 28 SymPy, 28 NumPy, 28 Astropy, 28 SciPy and 10 Requests. These are candidates, not yet bugs;
-final inclusion requires the parent commit to fail a repository test and the fixed commit to pass it, plus
-parsing and edit-size checks.
+18 pandas, 18 SymPy, 18 NumPy, 18 Astropy, 18 SciPy, 10 Requests, 10 Django, 14 pytest, 10 pip,
+8 FastAPI and 8 Pillow. These are candidates, not yet bugs. The first structural validation pass found
+26 accepted candidates and 52 WIDE/ONE tasks. Final inclusion still requires the parent commit to fail a
+repository test and the fixed commit to pass it, plus parsing and edit-size checks for 150 bugs.
