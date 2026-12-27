@@ -1,8 +1,9 @@
 # Confirmatory plan (Stage 4, design only)
 
 Status: **APPROVED by the user on 26 Dec 2026, revised for the Codeforces fallback and approved on 27 Dec
-2026, with qwen7b as the decisive model and N = 150 bugs. Not yet registered.** Nothing in this plan has
-been generated, downloaded or scraped.
+2026, with qwen7b as the decisive model and N = 150 bugs. Registered publicly by commit af42bb9 on 27 Dec
+2026.** Stage 5 model output has not been generated. The count-only pass used public submission metadata
+and did not download source code.
 Written 26 Dec 2026, while the last Stage 3 runs (DeepSeek-Coder-1.3B, temperature 0.2, must-change) were
 still on Kaggle; the user asked to start Stage 4 before the Stage 3 STOP (ASSUMPTIONS 114). Two conditions
 remain before Stage 5 can start (section 7): the user checks the selected source's Terms of Use, and the user registers
@@ -153,16 +154,21 @@ statement.
   property of that submission.
 - Models released after the cut-off may have seen the test bugs; the cut-off covers only the models tested.
 
-## 7. Open before registration
+## 7. Registration and count-only result
 Decided on 26 Dec 2026: the plan is approved with qwen7b as the decisive model and N = 150 (one bug per
 problem), the cut-off of 1 Jan 2025 and the inclusion rules of section 2.
 
-Still open:
-1. **Codeforces Terms/API.** The user approved the fallback on 27 Dec 2026. The implementation will obey
-   the public API limit of one request per two seconds and keep the work non-commercial. No source is
+Closed:
+1. **Codeforces Terms/API.** The user approved the fallback on 27 Dec 2026. The implementation obeyed
+   the public API limit of one request per two seconds and kept the work non-commercial. No source was
    downloaded during the count-only pass.
-2. **Registration.** A public GitHub commit containing this revised text is the registration. The commit
-   hash and date are added here after the commit is pushed. Stage 5 starts only after that.
-3. **Stage 3 was completed before registration.** The must-change reading did not remove the narrowing effect
-   for qwen7b; the 1.3B model was GO-WEAK and temperature 0.2 remained consistent with the narrowing reading.
-   Thus the confirmatory hypothesis in section 4 was not changed.
+2. **Registration.** Public GitHub commit `af42bb9` contains this plan. It is older than all Stage 5 model
+   output.
+3. **Stage 3.** The must-change reading did not remove the narrowing effect for qwen7b; the 1.3B model was
+   GO-WEAK and temperature 0.2 remained consistent with the narrowing reading. The confirmatory hypothesis
+   in section 4 was not changed.
+
+Count-only result: 146 finished Codeforces CF contests in the 1 Jan 2025–31 Dec 2026 window yielded
+3,916 same-user Python wrong→accepted pairs across 522 distinct problems. This pass counted metadata only;
+it did not download source code or model output. It shows enough distinct problems for the 150-bug target,
+subject to the final inclusion, parse, edit-size and 40 % wide-fix checks.
