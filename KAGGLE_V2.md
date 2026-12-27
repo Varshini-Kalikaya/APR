@@ -246,3 +246,8 @@ python -m src.generate --model qwen7b --backend vllm \
 python -m src.check_raw_v2 --raw outputs/v2/stage5/raw_stage5_qwen7b.jsonl \
   --tasks outputs/v2/tasks_v2_stage5.jsonl
 ```
+
+Importable Kaggle files:
+
+- [KAGGLE_STAGE5_QWEN7B.ipynb](KAGGLE_STAGE5_QWEN7B.ipynb)
+- [KAGGLE_STAGE5_QWEN7B.txt](KAGGLE_STAGE5_QWEN7B.txt)
