@@ -228,3 +228,20 @@ python -m src.metrics_v2 --raw outputs/v2/stage3/raw_must.jsonl --results output
 python -m src.analyze_v2 stage3
 python -m src.audit
 ```
+
+# Stage 5: confirmatory GitHub bug set
+
+Stage 5 starts only after the public registration commit is older than the first generated patch.
+Do not generate until `outputs/v2/tasks_v2_stage5.jsonl` contains 150 distinct repository bugs and
+the repository test/oracle validation has passed.
+
+Once the task file is frozen:
+
+```text
+python -m src.generate --model qwen7b --backend vllm \
+  --tasks outputs/v2/tasks_v2_stage5.jsonl \
+  --out outputs/v2/stage5/raw_stage5_qwen7b.jsonl \
+  --gen-log outputs/v2/stage5/generation_log_stage5.jsonl
+python -m src.check_raw_v2 --raw outputs/v2/stage5/raw_stage5_qwen7b.jsonl \
+  --tasks outputs/v2/tasks_v2_stage5.jsonl
+```

@@ -66,6 +66,21 @@ G is higher for misled than for non-following patches in 3 of 4 slices (1.5B, or
 **Bottom line** (40 Python QuixBugs programs, two Qwen2.5-Coder models): no example condition raises the pass rate in any of the 4 settings, and no single comparison is significant after Holm correction; pooled over settings (exploratory), an example lowers the pass rate by 4.5 points. Standard RAG is below no example in every setting. Following the example's fix type beyond the counterfactual baseline is at most +0.050 and clearly above it in 1 of 4 settings, and G does not predict which patches pass (AUC below 0.5 in every setting). Nothing was tuned to obtain an effect.
 <!-- RESULTS:END -->
 
+## Stage 5 implementation status
+
+The licensed-GitHub confirmatory fallback is registered in `CONFIRMATORY_PLAN.md`. The Stage 5
+candidate discovery and structural validation pipeline is implemented:
+
+- `python -m src.stage5_discover --limit-per-repo 20` discovers licensed merged PR candidates.
+- `python -m src.stage5_validate --limit 150` validates one-function Python changes and records edit size.
+- `python -m src.build_tasks_stage5 --force` builds `outputs/v2/tasks_v2_stage5.jsonl`.
+- Generation remains the GPU step and uses `python -m src.generate --model qwen7b --backend vllm`.
+
+The current verified subset contains 7 candidates (14 WIDE/ONE tasks). The 150-bug confirmatory
+benchmark is not complete until repository test validation reaches 150 distinct bugs and is committed
+before model generation. Passing test and oracle correctness checks must be run with the repository
+sandbox and existing `src.run_tests` / `src.oracle` pipeline.
+
 ## Repository layout
 ```
 CLAUDE.md PROTOCOL.md ASSUMPTIONS.md README.md config.yaml run_all.sh pytest.ini

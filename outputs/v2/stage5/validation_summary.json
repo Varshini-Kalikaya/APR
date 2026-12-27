@@ -1,0 +1,10 @@
+{
+  "accepted": 3,
+  "narrow": 0,
+  "rejected": 3,
+  "rejections": {
+    "target_function_not_unique": 3
+  },
+  "selected": 6,
+  "wide": 3
+}
