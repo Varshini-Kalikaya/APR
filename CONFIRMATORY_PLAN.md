@@ -1,10 +1,11 @@
 # Confirmatory plan (Stage 4, design only)
 
-Status: **APPROVED by the user on 26 Dec 2026, with qwen7b as the decisive model and N = 150 bugs. Not yet
-registered.** Nothing in this plan has been generated, downloaded or scraped.
+Status: **APPROVED by the user on 26 Dec 2026, revised for the Codeforces fallback and approved on 27 Dec
+2026, with qwen7b as the decisive model and N = 150 bugs. Not yet registered.** Nothing in this plan has
+been generated, downloaded or scraped.
 Written 26 Dec 2026, while the last Stage 3 runs (DeepSeek-Coder-1.3B, temperature 0.2, must-change) were
 still on Kaggle; the user asked to start Stage 4 before the Stage 3 STOP (ASSUMPTIONS 114). Two conditions
-remain before Stage 5 can start (section 7): the user checks AtCoder's Terms of Use, and the user registers
+remain before Stage 5 can start (section 7): the user checks the selected source's Terms of Use, and the user registers
 the text of section 4.1. If a remaining Stage 3 reading changes this plan, the change is made, shown to the
 user and re-approved **before** registration; after registration, nothing can change.
 
@@ -36,23 +37,24 @@ is added before registration, the cut-off moves to after its release.
 
 | Source | What it is | Count (as found) | Dates | Licence / terms | Fit |
 |---|---|---|---|---|---|
-| **New AtCoder pairs, ConDefects method** (proposed primary) | A wrong submission and a later accepted submission by the same user to the same problem, Python; real hidden tests of the contest | **Unknown until counted.** Counting needs a crawl, which Stage 4 forbids; a count-only pass is the first step of Stage 5, after approval | contests from 1 Jan 2025 | AtCoder Terms of Use (revised 29 Jun 2026) not yet read in full; AtCoder licenses submissions for AI training from Aug 2026, with per-user and per-submission **opt-out**: honour every opt-out. **Must be checked before any crawl.** | Newer: yes. Distinct problems: yes (one bug per problem, or clustered). Multi-statement fixes: yes, naturally (the accepted submission often changes several statements). Python: yes. No Docker. |
+| **New Codeforces pairs, ConDefects method** (approved fallback) | A wrong submission and a later accepted submission by the same user to the same Python problem; real hidden tests of the contest | Unknown until counted. Counting needs a count-only pass after approval | contests from 1 Jan 2025 through 31 Dec 2026 | Codeforces Terms and Conditions and API Help checked; API use is public, anonymous and limited to one call per two seconds. The research is non-commercial and does not damage or commercialize the website. No Codeforces opt-out mechanism is identified. | Newer: yes. Distinct problems: yes (one bug per problem). Multi-statement fixes: yes, naturally. Python: yes. No Docker. |
 | ConDefects (Wu et al., FSE 2024 demo) | The same method, released dataset | 1,625 Python and 1,254 Java faulty programs (Oct 2021 - Sep 2023); README mentions an update to Jun 2024 | Oct 2021 - Jun 2024 | Data CC BY-SA 4.0 (per a mirror of the README; confirm on github.com/appmlk/ConDefects) | **Older than Qwen2.5-Coder: fails the date rule.** Useful only as the method and its tooling. |
 | LiveCodeBench (code generation) | Contest problems with hidden tests, tagged by release date | release_v5: 880 problems, May 2023 - Jan 2025 (later releases not checked) | to Jan 2025+ | Dataset card says "cc" without a version; confirm | Problems and tests only, **no bugs**. Could supply tests for problems after the cut-off. |
 | SWE-bench-Live (Microsoft, NeurIPS 2025 D&B) | Real GitHub issues with tests, repository level | 1,319 tasks at release; later 1,890 (counts differ by version); +50 per month | issues from Jan 2024 | repo shows MIT (unconfirmed); per-repository licences | Newer and multi-statement, but **needs Docker per repository**, which this project does not use (hard constraint). Not proposed unless the user lifts that constraint. |
 | SWE-rebench (Nebius) | Continuously collected GitHub tasks | not checked | continuous | CC BY 4.0, plus each repository's licence per row | Same Docker issue as SWE-bench-Live. |
 | DebugBench (ACL Findings 2024) | LeetCode solutions with bugs **implanted by GPT-4** | 4,253 (C++, Java, Python) | after Jun/Jul 2022 | Apache-2.0 (dataset card); hidden tests need a LeetCode account | Synthetic bugs, old: **excluded.** |
 
-**Proposal.** Build the Stage 5 benchmark with the ConDefects method on AtCoder contests from 1 Jan 2025, after
-(1) the user reads and approves AtCoder's current Terms of Use for this research use, (2) every opt-out is
-honoured, and (3) a count-only pass shows enough pairs. Keep a pair only if: the wrong submission fails at
-least one test and the accepted one passes all; both parse; the diff stays inside the program's functions
-(5.1 edit size computable); the same user, the same problem, and the accepted submission within 24 hours.
-Label every bug by its **reference fix size** (statements changed, 5.1): size 1 versus 2+. The design needs
-both kinds; target at least 40 % with size 2+.
+**Proposal.** Build the Stage 5 benchmark with the ConDefects method on Codeforces contests from 1 Jan 2025
+through 31 Dec 2026, after (1) the user approves the Codeforces Terms and Conditions/API restrictions and
+(2) a count-only pass shows enough pairs. Keep a pair only if: the wrong submission fails at least one test
+and the accepted one passes all; both parse; the diff stays inside the program's functions (5.1 edit size
+computable); the submissions use Python; the same user, the same problem, and the accepted submission is
+within 24 hours. Label every bug by its **reference fix size** (statements changed, 5.1): size 1 versus 2+.
+The design needs both kinds; target at least 40 % with size 2+.
 
-**Fallback** if AtCoder's terms do not allow it: Codeforces (terms not yet checked), or a smaller hand-built
-set; the plan is then re-approved before registration.
+**Source change.** AtCoder was removed because public submission metadata and submission pages do not expose
+an enforceable opt-out flag. This fallback was approved by the user on 27 Dec 2026 before any Codeforces
+source scrape or model data.
 
 ## 3. Sample size (simulated from Stage 2)
 
@@ -120,7 +122,7 @@ statement.
 > **Hypothesis:** For Qwen2.5-Coder-7B-Instruct (AWQ) (`Qwen/Qwen2.5-Coder-7B-Instruct-AWQ` @ 8e8ed243bbe6f9a5aff549a0924562fc719b2b8a, vLLM), a retrieved fix example whose real fix changes two
 > or more statements makes the model's patch change more statements than an example whose real fix changes
 > one statement, on the same bug.
-> **Data:** 150 Python bugs from 150 distinct AtCoder problems (one bug per problem), contests from 1 Jan 2025 to [end date], built by
+> **Data:** 150 Python bugs from 150 distinct Codeforces problems (one bug per problem), contests from 1 Jan 2025 to 31 Dec 2026, built by
 > pairing a failing and a later accepted submission of the same user (method of ConDefects). Inclusion rules
 > as in section 2 of the plan. Fixed before any model output is generated.
 > **Primary outcome:** W, the share of samples whose patch changes two or more statements inside the target
@@ -137,7 +139,7 @@ statement.
   revision at registration. Cosine similarity between the target's buggy program and each pool program's
   buggy version. Run on CPU; no GPU needed.
 - **Evidence pool, kept separate from the test bugs by project and by problem:** fix pairs (failing,
-  accepted) from AtCoder problems **not** used as test bugs, from contests **before** the test window (for
+  accepted) from Codeforces problems **not** used as test bugs, from contests **before** the test window (for
   example 2024), so no pool item shares a problem or a contest with any test bug. Asserted in code; the audit
   fails if any pool problem id equals a test problem id.
 - **Use:** the retriever proposes the `WIDE` and `ONE` examples for each bug (top-ranked pool pair of each
@@ -156,11 +158,11 @@ Decided on 26 Dec 2026: the plan is approved with qwen7b as the decisive model a
 problem), the cut-off of 1 Jan 2025 and the inclusion rules of section 2.
 
 Still open:
-1. **AtCoder's Terms of Use.** The user reads the current terms and confirms that this research use is
-   allowed, with every opt-out honoured. No crawl, not even the count-only pass, happens before that. If it
-   is not allowed, the source changes (Codeforces or a hand-built set) and the plan is re-approved.
-2. **Registration.** The user registers the text of section 4.1, with the end date filled in; the
-   registration date and link are added here. Stage 5 starts only after that.
-3. **Stage 3 is not finished. If the must-change reading shows that the narrowing disappears once a change is
-   required, or if DeepSeek-Coder-1.3B or temperature 0.2 contradict Stage 2, this plan is revisited before
-   registration. No Stage 3 number is used in this plan except where cited by file.
+1. **Codeforces Terms/API.** The user approved the fallback on 27 Dec 2026. The implementation will obey
+   the public API limit of one request per two seconds and keep the work non-commercial. No source is
+   downloaded during the count-only pass.
+2. **Registration.** A public GitHub commit containing this revised text is the registration. The commit
+   hash and date are added here after the commit is pushed. Stage 5 starts only after that.
+3. **Stage 3 was completed before registration.** The must-change reading did not remove the narrowing effect
+   for qwen7b; the 1.3B model was GO-WEAK and temperature 0.2 remained consistent with the narrowing reading.
+   Thus the confirmatory hypothesis in section 4 was not changed.
