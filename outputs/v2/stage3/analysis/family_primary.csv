@@ -1,0 +1,9 @@
+comparison,n_programs,n_nonzero,mean_diff,ci_low,ci_high,wilcoxon_p,model,a,b,mean_B_C3_pct,mean_B_C0_pct,programs_up,programs_down,programs_equal,unit,metric,hypothesis,holds,mean_B_NT_pct,mean_S_WIDE_pct,mean_S_ONE_pct,mean_S_STYLE_pct
+H1: W B_C3 - B_C0,40,36,-16.875,-22.0,-11.75,3.1216776450945456e-06,deepseek1_3b,B_C3,B_C0,18.375000000000004,35.25,5,31,4,percentage points,W,H1,True,,,,
+H2: W B_C3 - B_NT,40,29,-13.125,-18.5,-8.0,1.8292347227838964e-05,deepseek1_3b,B_C3,B_NT,18.375000000000004,,5,24,11,percentage points,W,H2,True,31.500000000000007,,,
+H3a: W S_WIDE - S_ONE,40,30,-1.2500000000000002,-6.0,3.5,0.7571847693877833,deepseek1_3b,S_WIDE,S_ONE,,,15,15,10,percentage points,W,H3a,False,,14.750000000000002,16.0,
+H3b: W S_WIDE - S_STYLE,40,31,-0.1250000000000006,-3.625,3.5,0.8748960056335064,deepseek1_3b,S_WIDE,S_STYLE,,,13,18,9,percentage points,W,H3b,False,,14.750000000000002,,14.875
+H1: W B_C3 - B_C0,40,32,-19.625,-27.375,-12.375,1.6353673394664175e-05,deepseek6_7b,B_C3,B_C0,11.875,31.500000000000007,2,30,8,percentage points,W,H1,True,,,,
+H2: W B_C3 - B_NT,40,30,-16.5,-23.378124999999997,-10.25,1.113365113573659e-05,deepseek6_7b,B_C3,B_NT,11.875,,1,29,10,percentage points,W,H2,True,28.375000000000007,,,
+H3a: W S_WIDE - S_ONE,40,25,5.375,1.3749999999999993,10.75,0.021931593556126172,deepseek6_7b,S_WIDE,S_ONE,,,18,7,15,percentage points,W,H3a,True,,15.0,9.625000000000002,
+H3b: W S_WIDE - S_STYLE,40,22,6.25,2.5,11.5,0.0004975121428741474,deepseek6_7b,S_WIDE,S_STYLE,,,18,4,18,percentage points,W,H3b,True,,15.0,,8.75

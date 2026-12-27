@@ -1,0 +1,5 @@
+model,cell,samples,programs,n_wide,n_wide_pass,n_narrow,n_narrow_pass,n_unchanged,n_unchanged_pass,n_outside,n_outside_pass,n_invalid,n_invalid_pass,n_pass,n_correct,n_changed,n_wide_changed,n_cut_by_token_limit,n_broke_correct,programs_broken,mean_prompt_tokens,mean_output_tokens,W_program_mean_pct,U_program_mean_pct,pass_program_mean_pct,correct_program_mean_pct,W_changed_program_mean_pct
+qwen1_5b,B_C0_MUST,800,40,198,74,319,151,243,0,39,0,1,0,225,221,557,198,0,0,0,215.15,138.11125,24.75,30.375000000000004,28.125,27.625,33.014880952380956
+qwen1_5b,B_C3_MUST,800,40,168,54,303,134,311,0,18,0,0,0,188,187,489,168,0,0,0,397.85,132.8175,21.000000000000004,38.875,23.499999999999996,23.375,33.64417989417989
+qwen7b,B_C0_MUST,800,40,356,237,390,284,53,0,0,0,1,0,521,518,747,356,0,0,0,215.15,133.68875,44.49999999999999,6.625,65.12499999999999,64.75,46.04166666666666
+qwen7b,B_C3_MUST,800,40,287,178,414,302,99,0,0,0,0,0,480,478,701,287,0,0,0,397.85,134.20375,35.875,12.375000000000004,60.0,59.74999999999999,38.62301587301587

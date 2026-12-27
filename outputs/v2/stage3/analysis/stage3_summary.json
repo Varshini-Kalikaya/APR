@@ -1,0 +1,16 @@
+{
+  "skipped": [],
+  "family": {
+    "decisions_as_if_primary": {
+      "deepseek1_3b": "GO-WEAK",
+      "deepseek6_7b": "GO-STRONG"
+    },
+    "narrowing_seen_in_family": true
+  },
+  "temperature_02": {
+    "h1_holds_qwen7b": true
+  },
+  "must_change": {
+    "effect_removed_qwen7b": false
+  }
+}

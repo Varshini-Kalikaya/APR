@@ -1,0 +1,9 @@
+model,analysis,samples_removed,hypothesis,comparison,n_programs,mean_diff,ci_low,ci_high,wilcoxon_p,holds,decision_if_primary
+deepseek1_3b,without samples pasting the example's function,995,H1,H1: W B_C3 - B_C0,40,-12.966765873015873,-18.15926339285714,-7.7875744047619095,7.742550887569267e-05,True,GO-WEAK
+deepseek1_3b,without samples pasting the example's function,995,H2,H2: W B_C3 - B_NT,40,-9.216765873015873,-15.050880456349208,-3.836284722222223,0.004717244235727959,True,GO-WEAK
+deepseek1_3b,without samples pasting the example's function,995,H3a,H3a: W S_WIDE - S_ONE,40,-3.8804563492063493,-10.088045634920636,2.207514880952378,0.2907232760869798,False,GO-WEAK
+deepseek1_3b,without samples pasting the example's function,995,H3b,H3b: W S_WIDE - S_STYLE,40,-2.8095238095238093,-8.543725198412698,2.556584821428571,0.38320610235225905,False,GO-WEAK
+deepseek6_7b,without samples pasting the example's function,303,H1,H1: W B_C3 - B_C0,40,-17.90625,-26.53125,-9.160602678571431,4.304841768991297e-05,True,GO-STRONG
+deepseek6_7b,without samples pasting the example's function,303,H2,H2: W B_C3 - B_NT,40,-14.78125,-22.50033482142857,-7.178459821428575,0.00014252848176882666,True,GO-STRONG
+deepseek6_7b,without samples pasting the example's function,303,H3a,H3a: W S_WIDE - S_ONE,40,6.009424603174603,1.9140873015873012,11.336805555555555,0.004249762113528736,True,GO-STRONG
+deepseek6_7b,without samples pasting the example's function,303,H3b,H3b: W S_WIDE - S_STYLE,40,6.806547619047619,2.484585813492064,12.51847718253968,0.0033295458144984233,True,GO-STRONG
